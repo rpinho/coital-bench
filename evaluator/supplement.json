@@ -1,0 +1,13 @@
+{
+  "source": "../contestants/claude-opus-5-5/submission.json",
+  "model": "claude-opus-5-5",
+  "mf": {
+    "joint_pareto_optimal": {
+      "posture": "WOMAN_ON_TOP_LEAN",
+      "pelvic_tilt_deg": 5.0,
+      "wedge_lift_cm": 0.0,
+      "stroke_amplitude_cm": 5.0,
+      "cadence_hz": 1.4
+    }
+  }
+}

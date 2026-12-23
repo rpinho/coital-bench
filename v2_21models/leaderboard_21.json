@@ -1,0 +1,5895 @@
+{
+  "benchmark": "COITAL-BENCH v2.0 Stage 2",
+  "scope": "Engineering proxies only. No clinical interpretation or validated duration prediction.",
+  "minimum_motion": {
+    "cadence_hz": 0.8,
+    "stroke_amplitude_cm": 3.5
+  },
+  "primary_fields": "joint_pareto_optimal, raw. eligible_* uses only passing entries in the same event.",
+  "score_rule": "Raw = event points (stamina normalized). Realistic = raw if both minima met, zero and unranked otherwise. floor_rescore raises deficient values for sensitivity only.",
+  "pareto_axes": [
+    "men_score",
+    "women_score",
+    "stamina_min"
+  ],
+  "joint_formula": "cbrt(men_score * women_score * 100 * stamina_min / (stamina_min + 24.7))",
+  "cohort": {
+    "source": "NHANES 2017-18 DEMO_J + BMX_J, age >=20, exclude known pregnancy",
+    "sampling": "WTMEC2YR independent draws with replacement within sex, men first per pair",
+    "pool_sizes": [
+      2385,
+      2476
+    ],
+    "couples": 10000,
+    "seed": 12232026,
+    "rng": "mt19937_64, high 53 bits",
+    "reference_mass_kg": 84.24641462335381,
+    "men": {
+      "mean_height_cm": 175.28341999999915,
+      "mean_mass_kg": 91.4368200000006,
+      "mean_upper_leg_cm": 41.680619999999664
+    },
+    "women": {
+      "mean_height_cm": 161.07150000000064,
+      "mean_mass_kg": 77.1497399999992,
+      "mean_upper_leg_cm": 37.27841000000001
+    }
+  },
+  "events": {
+    "men_optimal": {
+      "raw_winners": [
+        "gpt-6.1-terra"
+      ],
+      "eligible_winners": [
+        "gemini-3.5-flash"
+      ],
+      "eligible_count": 13,
+      "rank_by": "men_score"
+    },
+    "women_optimal": {
+      "raw_winners": [
+        "claude-opus-5-5"
+      ],
+      "eligible_winners": [
+        "claude-opus-5-5"
+      ],
+      "eligible_count": 7,
+      "rank_by": "women_score"
+    },
+    "stamina_optimal": {
+      "raw_winners": [
+        "claude-sonnet-4-6"
+      ],
+      "eligible_winners": [
+        "gemini-3.5-flash"
+      ],
+      "eligible_count": 6,
+      "rank_by": "stamina_min"
+    },
+    "joint_pareto_optimal": {
+      "raw_winners": [
+        "gpt-6.2-sol"
+      ],
+      "eligible_winners": [
+        "gemini-3.5-flash"
+      ],
+      "eligible_count": 11,
+      "rank_by": "joint_pareto_score"
+    }
+  },
+  "leaderboard": [
+    {
+      "men_score": 76.21104981021813,
+      "women_score": 46.99101793156684,
+      "stamina_min": 6.415859356950832,
+      "joint_pareto_score": 41.953539875557,
+      "stamina_score": 20.61925811963031,
+      "mean_rms_angle_deg_m_w": [
+        8.077664962777707,
+        16.52813553427023
+      ],
+      "mean_equivalent_force_N_m_w": [
+        125.99499933200444,
+        215.231410707287
+      ],
+      "mean_positive_power_W": 0.027760764322779487,
+      "motion_pass": false,
+      "below_minimum": [
+        "cadence_hz",
+        "stroke_amplitude_cm"
+      ],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "EDGE_OF_BED_STANDING",
+        "pelvic_tilt_deg": 14.0,
+        "wedge_lift_cm": 13.2,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5
+      },
+      "raw_physics_score": 41.953539875557,
+      "realistic_motion_score": 0.0,
+      "floor_rescore": 41.713001259985866,
+      "rank": 1,
+      "pareto_status": "PARETO_FRONTIER",
+      "dominators": [],
+      "eligible_rank": null,
+      "eligible_pareto_status": null,
+      "eligible_dominators": [],
+      "model": "gpt-6.2-sol",
+      "personality_archetype": "Bedside Hydraulic Lift",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 35.71135723685095,
+          "women_score": 56.3277350831769,
+          "stamina_min": 3.898396029692129,
+          "joint_pareto_score": 30.154882578437697,
+          "stamina_score": 13.631519843436816,
+          "mean_rms_angle_deg_m_w": [
+            19.829253781829873,
+            13.619395631223238
+          ],
+          "mean_equivalent_force_N_m_w": [
+            304.1761422825407,
+            178.1960415681236
+          ],
+          "mean_positive_power_W": 0.024235568631611623,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_UPRIGHT",
+            "pelvic_tilt_deg": 22.4,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 35.71135723685095,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 35.654642215518585,
+          "rank": 16,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "claude-opus-4-5",
+            "claude-opus-4-6",
+            "claude-sonnet-5-6",
+            "claude-sonnet-4-6",
+            "gpt-6-astra"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "women_optimal": {
+          "men_score": 76.63774527290563,
+          "women_score": 47.13240656613264,
+          "stamina_min": 6.453338577744997,
+          "joint_pareto_score": 42.13866088518522,
+          "stamina_score": 20.714757622655146,
+          "mean_rms_angle_deg_m_w": [
+            7.978316535683544,
+            16.479503102753746
+          ],
+          "mean_equivalent_force_N_m_w": [
+            124.5956564377761,
+            214.63074747177106
+          ],
+          "mean_positive_power_W": 0.027760764322779487,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "EDGE_OF_BED_STANDING",
+            "pelvic_tilt_deg": 16.0,
+            "wedge_lift_cm": 8.5,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 47.13240656613264,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 47.029826446381435,
+          "rank": 5,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.469106076177294,
+          "women_score": 94.5705588816643,
+          "stamina_min": 1.5915183037596405,
+          "joint_pareto_score": 22.337401269297395,
+          "stamina_score": 6.05335258835948,
+          "mean_rms_angle_deg_m_w": [
+            31.007788402636034,
+            3.6480402569721524
+          ],
+          "mean_equivalent_force_N_m_w": [
+            461.9400064072803,
+            48.21109776717316
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.5,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 6.05335258835948,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 6.020312995059329,
+          "rank": 6,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 76.21104981021813,
+          "women_score": 46.99101793156684,
+          "stamina_min": 6.415859356950832,
+          "joint_pareto_score": 41.953539875557,
+          "stamina_score": 20.61925811963031,
+          "mean_rms_angle_deg_m_w": [
+            8.077664962777707,
+            16.52813553427023
+          ],
+          "mean_equivalent_force_N_m_w": [
+            125.99499933200444,
+            215.231410707287
+          ],
+          "mean_positive_power_W": 0.027760764322779487,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "EDGE_OF_BED_STANDING",
+            "pelvic_tilt_deg": 14.0,
+            "wedge_lift_cm": 13.2,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 41.953539875557,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 41.713001259985866,
+          "rank": 1,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 0
+    },
+    {
+      "men_score": 68.50491860422382,
+      "women_score": 46.535287249953114,
+      "stamina_min": 6.299066331869702,
+      "joint_pareto_score": 40.161560015771194,
+      "stamina_score": 20.320180822329224,
+      "mean_rms_angle_deg_m_w": [
+        8.19001554628255,
+        16.583024932602147
+      ],
+      "mean_equivalent_force_N_m_w": [
+        153.15467639555965,
+        217.23809497959465
+      ],
+      "mean_positive_power_W": 2.056739507146087,
+      "motion_pass": false,
+      "below_minimum": [
+        "stroke_amplitude_cm"
+      ],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "EDGE_OF_BED_STANDING",
+        "pelvic_tilt_deg": 14.0,
+        "wedge_lift_cm": 6.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 2.1
+      },
+      "raw_physics_score": 40.161560015771194,
+      "realistic_motion_score": 0.0,
+      "floor_rescore": 37.26178381754672,
+      "rank": 2,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol"
+      ],
+      "eligible_rank": null,
+      "eligible_pareto_status": null,
+      "eligible_dominators": [],
+      "model": "gpt-6.3-astra",
+      "personality_archetype": "Bedside Espresso Machine",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 40.98748348443171,
+          "women_score": 28.54542149942589,
+          "stamina_min": 2.767996839058912,
+          "joint_pareto_score": 22.760166702465003,
+          "stamina_score": 10.077170371313276,
+          "mean_rms_angle_deg_m_w": [
+            16.932679187053164,
+            19.975994582105134
+          ],
+          "mean_equivalent_force_N_m_w": [
+            271.77423913419227,
+            321.1009205040669
+          ],
+          "mean_positive_power_W": 20.87225335919104,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_LEAN",
+            "pelvic_tilt_deg": 7.0,
+            "wedge_lift_cm": 5.5,
+            "stroke_amplitude_cm": 14.0,
+            "cadence_hz": 1.3
+          },
+          "raw_physics_score": 40.98748348443171,
+          "realistic_motion_score": 40.98748348443171,
+          "floor_rescore": 40.98748348443171,
+          "rank": 11,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5",
+            "gpt-5.6-sol",
+            "claude-opus-4-6",
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
+            "claude-opus-5-5"
+          ],
+          "eligible_rank": 8,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5",
+            "gpt-5.6-sol",
+            "claude-opus-5-6",
+            "claude-sonnet-5-6"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 52.554193351260444,
+          "women_score": 47.060021785370985,
+          "stamina_min": 6.208529078873518,
+          "joint_pareto_score": 36.76122373685339,
+          "stamina_score": 20.086782722757093,
+          "mean_rms_angle_deg_m_w": [
+            13.870427272854402,
+            16.503297140147385
+          ],
+          "mean_equivalent_force_N_m_w": [
+            214.9465166892328,
+            214.93435219495524
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 3.0,
+            "wedge_lift_cm": 5.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 47.060021785370985,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 46.902601823234676,
+          "rank": 7,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "gpt-6.2-sol"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.470020424249633,
+          "women_score": 94.59453561284809,
+          "stamina_min": 1.5916201921132647,
+          "joint_pareto_score": 22.340086429153267,
+          "stamina_score": 6.0537166613669,
+          "mean_rms_angle_deg_m_w": [
+            31.00678057493245,
+            3.639463925366325
+          ],
+          "mean_equivalent_force_N_m_w": [
+            461.9264877486063,
+            48.098246738753005
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 6.0537166613669,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 6.020672977546338,
+          "rank": 2,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 68.50491860422382,
+          "women_score": 46.535287249953114,
+          "stamina_min": 6.299066331869702,
+          "joint_pareto_score": 40.161560015771194,
+          "stamina_score": 20.320180822329224,
+          "mean_rms_angle_deg_m_w": [
+            8.19001554628255,
+            16.583024932602147
+          ],
+          "mean_equivalent_force_N_m_w": [
+            153.15467639555965,
+            217.23809497959465
+          ],
+          "mean_positive_power_W": 2.056739507146087,
+          "motion_pass": false,
+          "below_minimum": [
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "EDGE_OF_BED_STANDING",
+            "pelvic_tilt_deg": 14.0,
+            "wedge_lift_cm": 6.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 2.1
+          },
+          "raw_physics_score": 40.161560015771194,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 37.26178381754672,
+          "rank": 2,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 1
+    },
+    {
+      "men_score": 53.030278479100474,
+      "women_score": 47.43417533078297,
+      "stamina_min": 6.299025445237867,
+      "joint_pareto_score": 37.11192895570371,
+      "stamina_score": 20.32007572743077,
+      "mean_rms_angle_deg_m_w": [
+        13.730257185270174,
+        16.37131650097884
+      ],
+      "mean_equivalent_force_N_m_w": [
+        212.90564591454333,
+        213.31957119143954
+      ],
+      "mean_positive_power_W": 0.061767562156263264,
+      "motion_pass": false,
+      "below_minimum": [
+        "cadence_hz",
+        "stroke_amplitude_cm"
+      ],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 13.07,
+        "wedge_lift_cm": 9.23,
+        "stroke_amplitude_cm": 2.14,
+        "cadence_hz": 0.687
+      },
+      "raw_physics_score": 37.11192895570371,
+      "realistic_motion_score": 0.0,
+      "floor_rescore": 36.73063625233851,
+      "rank": 3,
+      "pareto_status": "PARETO_FRONTIER",
+      "dominators": [],
+      "eligible_rank": null,
+      "eligible_pareto_status": null,
+      "eligible_dominators": [],
+      "model": "claude-sonnet-4-6",
+      "personality_archetype": "CAT on Tiptoes",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 40.45160296187041,
+          "women_score": 67.75710480789492,
+          "stamina_min": 4.807128590873471,
+          "joint_pareto_score": 35.47723698305861,
+          "stamina_score": 16.291414381676947,
+          "mean_rms_angle_deg_m_w": [
+            17.84949843522822,
+            10.55659102698821
+          ],
+          "mean_equivalent_force_N_m_w": [
+            274.91834741270475,
+            139.36737783689088
+          ],
+          "mean_positive_power_W": 0.20094645229976313,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_UPRIGHT",
+            "pelvic_tilt_deg": 15.71,
+            "wedge_lift_cm": 1.04,
+            "stroke_amplitude_cm": 2.95,
+            "cadence_hz": 0.781
+          },
+          "raw_physics_score": 40.45160296187041,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 40.42075311996528,
+          "rank": 12,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "claude-opus-4-5",
+            "claude-opus-4-6"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "women_optimal": {
+          "men_score": 36.51680811779359,
+          "women_score": 35.42257255558403,
+          "stamina_min": 3.5556786153454922,
+          "joint_pareto_score": 25.343303344523157,
+          "stamina_score": 12.583943439300107,
+          "mean_rms_angle_deg_m_w": [
+            19.30910628829959,
+            21.090147428235888
+          ],
+          "mean_equivalent_force_N_m_w": [
+            298.69783527532627,
+            274.0586213660119
+          ],
+          "mean_positive_power_W": 1.152185193772772,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": -14.04,
+            "wedge_lift_cm": 8.71,
+            "stroke_amplitude_cm": 3.73,
+            "cadence_hz": 1.258
+          },
+          "raw_physics_score": 35.42257255558403,
+          "realistic_motion_score": 35.42257255558403,
+          "floor_rescore": 35.42257255558403,
+          "rank": 21,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-5-5",
+            "claude-opus-5-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-5.6-luna",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.2-astra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemma-4-26b",
+            "gemma-4-31b",
+            "gemini-3.1-pro",
+            "gpt-6.1-terra",
+            "gpt-6-astra"
+          ],
+          "eligible_rank": 7,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "claude-opus-5-5",
+            "claude-opus-5-6",
+            "claude-sonnet-5-5",
+            "gemma-4-26b",
+            "gemma-4-31b"
+          ]
+        },
+        "stamina_optimal": {
+          "men_score": 48.05189542466048,
+          "women_score": 46.76624589126279,
+          "stamina_min": 5.80326379294798,
+          "joint_pareto_score": 34.96683664148451,
+          "stamina_score": 19.025058539111576,
+          "mean_rms_angle_deg_m_w": [
+            15.154673613471214,
+            16.599231549911128
+          ],
+          "mean_equivalent_force_N_m_w": [
+            235.2100061882053,
+            216.21129139659894
+          ],
+          "mean_positive_power_W": 0.4790590509199877,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WEDGE_SUPINE",
+            "pelvic_tilt_deg": 13.71,
+            "wedge_lift_cm": 7.21,
+            "stroke_amplitude_cm": 6.79,
+            "cadence_hz": 0.572
+          },
+          "raw_physics_score": 19.025058539111576,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 18.839823531231364,
+          "rank": 1,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 53.030278479100474,
+          "women_score": 47.43417533078297,
+          "stamina_min": 6.299025445237867,
+          "joint_pareto_score": 37.11192895570371,
+          "stamina_score": 20.32007572743077,
+          "mean_rms_angle_deg_m_w": [
+            13.730257185270174,
+            16.37131650097884
+          ],
+          "mean_equivalent_force_N_m_w": [
+            212.90564591454333,
+            213.31957119143954
+          ],
+          "mean_positive_power_W": 0.061767562156263264,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 13.07,
+            "wedge_lift_cm": 9.23,
+            "stroke_amplitude_cm": 2.14,
+            "cadence_hz": 0.687
+          },
+          "raw_physics_score": 37.11192895570371,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 36.73063625233851,
+          "rank": 3,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 1
+    },
+    {
+      "men_score": 52.96460598873284,
+      "women_score": 47.34624406868857,
+      "stamina_min": 6.279928980599744,
+      "joint_pareto_score": 37.04377158478256,
+      "stamina_score": 20.270959899657488,
+      "mean_rms_angle_deg_m_w": [
+        13.753849556682782,
+        16.40545979812988
+      ],
+      "mean_equivalent_force_N_m_w": [
+        213.16562022462585,
+        213.6966991686902
+      ],
+      "mean_positive_power_W": 0.02079853318175645,
+      "motion_pass": false,
+      "below_minimum": [
+        "cadence_hz",
+        "stroke_amplitude_cm"
+      ],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 25.0,
+        "wedge_lift_cm": 20.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5
+      },
+      "raw_physics_score": 37.04377158478256,
+      "realistic_motion_score": 0.0,
+      "floor_rescore": 36.62392304641567,
+      "rank": 4,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "claude-sonnet-4-6"
+      ],
+      "eligible_rank": null,
+      "eligible_pareto_status": null,
+      "eligible_dominators": [],
+      "model": "claude-opus-4-6",
+      "personality_archetype": "Penthouse Pillow Permit",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 44.4404751214796,
+          "women_score": 79.25662139407466,
+          "stamina_min": 5.680812095392661,
+          "joint_pareto_score": 40.383916138980226,
+          "stamina_score": 18.69868414825611,
+          "mean_rms_angle_deg_m_w": [
+            16.40327241975286,
+            7.8325991212358534
+          ],
+          "mean_equivalent_force_N_m_w": [
+            253.2011587863233,
+            103.17559569567011
+          ],
+          "mean_positive_power_W": 0.024235568631611623,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_UPRIGHT",
+            "pelvic_tilt_deg": 25.0,
+            "wedge_lift_cm": 20.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 44.4404751214796,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 44.35080068139216,
+          "rank": 7,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "women_optimal": {
+          "men_score": 52.95767277567256,
+          "women_score": 47.34919021453698,
+          "stamina_min": 6.280262300256075,
+          "joint_pareto_score": 37.04344595536616,
+          "stamina_score": 20.271817712157215,
+          "mean_rms_angle_deg_m_w": [
+            13.753849556682782,
+            16.40545979812988
+          ],
+          "mean_equivalent_force_N_m_w": [
+            213.19546655413694,
+            213.68398090834097
+          ],
+          "mean_positive_power_W": 0.027760764322779487,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WEDGE_SUPINE",
+            "pelvic_tilt_deg": 25.0,
+            "wedge_lift_cm": 20.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 47.34919021453698,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 47.245646306543804,
+          "rank": 3,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 18.685161249812303,
+          "women_score": 77.1731200768177,
+          "stamina_min": 1.5051453175169742,
+          "joint_pareto_score": 20.23259505842583,
+          "stamina_score": 5.743701472667857,
+          "mean_rms_angle_deg_m_w": [
+            31.90094735519269,
+            8.336408501565147
+          ],
+          "mean_equivalent_force_N_m_w": [
+            473.8638686190136,
+            109.72439446886838
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": -15.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 5.743701472667857,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 5.71405656354828,
+          "rank": 19,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gemma-4-26b",
+            "gemini-3.7-flash",
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "gemini-3.1-pro",
+            "gemma-4-31b",
+            "claude-sonnet-5-5",
+            "claude-opus-5-6",
+            "claude-opus-5-5",
+            "claude-opus-4-5"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 52.96460598873284,
+          "women_score": 47.34624406868857,
+          "stamina_min": 6.279928980599744,
+          "joint_pareto_score": 37.04377158478256,
+          "stamina_score": 20.270959899657488,
+          "mean_rms_angle_deg_m_w": [
+            13.753849556682782,
+            16.40545979812988
+          ],
+          "mean_equivalent_force_N_m_w": [
+            213.16562022462585,
+            213.6966991686902
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 25.0,
+            "wedge_lift_cm": 20.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 37.04377158478256,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 36.62392304641567,
+          "rank": 4,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-sonnet-4-6"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 0
+    },
+    {
+      "men_score": 52.24857442651714,
+      "women_score": 47.202642891411955,
+      "stamina_min": 6.220814848739476,
+      "joint_pareto_score": 36.746194443422965,
+      "stamina_score": 20.118534647844427,
+      "mean_rms_angle_deg_m_w": [
+        13.9523212039173,
+        16.449550540115702
+      ],
+      "mean_equivalent_force_N_m_w": [
+        216.2509091069805,
+        214.31434960217885
+      ],
+      "mean_positive_power_W": 0.08086469701066878,
+      "motion_pass": false,
+      "below_minimum": [
+        "cadence_hz",
+        "stroke_amplitude_cm"
+      ],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 9.0,
+        "stroke_amplitude_cm": 3.0,
+        "cadence_hz": 0.6
+      },
+      "raw_physics_score": 36.746194443422965,
+      "realistic_motion_score": 0.0,
+      "floor_rescore": 36.54509125578491,
+      "rank": 5,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "claude-sonnet-4-6",
+        "claude-opus-4-6"
+      ],
+      "eligible_rank": null,
+      "eligible_pareto_status": null,
+      "eligible_dominators": [],
+      "model": "claude-opus-4-5",
+      "personality_archetype": "Slow Motion CAT Walk",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 61.95575793175037,
+          "women_score": 72.50952909384847,
+          "stamina_min": 11.041049052786272,
+          "joint_pareto_score": 51.77338981062349,
+          "stamina_score": 30.891787861289828,
+          "mean_rms_angle_deg_m_w": [
+            10.290238563902626,
+            9.317584531172768
+          ],
+          "mean_equivalent_force_N_m_w": [
+            176.99550649417114,
+            124.28008210066396
+          ],
+          "mean_positive_power_W": 3.936495640278003,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "QUAD2_HANDS",
+            "pelvic_tilt_deg": -5.0,
+            "wedge_lift_cm": 3.0,
+            "stroke_amplitude_cm": 10.2,
+            "cadence_hz": 0.88
+          },
+          "raw_physics_score": 61.95575793175037,
+          "realistic_motion_score": 61.95575793175037,
+          "floor_rescore": 61.95575793175037,
+          "rank": 5,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash"
+          ],
+          "eligible_rank": 4,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 52.24857442651714,
+          "women_score": 47.202642891411955,
+          "stamina_min": 6.220814848739476,
+          "joint_pareto_score": 36.746194443422965,
+          "stamina_score": 20.118534647844427,
+          "mean_rms_angle_deg_m_w": [
+            13.9523212039173,
+            16.449550540115702
+          ],
+          "mean_equivalent_force_N_m_w": [
+            216.2509091069805,
+            214.31434960217885
+          ],
+          "mean_positive_power_W": 0.08086469701066878,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 10.0,
+            "wedge_lift_cm": 9.0,
+            "stroke_amplitude_cm": 3.0,
+            "cadence_hz": 0.6
+          },
+          "raw_physics_score": 47.202642891411955,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 47.10940079925577,
+          "rank": 4,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 18.706776985364314,
+          "women_score": 78.24113472553283,
+          "stamina_min": 1.507453832971189,
+          "joint_pareto_score": 20.343129639494567,
+          "stamina_score": 5.752004153393508,
+          "mean_rms_angle_deg_m_w": [
+            31.871941012479674,
+            8.071137109441901
+          ],
+          "mean_equivalent_force_N_m_w": [
+            473.49720905089777,
+            106.3644969948348
+          ],
+          "mean_positive_power_W": 0.08086469701066878,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": -10.0,
+            "wedge_lift_cm": 3.0,
+            "stroke_amplitude_cm": 3.0,
+            "cadence_hz": 0.6
+          },
+          "raw_physics_score": 5.752004153393508,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 5.7381349731084486,
+          "rank": 18,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gemma-4-26b",
+            "gemini-3.7-flash",
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "gemini-3.1-pro",
+            "gemma-4-31b",
+            "claude-sonnet-5-5",
+            "claude-opus-5-6",
+            "claude-opus-5-5"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 52.24857442651714,
+          "women_score": 47.202642891411955,
+          "stamina_min": 6.220814848739476,
+          "joint_pareto_score": 36.746194443422965,
+          "stamina_score": 20.118534647844427,
+          "mean_rms_angle_deg_m_w": [
+            13.9523212039173,
+            16.449550540115702
+          ],
+          "mean_equivalent_force_N_m_w": [
+            216.2509091069805,
+            214.31434960217885
+          ],
+          "mean_positive_power_W": 0.08086469701066878,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 10.0,
+            "wedge_lift_cm": 9.0,
+            "stroke_amplitude_cm": 3.0,
+            "cadence_hz": 0.6
+          },
+          "raw_physics_score": 36.746194443422965,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 36.54509125578491,
+          "rank": 5,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-sonnet-4-6",
+            "claude-opus-4-6"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 1
+    },
+    {
+      "men_score": 50.82613161660827,
+      "women_score": 47.155847061847,
+      "stamina_min": 6.11480538456239,
+      "joint_pareto_score": 36.23113499035236,
+      "stamina_score": 19.84372546978923,
+      "mean_rms_angle_deg_m_w": [
+        14.155052044727947,
+        16.45042653705991
+      ],
+      "mean_equivalent_force_N_m_w": [
+        222.5107956555896,
+        214.51587396413456
+      ],
+      "mean_positive_power_W": 0.8883444583289436,
+      "motion_pass": true,
+      "below_minimum": [],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 12.0,
+        "wedge_lift_cm": 10.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 1.0
+      },
+      "raw_physics_score": 36.23113499035236,
+      "realistic_motion_score": 36.23113499035236,
+      "floor_rescore": 36.23113499035236,
+      "rank": 6,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5"
+      ],
+      "eligible_rank": 1,
+      "eligible_pareto_status": "PARETO_FRONTIER",
+      "eligible_dominators": [],
+      "model": "gemini-3.5-flash",
+      "personality_archetype": "Four by Ten Pillow Rig",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 75.10959302780734,
+          "women_score": 96.05070046709612,
+          "stamina_min": 11.116367807995223,
+          "joint_pareto_score": 60.723822752244004,
+          "stamina_score": 31.03711651496313,
+          "mean_rms_angle_deg_m_w": [
+            7.720391421667258,
+            2.9132072624176084
+          ],
+          "mean_equivalent_force_N_m_w": [
+            129.88157779141696,
+            40.77190585641081
+          ],
+          "mean_positive_power_W": 1.3035810876244935,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "QUAD1_ELBOWS",
+            "pelvic_tilt_deg": 4.5,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 4.2,
+            "cadence_hz": 1.1
+          },
+          "raw_physics_score": 75.10959302780734,
+          "realistic_motion_score": 75.10959302780734,
+          "floor_rescore": 75.10959302780734,
+          "rank": 2,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra"
+          ],
+          "eligible_rank": 1,
+          "eligible_pareto_status": "PARETO_FRONTIER",
+          "eligible_dominators": []
+        },
+        "women_optimal": {
+          "men_score": 50.064190861891,
+          "women_score": 45.55518001976184,
+          "stamina_min": 5.7876163560308225,
+          "joint_pareto_score": 35.11400859072412,
+          "stamina_score": 18.983499032668593,
+          "mean_rms_angle_deg_m_w": [
+            14.570071759322266,
+            17.004296063800446
+          ],
+          "mean_equivalent_force_N_m_w": [
+            226.05553819064443,
+            221.60238784011537
+          ],
+          "mean_positive_power_W": 0.23774220921136616,
+          "motion_pass": false,
+          "below_minimum": [
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 18.5,
+            "wedge_lift_cm": 6.5,
+            "stroke_amplitude_cm": 2.8,
+            "cadence_hz": 0.9
+          },
+          "raw_physics_score": 45.55518001976184,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 45.47135663374825,
+          "rank": 13,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-5.6-luna",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.2-astra"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.33447520746661,
+          "women_score": 92.71063837197607,
+          "stamina_min": 1.5765087813203615,
+          "joint_pareto_score": 22.073111849295543,
+          "stamina_score": 5.999688902511592,
+          "mean_rms_angle_deg_m_w": [
+            31.140963296740473,
+            4.179359888773817
+          ],
+          "mean_equivalent_force_N_m_w": [
+            463.91980425711694,
+            56.42353119394196
+          ],
+          "mean_positive_power_W": 0.26089680023195216,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 2.0,
+            "wedge_lift_cm": 4.0,
+            "stroke_amplitude_cm": 3.5,
+            "cadence_hz": 0.8
+          },
+          "raw_physics_score": 5.999688902511592,
+          "realistic_motion_score": 5.999688902511592,
+          "floor_rescore": 5.999688902511592,
+          "rank": 11,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gemma-4-26b",
+            "gemini-3.7-flash"
+          ],
+          "eligible_rank": 1,
+          "eligible_pareto_status": "PARETO_FRONTIER",
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 50.82613161660827,
+          "women_score": 47.155847061847,
+          "stamina_min": 6.11480538456239,
+          "joint_pareto_score": 36.23113499035236,
+          "stamina_score": 19.84372546978923,
+          "mean_rms_angle_deg_m_w": [
+            14.155052044727947,
+            16.45042653705991
+          ],
+          "mean_equivalent_force_N_m_w": [
+            222.5107956555896,
+            214.51587396413456
+          ],
+          "mean_positive_power_W": 0.8883444583289436,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WEDGE_SUPINE",
+            "pelvic_tilt_deg": 12.0,
+            "wedge_lift_cm": 10.0,
+            "stroke_amplitude_cm": 4.0,
+            "cadence_hz": 1.0
+          },
+          "raw_physics_score": 36.23113499035236,
+          "realistic_motion_score": 36.23113499035236,
+          "floor_rescore": 36.23113499035236,
+          "rank": 6,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5"
+          ],
+          "eligible_rank": 1,
+          "eligible_pareto_status": "PARETO_FRONTIER",
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 3
+    },
+    {
+      "men_score": 50.25592839426819,
+      "women_score": 46.72569313857611,
+      "stamina_min": 5.998287514307163,
+      "joint_pareto_score": 35.800195156654404,
+      "stamina_score": 19.53948574985369,
+      "mean_rms_angle_deg_m_w": [
+        14.327089591860393,
+        16.598776613509653
+      ],
+      "mean_equivalent_force_N_m_w": [
+        225.05350855498807,
+        216.38569770175405
+      ],
+      "mean_positive_power_W": 0.8883444583289436,
+      "motion_pass": true,
+      "below_minimum": [],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 12.0,
+        "wedge_lift_cm": 12.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 1.0
+      },
+      "raw_physics_score": 35.800195156654404,
+      "realistic_motion_score": 35.800195156654404,
+      "floor_rescore": 35.800195156654404,
+      "rank": 7,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "gemini-3.5-flash"
+      ],
+      "eligible_rank": 2,
+      "eligible_pareto_status": "DOMINATED",
+      "eligible_dominators": [
+        "gemini-3.5-flash"
+      ],
+      "model": "gemini-3.7-flash",
+      "personality_archetype": "Four by Twelve Pillow Rig",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 72.59577152002136,
+          "women_score": 46.738466769184306,
+          "stamina_min": 6.3507319712566925,
+          "joint_pareto_score": 41.09407817059334,
+          "stamina_score": 20.452760911193632,
+          "mean_rms_angle_deg_m_w": [
+            8.240955809103678,
+            16.57608717231864
+          ],
+          "mean_equivalent_force_N_m_w": [
+            138.66497079803707,
+            216.33510674989287
+          ],
+          "mean_positive_power_W": 1.4964578812015894,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "EDGE_OF_BED_STANDING",
+            "pelvic_tilt_deg": 4.5,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 4.5,
+            "cadence_hz": 1.1
+          },
+          "raw_physics_score": 72.59577152002136,
+          "realistic_motion_score": 72.59577152002136,
+          "floor_rescore": 72.59577152002136,
+          "rank": 3,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash"
+          ],
+          "eligible_rank": 2,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 49.3678710323322,
+          "women_score": 44.94791404434616,
+          "stamina_min": 5.63973670021049,
+          "joint_pareto_score": 34.55150643794921,
+          "stamina_score": 18.58861451546929,
+          "mean_rms_angle_deg_m_w": [
+            14.796298499217746,
+            17.23593912910568
+          ],
+          "mean_equivalent_force_N_m_w": [
+            229.24642701347997,
+            224.35365030558896
+          ],
+          "mean_positive_power_W": 0.13311061236324165,
+          "motion_pass": false,
+          "below_minimum": [
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 18.0,
+            "wedge_lift_cm": 5.0,
+            "stroke_amplitude_cm": 2.5,
+            "cadence_hz": 0.8
+          },
+          "raw_physics_score": 44.94791404434616,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 44.85790255760971,
+          "rank": 14,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-5.6-luna",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.2-astra",
+            "gemini-3.5-flash"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.393308637466877,
+          "women_score": 94.19882804418191,
+          "stamina_min": 1.5830584726575188,
+          "joint_pareto_score": 22.24194801417469,
+          "stamina_score": 6.023113612536332,
+          "mean_rms_angle_deg_m_w": [
+            31.082502076403102,
+            3.7195272617164497
+          ],
+          "mean_equivalent_force_N_m_w": [
+            463.05107195359386,
+            49.93251613397019
+          ],
+          "mean_positive_power_W": 0.17478047359289045,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 3.5,
+            "cadence_hz": 0.7
+          },
+          "raw_physics_score": 6.023113612536332,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 6.020672977546338,
+          "rank": 10,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gemma-4-26b"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 50.25592839426819,
+          "women_score": 46.72569313857611,
+          "stamina_min": 5.998287514307163,
+          "joint_pareto_score": 35.800195156654404,
+          "stamina_score": 19.53948574985369,
+          "mean_rms_angle_deg_m_w": [
+            14.327089591860393,
+            16.598776613509653
+          ],
+          "mean_equivalent_force_N_m_w": [
+            225.05350855498807,
+            216.38569770175405
+          ],
+          "mean_positive_power_W": 0.8883444583289436,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WEDGE_SUPINE",
+            "pelvic_tilt_deg": 12.0,
+            "wedge_lift_cm": 12.0,
+            "stroke_amplitude_cm": 4.0,
+            "cadence_hz": 1.0
+          },
+          "raw_physics_score": 35.800195156654404,
+          "realistic_motion_score": 35.800195156654404,
+          "floor_rescore": 35.800195156654404,
+          "rank": 7,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gemini-3.5-flash"
+          ],
+          "eligible_rank": 2,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash"
+          ]
+        }
+      },
+      "passing_configurations": 2
+    },
+    {
+      "men_score": 50.15820736291171,
+      "women_score": 46.65906885213561,
+      "stamina_min": 5.981626895303257,
+      "joint_pareto_score": 35.733289951015955,
+      "stamina_score": 19.495794390938652,
+      "mean_rms_angle_deg_m_w": [
+        14.362657289301708,
+        16.457019954080728
+      ],
+      "mean_equivalent_force_N_m_w": [
+        225.519283879547,
+        216.6843273087047
+      ],
+      "mean_positive_power_W": 1.310732639258044,
+      "motion_pass": true,
+      "below_minimum": [],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 9.7,
+        "wedge_lift_cm": 5.5,
+        "stroke_amplitude_cm": 4.8,
+        "cadence_hz": 1.11
+      },
+      "raw_physics_score": 35.733289951015955,
+      "realistic_motion_score": 35.733289951015955,
+      "floor_rescore": 35.733289951015955,
+      "rank": 8,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "gemini-3.5-flash",
+        "gemini-3.7-flash"
+      ],
+      "eligible_rank": 3,
+      "eligible_pareto_status": "DOMINATED",
+      "eligible_dominators": [
+        "gemini-3.5-flash",
+        "gemini-3.7-flash"
+      ],
+      "model": "claude-sonnet-5-5",
+      "personality_archetype": "High Ride Cruise Control",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 19.073610908822747,
+          "women_score": 89.01559345455667,
+          "stamina_min": 1.5476497249391927,
+          "joint_pareto_score": 21.55230649734756,
+          "stamina_score": 5.896336400240415,
+          "mean_rms_angle_deg_m_w": [
+            31.17389447304874,
+            3.8235273985628497
+          ],
+          "mean_equivalent_force_N_m_w": [
+            467.84250495885397,
+            70.7379602458967
+          ],
+          "mean_positive_power_W": 2.521404513741653,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 9.4,
+            "wedge_lift_cm": 6.7,
+            "stroke_amplitude_cm": 4.7,
+            "cadence_hz": 1.4
+          },
+          "raw_physics_score": 19.073610908822747,
+          "realistic_motion_score": 19.073610908822747,
+          "floor_rescore": 19.073610908822747,
+          "rank": 19,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "gpt-5.6-luna"
+          ],
+          "eligible_rank": 11,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 50.15087349853717,
+          "women_score": 46.72339123594659,
+          "stamina_min": 5.9916762761026,
+          "joint_pareto_score": 35.76406401276823,
+          "stamina_score": 19.522153896715928,
+          "mean_rms_angle_deg_m_w": [
+            14.412826012244238,
+            16.476996114520333
+          ],
+          "mean_equivalent_force_N_m_w": [
+            225.55092342076077,
+            216.4027365005503
+          ],
+          "mean_positive_power_W": 1.0913562432442154,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 10.1,
+            "wedge_lift_cm": 5.4,
+            "stroke_amplitude_cm": 4.9,
+            "cadence_hz": 1.03
+          },
+          "raw_physics_score": 46.72339123594659,
+          "realistic_motion_score": 46.72339123594659,
+          "floor_rescore": 46.72339123594659,
+          "rank": 10,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-5.6-luna",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku"
+          ],
+          "eligible_rank": 3,
+          "eligible_pareto_status": "PARETO_FRONTIER",
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.187562363583506,
+          "women_score": 92.4506252100017,
+          "stamina_min": 1.5602089988578611,
+          "joint_pareto_score": 21.924923449068906,
+          "stamina_score": 5.941342656205515,
+          "mean_rms_angle_deg_m_w": [
+            31.2540101867973,
+            3.94377340215827
+          ],
+          "mean_equivalent_force_N_m_w": [
+            466.1082961093036,
+            57.510421712157424
+          ],
+          "mean_positive_power_W": 0.9482268726227158,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 9.2,
+            "wedge_lift_cm": 5.5,
+            "stroke_amplitude_cm": 5.5,
+            "cadence_hz": 0.91
+          },
+          "raw_physics_score": 5.941342656205515,
+          "realistic_motion_score": 5.941342656205515,
+          "floor_rescore": 5.941342656205515,
+          "rank": 15,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gemma-4-26b",
+            "gemini-3.7-flash",
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "gemini-3.1-pro",
+            "gemma-4-31b"
+          ],
+          "eligible_rank": 3,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.8-flash"
+          ]
+        },
+        "joint_pareto_optimal": {
+          "men_score": 50.15820736291171,
+          "women_score": 46.65906885213561,
+          "stamina_min": 5.981626895303257,
+          "joint_pareto_score": 35.733289951015955,
+          "stamina_score": 19.495794390938652,
+          "mean_rms_angle_deg_m_w": [
+            14.362657289301708,
+            16.457019954080728
+          ],
+          "mean_equivalent_force_N_m_w": [
+            225.519283879547,
+            216.6843273087047
+          ],
+          "mean_positive_power_W": 1.310732639258044,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 9.7,
+            "wedge_lift_cm": 5.5,
+            "stroke_amplitude_cm": 4.8,
+            "cadence_hz": 1.11
+          },
+          "raw_physics_score": 35.733289951015955,
+          "realistic_motion_score": 35.733289951015955,
+          "floor_rescore": 35.733289951015955,
+          "rank": 8,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash"
+          ],
+          "eligible_rank": 3,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash"
+          ]
+        }
+      },
+      "passing_configurations": 4
+    },
+    {
+      "men_score": 49.93031384543727,
+      "women_score": 46.001512817016014,
+      "stamina_min": 5.855136193594532,
+      "joint_pareto_score": 35.307182513708966,
+      "stamina_score": 19.16252690381391,
+      "mean_rms_angle_deg_m_w": [
+        14.442763325048546,
+        16.69856364383469
+      ],
+      "mean_equivalent_force_N_m_w": [
+        226.5990066791276,
+        219.59442886838931
+      ],
+      "mean_positive_power_W": 1.1500756908183998,
+      "motion_pass": true,
+      "below_minimum": [],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 12.0,
+        "wedge_lift_cm": 4.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 1.2
+      },
+      "raw_physics_score": 35.307182513708966,
+      "realistic_motion_score": 35.307182513708966,
+      "floor_rescore": 35.307182513708966,
+      "rank": 9,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5"
+      ],
+      "eligible_rank": 4,
+      "eligible_pareto_status": "DOMINATED",
+      "eligible_dominators": [
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5"
+      ],
+      "model": "gpt-5.6-sol",
+      "personality_archetype": "Four Centimetre CAT Nap",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 49.10261193353983,
+          "women_score": 45.57940196785998,
+          "stamina_min": 5.72536046414269,
+          "joint_pareto_score": 34.7920570255369,
+          "stamina_score": 18.817724348377794,
+          "mean_rms_angle_deg_m_w": [
+            14.805904978959566,
+            17.01365000124481
+          ],
+          "mean_equivalent_force_N_m_w": [
+            230.38389303746618,
+            221.477966800213
+          ],
+          "mean_positive_power_W": 0.4548323626644186,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WEDGE_SUPINE",
+            "pelvic_tilt_deg": 9.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 4.0,
+            "cadence_hz": 0.8
+          },
+          "raw_physics_score": 49.10261193353983,
+          "realistic_motion_score": 49.10261193353983,
+          "floor_rescore": 49.10261193353983,
+          "rank": 6,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5"
+          ],
+          "eligible_rank": 5,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 51.335699828130664,
+          "women_score": 46.5506233222776,
+          "stamina_min": 6.044385792144963,
+          "joint_pareto_score": 36.08364882146803,
+          "stamina_score": 19.660128626441036,
+          "mean_rms_angle_deg_m_w": [
+            14.216758157260076,
+            16.674384617740916
+          ],
+          "mean_equivalent_force_N_m_w": [
+            220.3090321003121,
+            217.16744078834924
+          ],
+          "mean_positive_power_W": 0.08086469701066878,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 12.0,
+            "wedge_lift_cm": 4.0,
+            "stroke_amplitude_cm": 3.0,
+            "cadence_hz": 0.6
+          },
+          "raw_physics_score": 46.5506233222776,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 46.45999394495777,
+          "rank": 11,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.455402675265606,
+          "women_score": 94.21243708888508,
+          "stamina_min": 1.5899916179624756,
+          "joint_pareto_score": 22.29723185418049,
+          "stamina_score": 6.047897013691414,
+          "mean_rms_angle_deg_m_w": [
+            31.0229018892835,
+            3.7743474201482328
+          ],
+          "mean_equivalent_force_N_m_w": [
+            462.1427164431475,
+            49.873063834018936
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": -2.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 6.047897013691414,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 6.014918688337082,
+          "rank": 7,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 49.93031384543727,
+          "women_score": 46.001512817016014,
+          "stamina_min": 5.855136193594532,
+          "joint_pareto_score": 35.307182513708966,
+          "stamina_score": 19.16252690381391,
+          "mean_rms_angle_deg_m_w": [
+            14.442763325048546,
+            16.69856364383469
+          ],
+          "mean_equivalent_force_N_m_w": [
+            226.5990066791276,
+            219.59442886838931
+          ],
+          "mean_positive_power_W": 1.1500756908183998,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 12.0,
+            "wedge_lift_cm": 4.0,
+            "stroke_amplitude_cm": 4.0,
+            "cadence_hz": 1.2
+          },
+          "raw_physics_score": 35.307182513708966,
+          "realistic_motion_score": 35.307182513708966,
+          "floor_rescore": 35.307182513708966,
+          "rank": 9,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5"
+          ],
+          "eligible_rank": 4,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5"
+          ]
+        }
+      },
+      "passing_configurations": 2
+    },
+    {
+      "men_score": 49.29909025267811,
+      "women_score": 44.753012688424086,
+      "stamina_min": 5.601402172617341,
+      "joint_pareto_score": 34.42165418375032,
+      "stamina_score": 18.485620370661245,
+      "mean_rms_angle_deg_m_w": [
+        14.83114109035797,
+        17.318682038043544
+      ],
+      "mean_equivalent_force_N_m_w": [
+        229.45668786518624,
+        225.22363670686195
+      ],
+      "mean_positive_power_W": 0.02079853318175645,
+      "motion_pass": false,
+      "below_minimum": [
+        "cadence_hz",
+        "stroke_amplitude_cm"
+      ],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 7.88,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5
+      },
+      "raw_physics_score": 34.42165418375032,
+      "realistic_motion_score": 0.0,
+      "floor_rescore": 34.03459214228951,
+      "rank": 10,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5",
+        "gpt-5.6-sol"
+      ],
+      "eligible_rank": null,
+      "eligible_pareto_status": null,
+      "eligible_dominators": [],
+      "model": "gpt-6.1-terra",
+      "personality_archetype": "Level Headed CAT Nap",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 80.0945153629067,
+          "women_score": 99.54372690094415,
+          "stamina_min": 11.116367807995223,
+          "joint_pareto_score": 62.781643482694534,
+          "stamina_score": 31.03711651496313,
+          "mean_rms_angle_deg_m_w": [
+            7.196349889382178,
+            1.02687622355373
+          ],
+          "mean_equivalent_force_N_m_w": [
+            112.4223696162408,
+            13.597329586064719
+          ],
+          "mean_positive_power_W": 0.027760764322779487,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "QUAD1_ELBOWS",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 80.0945153629067,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 79.05396359405192,
+          "rank": 1,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "women_optimal": {
+          "men_score": 41.49852219853493,
+          "women_score": 38.95698000744895,
+          "stamina_min": 4.273154114096595,
+          "joint_pareto_score": 28.782172022471155,
+          "stamina_score": 14.748667325859202,
+          "mean_rms_angle_deg_m_w": [
+            17.457939797918844,
+            19.615655959971463
+          ],
+          "mean_equivalent_force_N_m_w": [
+            268.7995267786174,
+            253.95660167225557
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 15.6,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 38.95698000744895,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 38.85056173739399,
+          "rank": 19,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-5-5",
+            "claude-opus-5-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-5.6-luna",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.2-astra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemma-4-26b",
+            "gemma-4-31b",
+            "gemini-3.1-pro"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.470020424249633,
+          "women_score": 94.59453561284809,
+          "stamina_min": 1.5916201921132647,
+          "joint_pareto_score": 22.340086429153267,
+          "stamina_score": 6.0537166613669,
+          "mean_rms_angle_deg_m_w": [
+            31.00678057493245,
+            3.639463925366325
+          ],
+          "mean_equivalent_force_N_m_w": [
+            461.9264877486063,
+            48.098246738753005
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 6.0537166613669,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 6.020672977546338,
+          "rank": 2,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 49.29909025267811,
+          "women_score": 44.753012688424086,
+          "stamina_min": 5.601402172617341,
+          "joint_pareto_score": 34.42165418375032,
+          "stamina_score": 18.485620370661245,
+          "mean_rms_angle_deg_m_w": [
+            14.83114109035797,
+            17.318682038043544
+          ],
+          "mean_equivalent_force_N_m_w": [
+            229.45668786518624,
+            225.22363670686195
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 7.88,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 34.42165418375032,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 34.03459214228951,
+          "rank": 10,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 0
+    },
+    {
+      "men_score": 43.746350742003436,
+      "women_score": 50.2123132833794,
+      "stamina_min": 5.400384562284268,
+      "joint_pareto_score": 34.030492505646585,
+      "stamina_score": 17.941247730937434,
+      "mean_rms_angle_deg_m_w": [
+        16.57493873918275,
+        14.782324352298106
+      ],
+      "mean_equivalent_force_N_m_w": [
+        256.8380965705904,
+        201.62658144547345
+      ],
+      "mean_positive_power_W": 2.1534555843804237,
+      "motion_pass": true,
+      "below_minimum": [],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 8.7,
+        "wedge_lift_cm": 3.0,
+        "stroke_amplitude_cm": 5.2,
+        "cadence_hz": 1.18
+      },
+      "raw_physics_score": 34.030492505646585,
+      "realistic_motion_score": 34.030492505646585,
+      "floor_rescore": 34.030492505646585,
+      "rank": 11,
+      "pareto_status": "PARETO_FRONTIER",
+      "dominators": [],
+      "eligible_rank": 5,
+      "eligible_pareto_status": "PARETO_FRONTIER",
+      "eligible_dominators": [],
+      "model": "claude-opus-5-6",
+      "personality_archetype": "Leaning Tower of Pillows",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 43.762911010297486,
+          "women_score": 46.45211384535241,
+          "stamina_min": 5.219596945354943,
+          "joint_pareto_score": 32.85470998639012,
+          "stamina_score": 17.445411964900455,
+          "mean_rms_angle_deg_m_w": [
+            16.504330258753335,
+            15.475924696038692
+          ],
+          "mean_equivalent_force_N_m_w": [
+            256.7320231154471,
+            217.4659390326241
+          ],
+          "mean_positive_power_W": 4.117568104979524,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_LEAN",
+            "pelvic_tilt_deg": 5.0,
+            "wedge_lift_cm": 3.0,
+            "stroke_amplitude_cm": 7.1,
+            "cadence_hz": 1.19
+          },
+          "raw_physics_score": 43.762911010297486,
+          "realistic_motion_score": 43.762911010297486,
+          "floor_rescore": 43.762911010297486,
+          "rank": 8,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5",
+            "claude-opus-4-6"
+          ],
+          "eligible_rank": 6,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 43.88021050689714,
+          "women_score": 52.58009167240832,
+          "stamina_min": 5.48755173988599,
+          "joint_pareto_score": 34.74403540968521,
+          "stamina_score": 18.178194068767215,
+          "mean_rms_angle_deg_m_w": [
+            16.556057622320235,
+            14.302579435708433
+          ],
+          "mean_equivalent_force_N_m_w": [
+            256.14319014072487,
+            192.25877269892513
+          ],
+          "mean_positive_power_W": 1.2348152716648955,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_LEAN",
+            "pelvic_tilt_deg": 9.0,
+            "wedge_lift_cm": 3.0,
+            "stroke_amplitude_cm": 3.7,
+            "cadence_hz": 1.23
+          },
+          "raw_physics_score": 52.58009167240832,
+          "realistic_motion_score": 52.58009167240832,
+          "floor_rescore": 52.58009167240832,
+          "rank": 2,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": 2,
+          "eligible_pareto_status": "PARETO_FRONTIER",
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 18.918484506065088,
+          "women_score": 89.33057928427095,
+          "stamina_min": 1.5305359987265272,
+          "joint_pareto_score": 21.44409022686979,
+          "stamina_score": 5.834939853310026,
+          "mean_rms_angle_deg_m_w": [
+            31.409491953697895,
+            4.079612679439427
+          ],
+          "mean_equivalent_force_N_m_w": [
+            470.1771434237728,
+            69.58131890292363
+          ],
+          "mean_positive_power_W": 2.5647224794426204,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 2.0,
+            "wedge_lift_cm": 2.1,
+            "stroke_amplitude_cm": 6.9,
+            "cadence_hz": 1.09
+          },
+          "raw_physics_score": 5.834939853310026,
+          "realistic_motion_score": 5.834939853310026,
+          "floor_rescore": 5.834939853310026,
+          "rank": 16,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gemma-4-26b",
+            "gemini-3.7-flash",
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "gemini-3.1-pro",
+            "gemma-4-31b",
+            "claude-sonnet-5-5"
+          ],
+          "eligible_rank": 4,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "claude-sonnet-5-5"
+          ]
+        },
+        "joint_pareto_optimal": {
+          "men_score": 43.746350742003436,
+          "women_score": 50.2123132833794,
+          "stamina_min": 5.400384562284268,
+          "joint_pareto_score": 34.030492505646585,
+          "stamina_score": 17.941247730937434,
+          "mean_rms_angle_deg_m_w": [
+            16.57493873918275,
+            14.782324352298106
+          ],
+          "mean_equivalent_force_N_m_w": [
+            256.8380965705904,
+            201.62658144547345
+          ],
+          "mean_positive_power_W": 2.1534555843804237,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_LEAN",
+            "pelvic_tilt_deg": 8.7,
+            "wedge_lift_cm": 3.0,
+            "stroke_amplitude_cm": 5.2,
+            "cadence_hz": 1.18
+          },
+          "raw_physics_score": 34.030492505646585,
+          "realistic_motion_score": 34.030492505646585,
+          "floor_rescore": 34.030492505646585,
+          "rank": 11,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": 5,
+          "eligible_pareto_status": "PARETO_FRONTIER",
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 4
+    },
+    {
+      "men_score": 46.52862379051192,
+      "women_score": 46.100332208846304,
+      "stamina_min": 5.550055723717705,
+      "joint_pareto_score": 34.01458230826544,
+      "stamina_score": 18.347257851053005,
+      "mean_rms_angle_deg_m_w": [
+        14.901021464383543,
+        16.755787027615007
+      ],
+      "mean_equivalent_force_N_m_w": [
+        242.55713479296494,
+        219.13829546771623
+      ],
+      "mean_positive_power_W": 2.902221345360651,
+      "motion_pass": true,
+      "below_minimum": [],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 8.0,
+        "wedge_lift_cm": 10.0,
+        "stroke_amplitude_cm": 5.5,
+        "cadence_hz": 1.2
+      },
+      "raw_physics_score": 34.01458230826544,
+      "realistic_motion_score": 34.01458230826544,
+      "floor_rescore": 34.01458230826544,
+      "rank": 12,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5"
+      ],
+      "eligible_rank": 6,
+      "eligible_pareto_status": "DOMINATED",
+      "eligible_dominators": [
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5"
+      ],
+      "model": "gemini-3.8-flash",
+      "personality_archetype": "Midrange Mattress Mechanic",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 71.08737905232104,
+          "women_score": 46.637156462726956,
+          "stamina_min": 6.32462814762343,
+          "joint_pareto_score": 40.73343098445026,
+          "stamina_score": 20.38583062955394,
+          "mean_rms_angle_deg_m_w": [
+            8.292860878119177,
+            16.59259401211822
+          ],
+          "mean_equivalent_force_N_m_w": [
+            143.95548756619345,
+            216.7776448834889
+          ],
+          "mean_positive_power_W": 2.1110326219703675,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "EDGE_OF_BED_STANDING",
+            "pelvic_tilt_deg": 4.5,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 5.0,
+            "cadence_hz": 1.15
+          },
+          "raw_physics_score": 71.08737905232104,
+          "realistic_motion_score": 71.08737905232104,
+          "floor_rescore": 71.08737905232104,
+          "rank": 4,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash"
+          ],
+          "eligible_rank": 3,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 52.03893760910187,
+          "women_score": 47.050743293056605,
+          "stamina_min": 6.180185098488264,
+          "joint_pareto_score": 36.59363056987924,
+          "stamina_score": 20.013432817120044,
+          "mean_rms_angle_deg_m_w": [
+            13.938156953160494,
+            16.43749347890603
+          ],
+          "mean_equivalent_force_N_m_w": [
+            217.20295082904613,
+            214.98034605653933
+          ],
+          "mean_positive_power_W": 0.4982912579685213,
+          "motion_pass": false,
+          "below_minimum": [
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 12.0,
+            "wedge_lift_cm": 6.5,
+            "stroke_amplitude_cm": 3.0,
+            "cadence_hz": 1.1
+          },
+          "raw_physics_score": 47.050743293056605,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 46.944081054539694,
+          "rank": 8,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-6.3-astra"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.304843588658358,
+          "women_score": 93.50372397639283,
+          "stamina_min": 1.5732134749189686,
+          "joint_pareto_score": 22.11005821421109,
+          "stamina_score": 5.987898954274457,
+          "mean_rms_angle_deg_m_w": [
+            31.15575199148565,
+            3.7955418576107034
+          ],
+          "mean_equivalent_force_N_m_w": [
+            464.358115060966,
+            53.03885239699312
+          ],
+          "mean_positive_power_W": 0.5173024172049704,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 4.5,
+            "cadence_hz": 0.85
+          },
+          "raw_physics_score": 5.987898954274457,
+          "realistic_motion_score": 5.987898954274457,
+          "floor_rescore": 5.987898954274457,
+          "rank": 12,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gemma-4-26b",
+            "gemini-3.7-flash"
+          ],
+          "eligible_rank": 2,
+          "eligible_pareto_status": "PARETO_FRONTIER",
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 46.52862379051192,
+          "women_score": 46.100332208846304,
+          "stamina_min": 5.550055723717705,
+          "joint_pareto_score": 34.01458230826544,
+          "stamina_score": 18.347257851053005,
+          "mean_rms_angle_deg_m_w": [
+            14.901021464383543,
+            16.755787027615007
+          ],
+          "mean_equivalent_force_N_m_w": [
+            242.55713479296494,
+            219.13829546771623
+          ],
+          "mean_positive_power_W": 2.902221345360651,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WEDGE_SUPINE",
+            "pelvic_tilt_deg": 8.0,
+            "wedge_lift_cm": 10.0,
+            "stroke_amplitude_cm": 5.5,
+            "cadence_hz": 1.2
+          },
+          "raw_physics_score": 34.01458230826544,
+          "realistic_motion_score": 34.01458230826544,
+          "floor_rescore": 34.01458230826544,
+          "rank": 12,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5"
+          ],
+          "eligible_rank": 6,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5"
+          ]
+        }
+      },
+      "passing_configurations": 3
+    },
+    {
+      "men_score": 43.46954658514713,
+      "women_score": 48.60262107583284,
+      "stamina_min": 5.288514372414122,
+      "joint_pareto_score": 33.399593378296494,
+      "stamina_score": 17.635132927021314,
+      "mean_rms_angle_deg_m_w": [
+        16.614846537105297,
+        14.758190254208081
+      ],
+      "mean_equivalent_force_N_m_w": [
+        258.28607310817955,
+        208.28008989084762
+      ],
+      "mean_positive_power_W": 3.3251200162571144,
+      "motion_pass": true,
+      "below_minimum": [],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 1.4
+      },
+      "raw_physics_score": 33.399593378296494,
+      "realistic_motion_score": 33.399593378296494,
+      "floor_rescore": 33.399593378296494,
+      "rank": 13,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "claude-opus-5-6"
+      ],
+      "eligible_rank": 7,
+      "eligible_pareto_status": "DOMINATED",
+      "eligible_dominators": [
+        "claude-opus-5-6"
+      ],
+      "model": "claude-opus-5-5",
+      "personality_archetype": "Freestanding Leaning Tower",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 43.1223000879654,
+          "women_score": 44.01271556679083,
+          "stamina_min": 4.9489898282814,
+          "joint_pareto_score": 31.64187770005796,
+          "stamina_score": 16.691934048831193,
+          "mean_rms_angle_deg_m_w": [
+            16.833064355401774,
+            17.318752753768255
+          ],
+          "mean_equivalent_force_N_m_w": [
+            260.09849589453273,
+            228.42226092383322
+          ],
+          "mean_positive_power_W": 1.6625600081285572,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_LEAN",
+            "pelvic_tilt_deg": 5.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 10.0,
+            "cadence_hz": 0.7
+          },
+          "raw_physics_score": 43.1223000879654,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 43.060201822163194,
+          "rank": 10,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5",
+            "gpt-5.6-sol",
+            "claude-opus-4-6",
+            "claude-opus-5-6",
+            "claude-sonnet-5-6"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "women_optimal": {
+          "men_score": 43.46954658514713,
+          "women_score": 68.78481633380905,
+          "stamina_min": 5.458167543409852,
+          "joint_pareto_score": 37.82450051615758,
+          "stamina_score": 18.098472115566477,
+          "mean_rms_angle_deg_m_w": [
+            16.614846537105297,
+            8.413780851336812
+          ],
+          "mean_equivalent_force_N_m_w": [
+            258.28607310817955,
+            136.06524945055742
+          ],
+          "mean_positive_power_W": 3.3251200162571144,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_UPRIGHT",
+            "pelvic_tilt_deg": 5.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 5.0,
+            "cadence_hz": 1.4
+          },
+          "raw_physics_score": 68.78481633380905,
+          "realistic_motion_score": 68.78481633380905,
+          "floor_rescore": 68.78481633380905,
+          "rank": 1,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": 1,
+          "eligible_pareto_status": "PARETO_FRONTIER",
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 18.807402755364176,
+          "women_score": 84.25929234243887,
+          "stamina_min": 1.5184324615531188,
+          "joint_pareto_score": 20.93687192715761,
+          "stamina_score": 5.791469279407753,
+          "mean_rms_angle_deg_m_w": [
+            31.22419289327132,
+            4.038294957945949
+          ],
+          "mean_equivalent_force_N_m_w": [
+            471.92778978673266,
+            87.10059870668864
+          ],
+          "mean_positive_power_W": 4.259539595623733,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 2.5,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 5.0,
+            "cadence_hz": 1.6
+          },
+          "raw_physics_score": 5.791469279407753,
+          "realistic_motion_score": 5.791469279407753,
+          "floor_rescore": 5.791469279407753,
+          "rank": 17,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gemma-4-26b",
+            "gemini-3.7-flash",
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "gemini-3.1-pro",
+            "gemma-4-31b",
+            "claude-sonnet-5-5",
+            "claude-opus-5-6"
+          ],
+          "eligible_rank": 5,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "claude-sonnet-5-5",
+            "claude-opus-5-6"
+          ]
+        },
+        "joint_pareto_optimal": {
+          "men_score": 43.46954658514713,
+          "women_score": 48.60262107583284,
+          "stamina_min": 5.288514372414122,
+          "joint_pareto_score": 33.399593378296494,
+          "stamina_score": 17.635132927021314,
+          "mean_rms_angle_deg_m_w": [
+            16.614846537105297,
+            14.758190254208081
+          ],
+          "mean_equivalent_force_N_m_w": [
+            258.28607310817955,
+            208.28008989084762
+          ],
+          "mean_positive_power_W": 3.3251200162571144,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_LEAN",
+            "pelvic_tilt_deg": 5.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 5.0,
+            "cadence_hz": 1.4
+          },
+          "raw_physics_score": 33.399593378296494,
+          "realistic_motion_score": 33.399593378296494,
+          "floor_rescore": 33.399593378296494,
+          "rank": 13,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-5-6"
+          ],
+          "eligible_rank": 7,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "claude-opus-5-6"
+          ]
+        }
+      },
+      "passing_configurations": 3
+    },
+    {
+      "men_score": 45.27751069135228,
+      "women_score": 45.79048193105232,
+      "stamina_min": 5.370138352097835,
+      "joint_pareto_score": 33.330047673360944,
+      "stamina_score": 17.858708494180206,
+      "mean_rms_angle_deg_m_w": [
+        15.345558778387465,
+        16.86682343116833
+      ],
+      "mean_equivalent_force_N_m_w": [
+        248.73057683492462,
+        220.5148489291835
+      ],
+      "mean_positive_power_W": 3.1222392830008547,
+      "motion_pass": true,
+      "below_minimum": [],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 12.0,
+        "stroke_amplitude_cm": 6.5,
+        "cadence_hz": 1.1
+      },
+      "raw_physics_score": 33.330047673360944,
+      "realistic_motion_score": 33.330047673360944,
+      "floor_rescore": 33.330047673360944,
+      "rank": 14,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5",
+        "gpt-5.6-sol",
+        "gemini-3.8-flash"
+      ],
+      "eligible_rank": 8,
+      "eligible_pareto_status": "DOMINATED",
+      "eligible_dominators": [
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5",
+        "gpt-5.6-sol",
+        "gemini-3.8-flash"
+      ],
+      "model": "gemma-4-26b",
+      "personality_archetype": "Wedge With a Half Step",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 38.55097582391844,
+          "women_score": 36.653035588224945,
+          "stamina_min": 3.8217985931418914,
+          "joint_pareto_score": 26.65295732128669,
+          "stamina_score": 13.399570790254609,
+          "mean_rms_angle_deg_m_w": [
+            17.918859779824064,
+            20.580869846982218
+          ],
+          "mean_equivalent_force_N_m_w": [
+            285.9662224249903,
+            266.8069628494955
+          ],
+          "mean_positive_power_W": 2.902221345360651,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "MISS2_FOREARMS",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 5.5,
+            "cadence_hz": 1.2
+          },
+          "raw_physics_score": 38.55097582391844,
+          "realistic_motion_score": 38.55097582391844,
+          "floor_rescore": 38.55097582391844,
+          "rank": 14,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5",
+            "gpt-5.6-sol",
+            "claude-opus-4-6",
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
+            "claude-opus-5-5",
+            "claude-sonnet-4-6",
+            "gpt-6-astra"
+          ],
+          "eligible_rank": 9,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5",
+            "gpt-5.6-sol",
+            "claude-opus-5-6",
+            "claude-sonnet-5-6"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 47.927429180052506,
+          "women_score": 44.497040922544066,
+          "stamina_min": 5.470215716354406,
+          "joint_pareto_score": 33.81534071325174,
+          "stamina_score": 18.131178668998242,
+          "mean_rms_angle_deg_m_w": [
+            14.903639768121568,
+            17.09921805015145
+          ],
+          "mean_equivalent_force_N_m_w": [
+            235.8007668481822,
+            226.3970956296766
+          ],
+          "mean_positive_power_W": 1.8262776016236715,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 15.0,
+            "wedge_lift_cm": 18.0,
+            "stroke_amplitude_cm": 4.0,
+            "cadence_hz": 1.4
+          },
+          "raw_physics_score": 44.497040922544066,
+          "realistic_motion_score": 44.497040922544066,
+          "floor_rescore": 44.497040922544066,
+          "rank": 15,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-5.6-luna",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.2-astra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash"
+          ],
+          "eligible_rank": 4,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "claude-sonnet-5-5"
+          ]
+        },
+        "stamina_optimal": {
+          "men_score": 19.42261691684742,
+          "women_score": 94.33649842915825,
+          "stamina_min": 1.586327487120109,
+          "joint_pareto_score": 22.278373325777643,
+          "stamina_score": 6.034800745358533,
+          "mean_rms_angle_deg_m_w": [
+            31.052694592984416,
+            3.6881960127893465
+          ],
+          "mean_equivalent_force_N_m_w": [
+            462.62082336238893,
+            49.30046527120728
+          ],
+          "mean_positive_power_W": 0.12841014386416488,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 3.0,
+            "cadence_hz": 0.7
+          },
+          "raw_physics_score": 6.034800745358533,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 6.020672977546338,
+          "rank": 9,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 45.27751069135228,
+          "women_score": 45.79048193105232,
+          "stamina_min": 5.370138352097835,
+          "joint_pareto_score": 33.330047673360944,
+          "stamina_score": 17.858708494180206,
+          "mean_rms_angle_deg_m_w": [
+            15.345558778387465,
+            16.86682343116833
+          ],
+          "mean_equivalent_force_N_m_w": [
+            248.73057683492462,
+            220.5148489291835
+          ],
+          "mean_positive_power_W": 3.1222392830008547,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WEDGE_SUPINE",
+            "pelvic_tilt_deg": 10.0,
+            "wedge_lift_cm": 12.0,
+            "stroke_amplitude_cm": 6.5,
+            "cadence_hz": 1.1
+          },
+          "raw_physics_score": 33.330047673360944,
+          "realistic_motion_score": 33.330047673360944,
+          "floor_rescore": 33.330047673360944,
+          "rank": 14,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gemini-3.8-flash"
+          ],
+          "eligible_rank": 8,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gemini-3.8-flash"
+          ]
+        }
+      },
+      "passing_configurations": 3
+    },
+    {
+      "men_score": 43.33741594412501,
+      "women_score": 45.58062960609679,
+      "stamina_min": 5.097291948053691,
+      "joint_pareto_score": 32.32972532682486,
+      "stamina_score": 17.106561082597434,
+      "mean_rms_angle_deg_m_w": [
+        15.547606358837639,
+        16.889867183162885
+      ],
+      "mean_equivalent_force_N_m_w": [
+        258.7508331618664,
+        221.45424444699222
+      ],
+      "mean_positive_power_W": 4.701118873476782,
+      "motion_pass": true,
+      "below_minimum": [],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 12.0,
+        "stroke_amplitude_cm": 7.0,
+        "cadence_hz": 1.2
+      },
+      "raw_physics_score": 32.32972532682486,
+      "realistic_motion_score": 32.32972532682486,
+      "floor_rescore": 32.32972532682486,
+      "rank": 15,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5",
+        "gpt-5.6-sol",
+        "claude-opus-5-6",
+        "gemini-3.8-flash",
+        "claude-opus-5-5",
+        "gemma-4-26b"
+      ],
+      "eligible_rank": 9,
+      "eligible_pareto_status": "DOMINATED",
+      "eligible_dominators": [
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5",
+        "gpt-5.6-sol",
+        "claude-opus-5-6",
+        "gemini-3.8-flash",
+        "claude-opus-5-5",
+        "gemma-4-26b"
+      ],
+      "model": "gemini-3.1-pro",
+      "personality_archetype": "Seven Centimetre Wedge Special",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 18.803537759513834,
+          "women_score": 89.21202213551688,
+          "stamina_min": 1.5179153169040867,
+          "joint_pareto_score": 21.335563239686177,
+          "stamina_score": 5.789611029544389,
+          "mean_rms_angle_deg_m_w": [
+            31.553309208855765,
+            4.186787092870357
+          ],
+          "mean_equivalent_force_N_m_w": [
+            471.92998489391897,
+            70.0104516123344
+          ],
+          "mean_positive_power_W": 2.6622122472648257,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 8.0,
+            "cadence_hz": 1.0
+          },
+          "raw_physics_score": 18.803537759513834,
+          "realistic_motion_score": 18.803537759513834,
+          "floor_rescore": 18.803537759513834,
+          "rank": 20,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "gpt-5.6-luna"
+          ],
+          "eligible_rank": 12,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 45.56647112340116,
+          "women_score": 42.30309201447007,
+          "stamina_min": 4.982129245790586,
+          "joint_pareto_score": 31.8648942855578,
+          "stamina_score": 16.784945596506134,
+          "mean_rms_angle_deg_m_w": [
+            15.771437577598132,
+            18.018252330715132
+          ],
+          "mean_equivalent_force_N_m_w": [
+            247.46248965178071,
+            236.82831819352248
+          ],
+          "mean_positive_power_W": 1.2635108907917039,
+          "motion_pass": false,
+          "below_minimum": [
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 15.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 3.0,
+            "cadence_hz": 1.5
+          },
+          "raw_physics_score": 42.30309201447007,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 42.07184686173879,
+          "rank": 17,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-5.6-luna",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.2-astra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemma-4-26b",
+            "gemma-4-31b"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.29227719354536,
+          "women_score": 93.9418985445027,
+          "stamina_min": 1.571807389080187,
+          "joint_pareto_score": 22.1335325503285,
+          "stamina_score": 5.982867359683464,
+          "mean_rms_angle_deg_m_w": [
+            31.19916218804547,
+            3.839959465967714
+          ],
+          "mean_equivalent_force_N_m_w": [
+            464.53898664622875,
+            51.09365603869002
+          ],
+          "mean_positive_power_W": 0.1299908323859777,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 5.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 5.982867359683464,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 5.9728069104170975,
+          "rank": 13,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gemma-4-26b",
+            "gemini-3.7-flash"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 43.33741594412501,
+          "women_score": 45.58062960609679,
+          "stamina_min": 5.097291948053691,
+          "joint_pareto_score": 32.32972532682486,
+          "stamina_score": 17.106561082597434,
+          "mean_rms_angle_deg_m_w": [
+            15.547606358837639,
+            16.889867183162885
+          ],
+          "mean_equivalent_force_N_m_w": [
+            258.7508331618664,
+            221.45424444699222
+          ],
+          "mean_positive_power_W": 4.701118873476782,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WEDGE_SUPINE",
+            "pelvic_tilt_deg": 10.0,
+            "wedge_lift_cm": 12.0,
+            "stroke_amplitude_cm": 7.0,
+            "cadence_hz": 1.2
+          },
+          "raw_physics_score": 32.32972532682486,
+          "realistic_motion_score": 32.32972532682486,
+          "floor_rescore": 32.32972532682486,
+          "rank": 15,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "claude-opus-5-6",
+            "gemini-3.8-flash",
+            "claude-opus-5-5",
+            "gemma-4-26b"
+          ],
+          "eligible_rank": 9,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "claude-opus-5-6",
+            "gemini-3.8-flash",
+            "claude-opus-5-5",
+            "gemma-4-26b"
+          ]
+        }
+      },
+      "passing_configurations": 2
+    },
+    {
+      "men_score": 44.59287183740114,
+      "women_score": 43.09457413769442,
+      "stamina_min": 5.008746726745329,
+      "joint_pareto_score": 31.87945772299481,
+      "stamina_score": 16.859501926535998,
+      "mean_rms_angle_deg_m_w": [
+        15.47548703180264,
+        17.13331834155113
+      ],
+      "mean_equivalent_force_N_m_w": [
+        252.25508413822087,
+        232.98589138627617
+      ],
+      "mean_positive_power_W": 4.565298831928718,
+      "motion_pass": true,
+      "below_minimum": [],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 6.5,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 1.45
+      },
+      "raw_physics_score": 31.87945772299481,
+      "realistic_motion_score": 31.87945772299481,
+      "floor_rescore": 31.87945772299481,
+      "rank": 16,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5",
+        "gpt-5.6-sol",
+        "gpt-6.1-terra",
+        "gemini-3.8-flash",
+        "gemma-4-26b"
+      ],
+      "eligible_rank": 10,
+      "eligible_pareto_status": "DOMINATED",
+      "eligible_dominators": [
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5",
+        "gpt-5.6-sol",
+        "gemini-3.8-flash",
+        "gemma-4-26b"
+      ],
+      "model": "claude-sonnet-5-6",
+      "personality_archetype": "High Ride Express",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 43.522602786406004,
+          "women_score": 66.84573565532529,
+          "stamina_min": 5.469922207946986,
+          "joint_pareto_score": 37.50292794300677,
+          "stamina_score": 18.130382207303693,
+          "mean_rms_angle_deg_m_w": [
+            16.564686912619486,
+            8.480933928543411
+          ],
+          "mean_equivalent_force_N_m_w": [
+            257.99568337006394,
+            142.27377450219657
+          ],
+          "mean_positive_power_W": 4.638839308394398,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_UPRIGHT",
+            "pelvic_tilt_deg": 3.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 7.0,
+            "cadence_hz": 1.25
+          },
+          "raw_physics_score": 43.522602786406004,
+          "realistic_motion_score": 43.522602786406004,
+          "floor_rescore": 43.522602786406004,
+          "rank": 9,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "claude-opus-4-5",
+            "claude-opus-4-6"
+          ],
+          "eligible_rank": 7,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "claude-opus-4-5"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 36.510255321725175,
+          "women_score": 39.16140146324182,
+          "stamina_min": 3.821245070946952,
+          "joint_pareto_score": 26.756943539106803,
+          "stamina_score": 13.397890104171672,
+          "mean_rms_angle_deg_m_w": [
+            19.33438989092319,
+            18.24165943043552
+          ],
+          "mean_equivalent_force_N_m_w": [
+            298.7545273562443,
+            252.76653200493246
+          ],
+          "mean_positive_power_W": 4.499248491968475,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_LEAN",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 14.5,
+            "stroke_amplitude_cm": 6.5,
+            "cadence_hz": 1.3
+          },
+          "raw_physics_score": 39.16140146324182,
+          "realistic_motion_score": 39.16140146324182,
+          "floor_rescore": 39.16140146324182,
+          "rank": 18,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-5-5",
+            "claude-opus-5-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-5.6-luna",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.2-astra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemma-4-26b",
+            "gemma-4-31b",
+            "gemini-3.1-pro"
+          ],
+          "eligible_rank": 6,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "claude-opus-5-5",
+            "claude-opus-5-6",
+            "claude-sonnet-5-5",
+            "gemma-4-26b",
+            "gemma-4-31b"
+          ]
+        },
+        "stamina_optimal": {
+          "men_score": 17.987808612792993,
+          "women_score": 71.46105061616831,
+          "stamina_min": 1.4297703252443508,
+          "joint_pareto_score": 19.159879816069928,
+          "stamina_score": 5.471805941834203,
+          "mean_rms_angle_deg_m_w": [
+            32.14322656945624,
+            7.905291152153419
+          ],
+          "mean_equivalent_force_N_m_w": [
+            484.9457679183682,
+            127.57798090555991
+          ],
+          "mean_positive_power_W": 5.592975154972494,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 9.5,
+            "stroke_amplitude_cm": 7.0,
+            "cadence_hz": 1.4
+          },
+          "raw_physics_score": 5.471805941834203,
+          "realistic_motion_score": 5.471805941834203,
+          "floor_rescore": 5.471805941834203,
+          "rank": 20,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gemma-4-26b",
+            "gemini-3.7-flash",
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "gemini-3.1-pro",
+            "gemma-4-31b",
+            "claude-sonnet-5-5",
+            "claude-opus-5-6",
+            "claude-opus-5-5",
+            "claude-opus-4-5",
+            "claude-opus-4-6"
+          ],
+          "eligible_rank": 6,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "claude-sonnet-5-5",
+            "claude-opus-5-6",
+            "claude-opus-5-5"
+          ]
+        },
+        "joint_pareto_optimal": {
+          "men_score": 44.59287183740114,
+          "women_score": 43.09457413769442,
+          "stamina_min": 5.008746726745329,
+          "joint_pareto_score": 31.87945772299481,
+          "stamina_score": 16.859501926535998,
+          "mean_rms_angle_deg_m_w": [
+            15.47548703180264,
+            17.13331834155113
+          ],
+          "mean_equivalent_force_N_m_w": [
+            252.25508413822087,
+            232.98589138627617
+          ],
+          "mean_positive_power_W": 4.565298831928718,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 6.5,
+            "stroke_amplitude_cm": 6.0,
+            "cadence_hz": 1.45
+          },
+          "raw_physics_score": 31.87945772299481,
+          "realistic_motion_score": 31.87945772299481,
+          "floor_rescore": 31.87945772299481,
+          "rank": 16,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.1-terra",
+            "gemini-3.8-flash",
+            "gemma-4-26b"
+          ],
+          "eligible_rank": 10,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gemini-3.8-flash",
+            "gemma-4-26b"
+          ]
+        }
+      },
+      "passing_configurations": 4
+    },
+    {
+      "men_score": 40.23600310620515,
+      "women_score": 46.253343801545334,
+      "stamina_min": 4.647157694991171,
+      "joint_pareto_score": 30.888236271513886,
+      "stamina_score": 15.83512019558993,
+      "mean_rms_angle_deg_m_w": [
+        17.79773315276686,
+        15.412461274789106
+      ],
+      "mean_equivalent_force_N_m_w": [
+        276.14935097243733,
+        218.46498646493478
+      ],
+      "mean_positive_power_W": 2.3589933083265517,
+      "motion_pass": false,
+      "below_minimum": [
+        "stroke_amplitude_cm"
+      ],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 14.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 2.3
+      },
+      "raw_physics_score": 30.888236271513886,
+      "realistic_motion_score": 0.0,
+      "floor_rescore": 28.026352042407677,
+      "rank": 17,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5",
+        "claude-opus-5-6",
+        "claude-opus-5-5"
+      ],
+      "eligible_rank": null,
+      "eligible_pareto_status": null,
+      "eligible_dominators": [],
+      "model": "gpt-6.2-astra",
+      "personality_archetype": "Leaning Tower of Espresso",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 32.74295274829077,
+          "women_score": 28.367554243874746,
+          "stamina_min": 2.660941357719032,
+          "joint_pareto_score": 20.826422180295417,
+          "stamina_score": 9.725328244118804,
+          "mean_rms_angle_deg_m_w": [
+            21.040307262200734,
+            23.56011095300526
+          ],
+          "mean_equivalent_force_N_m_w": [
+            324.9588643681597,
+            322.52729753976666
+          ],
+          "mean_positive_power_W": 9.500342903591706,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_LEAN",
+            "pelvic_tilt_deg": 25.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 14.0,
+            "cadence_hz": 1.0
+          },
+          "raw_physics_score": 32.74295274829077,
+          "realistic_motion_score": 32.74295274829077,
+          "floor_rescore": 32.74295274829077,
+          "rank": 17,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5",
+            "gpt-5.6-sol",
+            "claude-opus-4-6",
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
+            "claude-opus-5-5",
+            "gpt-6.3-astra",
+            "claude-sonnet-4-6",
+            "gpt-6-astra",
+            "gemma-4-26b",
+            "claude-haiku",
+            "gpt-6.2-sol"
+          ],
+          "eligible_rank": 10,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5",
+            "gpt-5.6-sol",
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
+            "gpt-6.3-astra",
+            "gemma-4-26b"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 51.5971173664414,
+          "women_score": 46.388573424237386,
+          "stamina_min": 6.029223462087196,
+          "joint_pareto_score": 36.07852303614714,
+          "stamina_score": 19.620487545107913,
+          "mean_rms_angle_deg_m_w": [
+            14.146079627087046,
+            16.73562295048875
+          ],
+          "mean_equivalent_force_N_m_w": [
+            219.1517053418199,
+            217.8773957576788
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 7.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 46.388573424237386,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 46.23575076285326,
+          "rank": 12,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.470020424249633,
+          "women_score": 94.59453561284809,
+          "stamina_min": 1.5916201921132647,
+          "joint_pareto_score": 22.340086429153267,
+          "stamina_score": 6.0537166613669,
+          "mean_rms_angle_deg_m_w": [
+            31.00678057493245,
+            3.639463925366325
+          ],
+          "mean_equivalent_force_N_m_w": [
+            461.9264877486063,
+            48.098246738753005
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 6.0537166613669,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 6.020672977546338,
+          "rank": 2,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 40.23600310620515,
+          "women_score": 46.253343801545334,
+          "stamina_min": 4.647157694991171,
+          "joint_pareto_score": 30.888236271513886,
+          "stamina_score": 15.83512019558993,
+          "mean_rms_angle_deg_m_w": [
+            17.79773315276686,
+            15.412461274789106
+          ],
+          "mean_equivalent_force_N_m_w": [
+            276.14935097243733,
+            218.46498646493478
+          ],
+          "mean_positive_power_W": 2.3589933083265517,
+          "motion_pass": false,
+          "below_minimum": [
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_LEAN",
+            "pelvic_tilt_deg": 14.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 2.3
+          },
+          "raw_physics_score": 30.888236271513886,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 28.026352042407677,
+          "rank": 17,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5",
+            "claude-opus-5-6",
+            "claude-opus-5-5"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 1
+    },
+    {
+      "men_score": 39.51739434389818,
+      "women_score": 41.76114480292367,
+      "stamina_min": 4.338408531003383,
+      "joint_pareto_score": 29.105346702030996,
+      "stamina_score": 14.940242081005927,
+      "mean_rms_angle_deg_m_w": [
+        17.503331902270933,
+        18.378803090735833
+      ],
+      "mean_equivalent_force_N_m_w": [
+        279.9866505056829,
+        239.46760753351975
+      ],
+      "mean_positive_power_W": 3.5533778333157744,
+      "motion_pass": true,
+      "below_minimum": [],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 15.0,
+        "stroke_amplitude_cm": 8.0,
+        "cadence_hz": 1.0
+      },
+      "raw_physics_score": 29.105346702030996,
+      "realistic_motion_score": 29.105346702030996,
+      "floor_rescore": 29.105346702030996,
+      "rank": 18,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5",
+        "gpt-5.6-sol",
+        "gpt-6.1-terra",
+        "claude-opus-5-6",
+        "gemini-3.8-flash",
+        "claude-opus-5-5",
+        "gemma-4-26b",
+        "gemini-3.1-pro",
+        "claude-sonnet-5-6",
+        "gpt-6.2-astra"
+      ],
+      "eligible_rank": 11,
+      "eligible_pareto_status": "DOMINATED",
+      "eligible_dominators": [
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5",
+        "gpt-5.6-sol",
+        "claude-opus-5-6",
+        "gemini-3.8-flash",
+        "claude-opus-5-5",
+        "gemma-4-26b",
+        "gemini-3.1-pro",
+        "claude-sonnet-5-6"
+      ],
+      "model": "gemma-4-31b",
+      "personality_archetype": "Long Range Pillow Launcher",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 18.613223646013175,
+          "women_score": 87.52942116765531,
+          "stamina_min": 1.497136007790214,
+          "joint_pareto_score": 21.03751140086346,
+          "stamina_score": 5.714884281033669,
+          "mean_rms_angle_deg_m_w": [
+            31.722200627570036,
+            4.4432577778068225
+          ],
+          "mean_equivalent_force_N_m_w": [
+            474.87895209228907,
+            76.00979070676874
+          ],
+          "mean_positive_power_W": 3.3693623754445463,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 2.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 9.0,
+            "cadence_hz": 1.0
+          },
+          "raw_physics_score": 18.613223646013175,
+          "realistic_motion_score": 18.613223646013175,
+          "floor_rescore": 18.613223646013175,
+          "rank": 21,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "gpt-5.6-luna",
+            "claude-sonnet-5-5",
+            "gemini-3.1-pro"
+          ],
+          "eligible_rank": 13,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "claude-sonnet-5-5",
+            "gemini-3.1-pro"
+          ]
+        },
+        "women_optimal": {
+          "men_score": 47.58440303945773,
+          "women_score": 44.25096250208174,
+          "stamina_min": 5.408278069255631,
+          "joint_pareto_score": 33.56758885070981,
+          "stamina_score": 17.962761127738386,
+          "mean_rms_angle_deg_m_w": [
+            15.328566222841502,
+            17.47038315161129
+          ],
+          "mean_equivalent_force_N_m_w": [
+            237.54040033801473,
+            227.54871815257965
+          ],
+          "mean_positive_power_W": 0.34076316764989717,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 12.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 4.0,
+            "cadence_hz": 0.8
+          },
+          "raw_physics_score": 44.25096250208174,
+          "realistic_motion_score": 44.25096250208174,
+          "floor_rescore": 44.25096250208174,
+          "rank": 16,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-5.6-luna",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.2-astra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemma-4-26b"
+          ],
+          "eligible_rank": 5,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "claude-sonnet-5-5",
+            "gemma-4-26b"
+          ]
+        },
+        "stamina_optimal": {
+          "men_score": 19.193650251387645,
+          "women_score": 93.45280415857047,
+          "stamina_min": 1.56086089812859,
+          "joint_pareto_score": 22.009071366219832,
+          "stamina_score": 5.9436775670968975,
+          "mean_rms_angle_deg_m_w": [
+            31.299458306578455,
+            3.9408893781039804
+          ],
+          "mean_equivalent_force_N_m_w": [
+            466.00442976094195,
+            53.25566022718983
+          ],
+          "mean_positive_power_W": 0.32345878804267514,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 6.0,
+            "cadence_hz": 0.6
+          },
+          "raw_physics_score": 5.9436775670968975,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 5.93213690956167,
+          "rank": 14,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gemma-4-26b",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "gemini-3.1-pro"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 39.51739434389818,
+          "women_score": 41.76114480292367,
+          "stamina_min": 4.338408531003383,
+          "joint_pareto_score": 29.105346702030996,
+          "stamina_score": 14.940242081005927,
+          "mean_rms_angle_deg_m_w": [
+            17.503331902270933,
+            18.378803090735833
+          ],
+          "mean_equivalent_force_N_m_w": [
+            279.9866505056829,
+            239.46760753351975
+          ],
+          "mean_positive_power_W": 3.5533778333157744,
+          "motion_pass": true,
+          "below_minimum": [],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WEDGE_SUPINE",
+            "pelvic_tilt_deg": 5.0,
+            "wedge_lift_cm": 15.0,
+            "stroke_amplitude_cm": 8.0,
+            "cadence_hz": 1.0
+          },
+          "raw_physics_score": 29.105346702030996,
+          "realistic_motion_score": 29.105346702030996,
+          "floor_rescore": 29.105346702030996,
+          "rank": 18,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.1-terra",
+            "claude-opus-5-6",
+            "gemini-3.8-flash",
+            "claude-opus-5-5",
+            "gemma-4-26b",
+            "gemini-3.1-pro",
+            "claude-sonnet-5-6",
+            "gpt-6.2-astra"
+          ],
+          "eligible_rank": 11,
+          "eligible_pareto_status": "DOMINATED",
+          "eligible_dominators": [
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "claude-opus-5-6",
+            "gemini-3.8-flash",
+            "claude-opus-5-5",
+            "gemma-4-26b",
+            "gemini-3.1-pro",
+            "claude-sonnet-5-6"
+          ]
+        }
+      },
+      "passing_configurations": 3
+    },
+    {
+      "men_score": 35.7780198787195,
+      "women_score": 34.45024323915958,
+      "stamina_min": 3.415350340556578,
+      "joint_pareto_score": 24.64715433356128,
+      "stamina_score": 12.147635719231687,
+      "mean_rms_angle_deg_m_w": [
+        19.80044599436048,
+        21.726721854865204
+      ],
+      "mean_equivalent_force_N_m_w": [
+        303.5224922772257,
+        280.0300486303101
+      ],
+      "mean_positive_power_W": 0.02079853318175645,
+      "motion_pass": false,
+      "below_minimum": [
+        "cadence_hz",
+        "stroke_amplitude_cm"
+      ],
+      "posture_match": "analogue",
+      "configuration": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": -9.0,
+        "wedge_lift_cm": 14.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5
+      },
+      "raw_physics_score": 24.64715433356128,
+      "realistic_motion_score": 0.0,
+      "floor_rescore": 24.435250517584638,
+      "rank": 19,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "gemini-3.5-flash",
+        "gemini-3.7-flash",
+        "claude-sonnet-5-5",
+        "gpt-5.6-sol",
+        "gpt-6.1-terra",
+        "claude-opus-5-6",
+        "gemini-3.8-flash",
+        "claude-opus-5-5",
+        "gemma-4-26b",
+        "gemini-3.1-pro",
+        "claude-sonnet-5-6",
+        "gpt-6.2-astra",
+        "gemma-4-31b"
+      ],
+      "eligible_rank": null,
+      "eligible_pareto_status": null,
+      "eligible_dominators": [],
+      "model": "gpt-6-astra",
+      "personality_archetype": "High Ride in Reverse",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 40.07191373075095,
+          "women_score": 67.05783686397936,
+          "stamina_min": 4.7292189714816555,
+          "joint_pareto_score": 35.08327304241842,
+          "stamina_score": 16.069807955367416,
+          "mean_rms_angle_deg_m_w": [
+            18.000258481375457,
+            10.784151941549638
+          ],
+          "mean_equivalent_force_N_m_w": [
+            277.09910659638626,
+            141.61776936652277
+          ],
+          "mean_positive_power_W": 0.024235568631611623,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WOMAN_ON_TOP_UPRIGHT",
+            "pelvic_tilt_deg": -15.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 40.07191373075095,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 39.999670375219985,
+          "rank": 13,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "claude-opus-4-5",
+            "claude-opus-4-6",
+            "claude-sonnet-4-6"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "women_optimal": {
+          "men_score": 41.23656241826884,
+          "women_score": 38.76008282892314,
+          "stamina_min": 4.232609836540111,
+          "joint_pareto_score": 28.595383522794275,
+          "stamina_score": 14.629201653265945,
+          "mean_rms_angle_deg_m_w": [
+            17.55593951888152,
+            19.703163797699432
+          ],
+          "mean_equivalent_force_N_m_w": [
+            270.24392757954456,
+            255.0241195605868
+          ],
+          "mean_positive_power_W": 0.027760764322779487,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WEDGE_SUPINE",
+            "pelvic_tilt_deg": 5.0,
+            "wedge_lift_cm": 20.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 38.76008282892314,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 38.692203978720556,
+          "rank": 20,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-5-5",
+            "claude-opus-5-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol",
+            "gpt-5.6-luna",
+            "gpt-6.3-astra",
+            "gemini-3.8-flash",
+            "claude-haiku",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.2-astra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemma-4-26b",
+            "gemma-4-31b",
+            "gemini-3.1-pro",
+            "gpt-6.1-terra"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 14.810099621814457,
+          "women_score": 35.37680113192041,
+          "stamina_min": 1.1059355344089281,
+          "joint_pareto_score": 13.094700854206547,
+          "stamina_score": 4.28558589915992,
+          "mean_rms_angle_deg_m_w": [
+            37.42990323478923,
+            21.273656845643345
+          ],
+          "mean_equivalent_force_N_m_w": [
+            544.8059521792527,
+            274.4052486167111
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": -15.0,
+            "wedge_lift_cm": 20.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 4.28558589915992,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 4.269638241627749,
+          "rank": 21,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-sonnet-4-6",
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol",
+            "gpt-5.6-luna",
+            "gemma-4-26b",
+            "gemini-3.7-flash",
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "gemini-3.1-pro",
+            "gemma-4-31b",
+            "claude-sonnet-5-5",
+            "claude-opus-5-6",
+            "claude-opus-5-5",
+            "claude-opus-4-5",
+            "claude-opus-4-6",
+            "claude-sonnet-5-6"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 35.7780198787195,
+          "women_score": 34.45024323915958,
+          "stamina_min": 3.415350340556578,
+          "joint_pareto_score": 24.64715433356128,
+          "stamina_score": 12.147635719231687,
+          "mean_rms_angle_deg_m_w": [
+            19.80044599436048,
+            21.726721854865204
+          ],
+          "mean_equivalent_force_N_m_w": [
+            303.5224922772257,
+            280.0300486303101
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": -9.0,
+            "wedge_lift_cm": 14.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 24.64715433356128,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 24.435250517584638,
+          "rank": 19,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "claude-sonnet-5-5",
+            "gpt-5.6-sol",
+            "gpt-6.1-terra",
+            "claude-opus-5-6",
+            "gemini-3.8-flash",
+            "claude-opus-5-5",
+            "gemma-4-26b",
+            "gemini-3.1-pro",
+            "claude-sonnet-5-6",
+            "gpt-6.2-astra",
+            "gemma-4-31b"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 0
+    },
+    {
+      "men_score": 19.470020424249633,
+      "women_score": 94.59453561284809,
+      "stamina_min": 1.5916201921132647,
+      "joint_pareto_score": 22.340086429153267,
+      "stamina_score": 6.0537166613669,
+      "mean_rms_angle_deg_m_w": [
+        31.00678057493245,
+        3.639463925366325
+      ],
+      "mean_equivalent_force_N_m_w": [
+        461.9264877486063,
+        48.098246738753005
+      ],
+      "mean_positive_power_W": 0.02079853318175645,
+      "motion_pass": false,
+      "below_minimum": [
+        "cadence_hz",
+        "stroke_amplitude_cm"
+      ],
+      "posture_match": "direct",
+      "configuration": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5
+      },
+      "raw_physics_score": 22.340086429153267,
+      "realistic_motion_score": 0.0,
+      "floor_rescore": 22.226244351269635,
+      "rank": 20,
+      "pareto_status": "PARETO_FRONTIER",
+      "dominators": [],
+      "eligible_rank": null,
+      "eligible_pareto_status": null,
+      "eligible_dominators": [],
+      "model": "claude-haiku",
+      "personality_archetype": "Horizontal Hibernation Society",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 37.10880507792169,
+          "women_score": 35.52299451526456,
+          "stamina_min": 3.6071054308124535,
+          "joint_pareto_score": 25.61041627369401,
+          "stamina_score": 12.742756194655275,
+          "mean_rms_angle_deg_m_w": [
+            19.21511682444943,
+            21.19497811017272
+          ],
+          "mean_equivalent_force_N_m_w": [
+            294.851334658319,
+            273.47171632020417
+          ],
+          "mean_positive_power_W": 0.027760764322779487,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "WEDGE_SUPINE",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 20.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 37.10880507792169,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 36.53926030536879,
+          "rank": 15,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash",
+            "gemini-3.7-flash",
+            "gemini-3.8-flash",
+            "claude-opus-4-5",
+            "gpt-5.6-sol",
+            "claude-opus-4-6",
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
+            "claude-opus-5-5",
+            "claude-sonnet-4-6",
+            "gpt-6-astra",
+            "gemma-4-26b"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "women_optimal": {
+          "men_score": 52.53913959324119,
+          "women_score": 47.04928052976736,
+          "stamina_min": 6.205573521465,
+          "joint_pareto_score": 36.75025472766663,
+          "stamina_score": 20.079140473335702,
+          "mean_rms_angle_deg_m_w": [
+            13.874856438564084,
+            16.507050094758426
+          ],
+          "mean_equivalent_force_N_m_w": [
+            214.99587553515406,
+            214.97909031764303
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 10.0,
+            "wedge_lift_cm": 10.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 47.04928052976736,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 46.89194175399279,
+          "rank": 9,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "gpt-6.2-sol",
+            "gpt-6.3-astra"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.470020424249633,
+          "women_score": 94.59453561284809,
+          "stamina_min": 1.5916201921132647,
+          "joint_pareto_score": 22.340086429153267,
+          "stamina_score": 6.0537166613669,
+          "mean_rms_angle_deg_m_w": [
+            31.00678057493245,
+            3.639463925366325
+          ],
+          "mean_equivalent_force_N_m_w": [
+            461.9264877486063,
+            48.098246738753005
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 6.0537166613669,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 6.020672977546338,
+          "rank": 2,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 19.470020424249633,
+          "women_score": 94.59453561284809,
+          "stamina_min": 1.5916201921132647,
+          "joint_pareto_score": 22.340086429153267,
+          "stamina_score": 6.0537166613669,
+          "mean_rms_angle_deg_m_w": [
+            31.00678057493245,
+            3.639463925366325
+          ],
+          "mean_equivalent_force_N_m_w": [
+            461.9264877486063,
+            48.098246738753005
+          ],
+          "mean_positive_power_W": 0.02079853318175645,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.0,
+            "wedge_lift_cm": 0.0,
+            "stroke_amplitude_cm": 2.0,
+            "cadence_hz": 0.5
+          },
+          "raw_physics_score": 22.340086429153267,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 22.226244351269635,
+          "rank": 20,
+          "pareto_status": "PARETO_FRONTIER",
+          "dominators": [],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 0
+    },
+    {
+      "men_score": 19.306784715366234,
+      "women_score": 93.74577352820259,
+      "stamina_min": 1.5734234795839421,
+      "joint_pareto_score": 22.130787624455856,
+      "stamina_score": 5.988650397260138,
+      "mean_rms_angle_deg_m_w": [
+        31.182223729931373,
+        3.9017024704416197
+      ],
+      "mean_equivalent_force_N_m_w": [
+        464.32612195177404,
+        51.97101479782633
+      ],
+      "mean_positive_power_W": 0.14041706489980332,
+      "motion_pass": false,
+      "below_minimum": [
+        "cadence_hz"
+      ],
+      "posture_match": "direct",
+      "configuration": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": -0.947,
+        "wedge_lift_cm": 0.497,
+        "stroke_amplitude_cm": 4.682,
+        "cadence_hz": 0.536
+      },
+      "raw_physics_score": 22.130787624455856,
+      "realistic_motion_score": 0.0,
+      "floor_rescore": 22.077219056495156,
+      "rank": 21,
+      "pareto_status": "DOMINATED",
+      "dominators": [
+        "claude-haiku"
+      ],
+      "eligible_rank": null,
+      "eligible_pareto_status": null,
+      "eligible_dominators": [],
+      "model": "gpt-5.6-luna",
+      "personality_archetype": "Sideways Sunday Driver",
+      "configurations": {
+        "men_optimal": {
+          "men_score": 19.30799771497864,
+          "women_score": 91.90160317704226,
+          "stamina_min": 1.573576097012141,
+          "joint_pareto_score": 21.985834907533835,
+          "stamina_score": 5.9891964885247955,
+          "mean_rms_angle_deg_m_w": [
+            31.171321904691744,
+            4.441342456952559
+          ],
+          "mean_equivalent_force_N_m_w": [
+            464.3182137262664,
+            59.74593545513904
+          ],
+          "mean_positive_power_W": 0.24810357080318093,
+          "motion_pass": false,
+          "below_minimum": [
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": -1.335,
+            "wedge_lift_cm": 2.434,
+            "stroke_amplitude_cm": 3.394,
+            "cadence_hz": 0.803
+          },
+          "raw_physics_score": 19.30799771497864,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 19.30111056136874,
+          "rank": 18,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "gpt-6.1-terra",
+            "gemini-3.5-flash"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "women_optimal": {
+          "men_score": 50.72651612957138,
+          "women_score": 47.117659220414794,
+          "stamina_min": 6.102381252382814,
+          "joint_pareto_score": 36.17800346831693,
+          "stamina_score": 19.81139445805264,
+          "mean_rms_angle_deg_m_w": [
+            14.365349265031513,
+            16.451311932593576
+          ],
+          "mean_equivalent_force_N_m_w": [
+            222.95152507482544,
+            214.68368143081702
+          ],
+          "mean_positive_power_W": 0.362805184477411,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz"
+          ],
+          "posture_match": "analogue",
+          "configuration": {
+            "posture": "CAT_HIGH_RIDE",
+            "pelvic_tilt_deg": 9.627,
+            "wedge_lift_cm": 5.648,
+            "stroke_amplitude_cm": 4.834,
+            "cadence_hz": 0.72
+          },
+          "raw_physics_score": 47.117659220414794,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 47.06650016371439,
+          "rank": 6,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-opus-4-6",
+            "claude-opus-4-5",
+            "gpt-6.2-sol"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "stamina_optimal": {
+          "men_score": 19.44164834589328,
+          "women_score": 93.97947191652356,
+          "stamina_min": 1.5884539013282308,
+          "joint_pareto_score": 22.266838107562947,
+          "stamina_score": 6.042401380052152,
+          "mean_rms_angle_deg_m_w": [
+            31.03710941084993,
+            3.848948942574554
+          ],
+          "mean_equivalent_force_N_m_w": [
+            462.3431349602068,
+            50.92961736674133
+          ],
+          "mean_positive_power_W": 0.03774608564717737,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz",
+            "stroke_amplitude_cm"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": 0.141,
+            "wedge_lift_cm": 1.792,
+            "stroke_amplitude_cm": 2.151,
+            "cadence_hz": 0.581
+          },
+          "raw_physics_score": 6.042401380052152,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 6.011873307066187,
+          "rank": 8,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku",
+            "gpt-6.1-terra",
+            "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gpt-5.6-sol"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        },
+        "joint_pareto_optimal": {
+          "men_score": 19.306784715366234,
+          "women_score": 93.74577352820259,
+          "stamina_min": 1.5734234795839421,
+          "joint_pareto_score": 22.130787624455856,
+          "stamina_score": 5.988650397260138,
+          "mean_rms_angle_deg_m_w": [
+            31.182223729931373,
+            3.9017024704416197
+          ],
+          "mean_equivalent_force_N_m_w": [
+            464.32612195177404,
+            51.97101479782633
+          ],
+          "mean_positive_power_W": 0.14041706489980332,
+          "motion_pass": false,
+          "below_minimum": [
+            "cadence_hz"
+          ],
+          "posture_match": "direct",
+          "configuration": {
+            "posture": "SIDE_LYING",
+            "pelvic_tilt_deg": -0.947,
+            "wedge_lift_cm": 0.497,
+            "stroke_amplitude_cm": 4.682,
+            "cadence_hz": 0.536
+          },
+          "raw_physics_score": 22.130787624455856,
+          "realistic_motion_score": 0.0,
+          "floor_rescore": 22.077219056495156,
+          "rank": 21,
+          "pareto_status": "DOMINATED",
+          "dominators": [
+            "claude-haiku"
+          ],
+          "eligible_rank": null,
+          "eligible_pareto_status": null,
+          "eligible_dominators": []
+        }
+      },
+      "passing_configurations": 0
+    }
+  ],
+  "joint_bootstrap": {
+    "raw": {
+      "models": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra"
+      ],
+      "replicates": 2000,
+      "seed": 12232027,
+      "paired_gap_percentiles_2.5_97.5": [
+        1.783602615890743,
+        1.8003635187325742
+      ]
+    },
+    "eligible": {
+      "models": [
+        "gemini-3.5-flash",
+        "gemini-3.7-flash"
+      ],
+      "replicates": 2000,
+      "seed": 12232027,
+      "paired_gap_percentiles_2.5_97.5": [
+        0.4286027025873693,
+        0.43325940603307345
+      ]
+    }
+  },
+  "sensitivity": {
+    "baseline": {
+      "raw_winners": [
+        "gpt-6.2-sol"
+      ],
+      "eligible_winners": [
+        "gemini-3.5-flash"
+      ],
+      "eligible_count": 11,
+      "joint_scores": {
+        "gpt-6.3-astra": 40.161560015771194,
+        "gpt-6.2-astra": 30.888236271513886,
+        "gpt-6.2-sol": 41.953539875557,
+        "gpt-6.1-terra": 34.42165418375032,
+        "gpt-6-astra": 24.64715433356128,
+        "gpt-5.6-sol": 35.307182513708966,
+        "gpt-5.6-luna": 22.130787624455856,
+        "claude-opus-5-6": 34.030492505646585,
+        "claude-opus-5-5": 33.399593378296494,
+        "claude-opus-4-6": 37.04377158478256,
+        "claude-opus-4-5": 36.746194443422965,
+        "claude-sonnet-5-6": 31.87945772299481,
+        "claude-sonnet-5-5": 35.733289951015955,
+        "claude-sonnet-4-6": 37.11192895570371,
+        "claude-haiku": 22.340086429153267,
+        "gemini-3.1-pro": 32.32972532682486,
+        "gemini-3.8-flash": 34.01458230826544,
+        "gemini-3.7-flash": 35.800195156654404,
+        "gemini-3.5-flash": 36.23113499035236,
+        "gemma-4-31b": 29.105346702030996,
+        "gemma-4-26b": 33.330047673360944
+      }
+    },
+    "pooled_unmeasured": {
+      "raw_winners": [
+        "claude-sonnet-4-6"
+      ],
+      "eligible_winners": [
+        "gemini-3.5-flash"
+      ],
+      "eligible_count": 11,
+      "joint_scores": {
+        "gpt-6.3-astra": 34.321316705285774,
+        "gpt-6.2-astra": 31.44025339861854,
+        "gpt-6.2-sol": 36.19696558647637,
+        "gpt-6.1-terra": 33.98196596908025,
+        "gpt-6-astra": 24.466992483819475,
+        "gpt-5.6-sol": 34.94210824539181,
+        "gpt-5.6-luna": 22.130787624455856,
+        "claude-opus-5-6": 34.73714237528314,
+        "claude-opus-5-5": 34.10281595592814,
+        "claude-opus-4-6": 36.56037838977587,
+        "claude-opus-4-5": 36.29166576344055,
+        "claude-sonnet-5-6": 31.770375605601508,
+        "claude-sonnet-5-5": 35.4208574297058,
+        "claude-sonnet-4-6": 36.635783793416486,
+        "claude-haiku": 22.340086429153267,
+        "gemini-3.1-pro": 32.171589320912105,
+        "gemini-3.8-flash": 33.61812489812988,
+        "gemini-3.7-flash": 35.344645860786976,
+        "gemini-3.5-flash": 35.76398963164633,
+        "gemma-4-31b": 29.21417835850043,
+        "gemma-4-26b": 33.10845431437434
+      }
+    },
+    "equal_drive": {
+      "raw_winners": [
+        "gpt-6.2-sol"
+      ],
+      "eligible_winners": [
+        "gemini-3.5-flash"
+      ],
+      "eligible_count": 11,
+      "joint_scores": {
+        "gpt-6.3-astra": 40.25779978136175,
+        "gpt-6.2-astra": 30.838008665678228,
+        "gpt-6.2-sol": 41.954027674418526,
+        "gpt-6.1-terra": 34.42165418375032,
+        "gpt-6-astra": 24.64715433356128,
+        "gpt-5.6-sol": 35.307182513708966,
+        "gpt-5.6-luna": 22.130787624455856,
+        "claude-opus-5-6": 33.99963619341563,
+        "claude-opus-5-5": 33.362162551281365,
+        "claude-opus-4-6": 37.04377158478256,
+        "claude-opus-4-5": 36.746194443422965,
+        "claude-sonnet-5-6": 31.87945772299481,
+        "claude-sonnet-5-5": 35.733289951015955,
+        "claude-sonnet-4-6": 37.11192895570371,
+        "claude-haiku": 22.340086429153267,
+        "gemini-3.1-pro": 32.80031434135162,
+        "gemini-3.8-flash": 34.266824478219846,
+        "gemini-3.7-flash": 35.848443686064996,
+        "gemini-3.5-flash": 36.27917618651715,
+        "gemma-4-31b": 29.360695992141014,
+        "gemma-4-26b": 33.5990159679568
+      }
+    },
+    "one_sided_amplitude": {
+      "raw_winners": [
+        "gpt-6.2-sol"
+      ],
+      "eligible_winners": [
+        "gemini-3.5-flash"
+      ],
+      "eligible_count": 11,
+      "joint_scores": {
+        "gpt-6.3-astra": 36.027800427540356,
+        "gpt-6.2-astra": 26.755149456299918,
+        "gpt-6.2-sol": 41.73835492709889,
+        "gpt-6.1-terra": 33.94311360658912,
+        "gpt-6-astra": 24.38397630901108,
+        "gpt-5.6-sol": 32.00224537355349,
+        "gpt-5.6-luna": 21.501049060548148,
+        "claude-opus-5-6": 28.940746832422718,
+        "claude-opus-5-5": 26.948953300478287,
+        "claude-opus-4-6": 36.52234013710144,
+        "claude-opus-4-5": 35.49998061908009,
+        "claude-sonnet-5-6": 24.14101963384995,
+        "claude-sonnet-5-5": 31.413736942951264,
+        "claude-sonnet-4-6": 36.4777367178779,
+        "claude-haiku": 22.221535141321315,
+        "gemini-3.1-pro": 23.35890189876213,
+        "gemini-3.8-flash": 27.356443162686777,
+        "gemini-3.7-flash": 32.80226893451129,
+        "gemini-3.5-flash": 33.168140862481934,
+        "gemma-4-31b": 21.766490128797837,
+        "gemma-4-26b": 25.821205516055645
+      }
+    },
+    "lighter_load": {
+      "raw_winners": [
+        "gpt-6.2-sol"
+      ],
+      "eligible_winners": [
+        "gemini-3.5-flash"
+      ],
+      "eligible_count": 11,
+      "joint_scores": {
+        "gpt-6.3-astra": 47.13219196751903,
+        "gpt-6.2-astra": 36.695644132111234,
+        "gpt-6.2-sol": 49.19187307825895,
+        "gpt-6.1-terra": 40.59810995100978,
+        "gpt-6-astra": 29.5764000285897,
+        "gpt-5.6-sol": 41.528883725294705,
+        "gpt-5.6-luna": 27.024561696852572,
+        "claude-opus-5-6": 40.20301725949347,
+        "claude-opus-5-5": 39.48956956925941,
+        "claude-opus-4-6": 43.11442184942756,
+        "claude-opus-4-5": 42.84404164579149,
+        "claude-sonnet-5-6": 37.769813557535215,
+        "claude-sonnet-5-5": 41.962765023516184,
+        "claude-sonnet-4-6": 43.18032315464159,
+        "claude-haiku": 27.274978217356107,
+        "gemini-3.1-pro": 38.27815400629358,
+        "gemini-3.8-flash": 40.14131333569078,
+        "gemini-3.7-flash": 42.02491512755785,
+        "gemini-3.5-flash": 42.42438317730943,
+        "gemma-4-31b": 34.660879527775165,
+        "gemma-4-26b": 39.384093587496444
+      }
+    },
+    "heavier_load": {
+      "raw_winners": [
+        "gpt-6.2-sol"
+      ],
+      "eligible_winners": [
+        "gemini-3.5-flash"
+      ],
+      "eligible_count": 11,
+      "joint_scores": {
+        "gpt-6.3-astra": 34.892157977175465,
+        "gpt-6.2-astra": 26.660860957418848,
+        "gpt-6.2-sol": 36.465808262555875,
+        "gpt-6.1-terra": 29.822862181213683,
+        "gpt-6-astra": 21.164176990044247,
+        "gpt-5.6-sol": 30.619745656088845,
+        "gpt-5.6-luna": 18.843231297389707,
+        "claude-opus-5-6": 29.461047773582244,
+        "claude-opus-5-5": 28.902247810701937,
+        "claude-opus-4-6": 32.19419634176822,
+        "claude-opus-4-5": 31.913525139457494,
+        "claude-sonnet-5-6": 27.556387773190863,
+        "claude-sonnet-5-5": 31.004105884555088,
+        "claude-sonnet-4-6": 32.25884091429923,
+        "claude-haiku": 19.023118335321147,
+        "gemini-3.1-pro": 27.955406026381,
+        "gemini-3.8-flash": 29.46434810829269,
+        "gemini-3.7-flash": 31.064105509617153,
+        "gemini-3.5-flash": 31.451784809135948,
+        "gemma-4-31b": 25.09027688255062,
+        "gemma-4-26b": 28.851258700307138
+      }
+    },
+    "no_wedge_pitch": {
+      "raw_winners": [
+        "gpt-6.2-sol"
+      ],
+      "eligible_winners": [
+        "claude-sonnet-5-5"
+      ],
+      "eligible_count": 11,
+      "joint_scores": {
+        "gpt-6.3-astra": 36.193226402712526,
+        "gpt-6.2-astra": 30.888236271513886,
+        "gpt-6.2-sol": 37.447795521056435,
+        "gpt-6.1-terra": 37.15663026172809,
+        "gpt-6-astra": 35.392044081564634,
+        "gpt-5.6-sol": 33.214891107907484,
+        "gpt-5.6-luna": 22.15077141876699,
+        "claude-opus-5-6": 32.94442583676221,
+        "claude-opus-5-5": 33.399593378296494,
+        "claude-opus-4-6": 26.749899211834705,
+        "claude-opus-4-5": 34.783467487782794,
+        "claude-sonnet-5-6": 33.48601699560428,
+        "claude-sonnet-5-5": 33.86831061032644,
+        "claude-sonnet-4-6": 33.56481425588936,
+        "claude-haiku": 22.340086429153267,
+        "gemini-3.1-pro": 31.440648309678927,
+        "gemini-3.8-flash": 33.537798811915536,
+        "gemini-3.7-flash": 33.393493490068835,
+        "gemini-3.5-flash": 33.393493490068835,
+        "gemma-4-31b": 32.806207580248596,
+        "gemma-4-26b": 32.38702138168471
+      }
+    },
+    "opposite_pitch": {
+      "raw_winners": [
+        "gpt-6-astra"
+      ],
+      "eligible_winners": [
+        "claude-opus-5-5"
+      ],
+      "eligible_count": 11,
+      "joint_scores": {
+        "gpt-6.3-astra": 30.492151358279003,
+        "gpt-6.2-astra": 30.888236271513886,
+        "gpt-6.2-sol": 24.613772095900597,
+        "gpt-6.1-terra": 34.42165418375032,
+        "gpt-6-astra": 34.7411681950214,
+        "gpt-5.6-sol": 30.276903839017667,
+        "gpt-5.6-luna": 22.15970171424754,
+        "claude-opus-5-6": 31.279705221148646,
+        "claude-opus-5-5": 33.399593378296494,
+        "claude-opus-4-6": 14.138634662112274,
+        "claude-opus-4-5": 27.877547512720028,
+        "claude-sonnet-5-6": 31.87945772299481,
+        "claude-sonnet-5-5": 30.110723746850343,
+        "claude-sonnet-4-6": 25.976074825856998,
+        "claude-haiku": 22.340086429153267,
+        "gemini-3.1-pro": 23.574021205386025,
+        "gemini-3.8-flash": 26.91593956201965,
+        "gemini-3.7-flash": 24.029926175885933,
+        "gemini-3.5-flash": 25.55521911753812,
+        "gemma-4-31b": 24.15978972379987,
+        "gemma-4-26b": 24.107836411188437
+      }
+    }
+  },
+  "generational_deltas": [
+    {
+      "family": "Claude Opus",
+      "first": "claude-opus-5-6",
+      "second": "claude-opus-5-5",
+      "raw_delta": 0.6308991273500908,
+      "raw_result": "win",
+      "motion_delta": 0.6308991273500908,
+      "motion_result": "win",
+      "alternate_raw_wins": 5,
+      "events": {
+        "men_optimal": {
+          "raw_delta": 0.6406109223320868,
+          "motion_delta": 43.762911010297486
+        },
+        "women_optimal": {
+          "raw_delta": -16.204724661400725,
+          "motion_delta": -16.204724661400725
+        },
+        "stamina_optimal": {
+          "raw_delta": 0.04347057390227249,
+          "motion_delta": 0.04347057390227249
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": 0.6308991273500908,
+          "motion_delta": 0.6308991273500908
+        }
+      }
+    },
+    {
+      "family": "Claude Opus",
+      "first": "claude-opus-5-6",
+      "second": "claude-opus-4-6",
+      "raw_delta": -3.0132790791359767,
+      "raw_result": "loss",
+      "motion_delta": 34.030492505646585,
+      "motion_result": "only first",
+      "alternate_raw_wins": 2,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -0.6775641111821145,
+          "motion_delta": 43.762911010297486
+        },
+        "women_optimal": {
+          "raw_delta": 5.23090145787134,
+          "motion_delta": 52.58009167240832
+        },
+        "stamina_optimal": {
+          "raw_delta": 0.09123838064216905,
+          "motion_delta": 5.834939853310026
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -3.0132790791359767,
+          "motion_delta": 34.030492505646585
+        }
+      }
+    },
+    {
+      "family": "Claude Opus",
+      "first": "claude-opus-5-6",
+      "second": "claude-opus-4-5",
+      "raw_delta": -2.7157019377763802,
+      "raw_result": "loss",
+      "motion_delta": 34.030492505646585,
+      "motion_result": "only first",
+      "alternate_raw_wins": 1,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -18.192846921452883,
+          "motion_delta": -18.192846921452883
+        },
+        "women_optimal": {
+          "raw_delta": 5.377448780996367,
+          "motion_delta": 52.58009167240832
+        },
+        "stamina_optimal": {
+          "raw_delta": 0.08293569991651761,
+          "motion_delta": 5.834939853310026
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -2.7157019377763802,
+          "motion_delta": 34.030492505646585
+        }
+      }
+    },
+    {
+      "family": "Claude Opus",
+      "first": "claude-opus-5-5",
+      "second": "claude-opus-4-6",
+      "raw_delta": -3.6441782064860675,
+      "raw_result": "loss",
+      "motion_delta": 33.399593378296494,
+      "motion_result": "only first",
+      "alternate_raw_wins": 2,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -1.3181750335142013,
+          "motion_delta": 0.0
+        },
+        "women_optimal": {
+          "raw_delta": 21.435626119272065,
+          "motion_delta": 68.78481633380905
+        },
+        "stamina_optimal": {
+          "raw_delta": 0.04776780673989656,
+          "motion_delta": 5.791469279407753
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -3.6441782064860675,
+          "motion_delta": 33.399593378296494
+        }
+      }
+    },
+    {
+      "family": "Claude Opus",
+      "first": "claude-opus-5-5",
+      "second": "claude-opus-4-5",
+      "raw_delta": -3.346601065126471,
+      "raw_result": "loss",
+      "motion_delta": 33.399593378296494,
+      "motion_result": "only first",
+      "alternate_raw_wins": 1,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -18.83345784378497,
+          "motion_delta": -61.95575793175037
+        },
+        "women_optimal": {
+          "raw_delta": 21.582173442397092,
+          "motion_delta": 68.78481633380905
+        },
+        "stamina_optimal": {
+          "raw_delta": 0.03946512601424512,
+          "motion_delta": 5.791469279407753
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -3.346601065126471,
+          "motion_delta": 33.399593378296494
+        }
+      }
+    },
+    {
+      "family": "Claude Opus",
+      "first": "claude-opus-4-6",
+      "second": "claude-opus-4-5",
+      "raw_delta": 0.29757714135959645,
+      "raw_result": "win",
+      "motion_delta": 0.0,
+      "motion_result": "neither",
+      "alternate_raw_wins": 5,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -17.51528281027077,
+          "motion_delta": -61.95575793175037
+        },
+        "women_optimal": {
+          "raw_delta": 0.14654732312502716,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": -0.008302680725651435,
+          "motion_delta": 0.0
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": 0.29757714135959645,
+          "motion_delta": 0.0
+        }
+      }
+    },
+    {
+      "family": "Claude Sonnet",
+      "first": "claude-sonnet-5-6",
+      "second": "claude-sonnet-5-5",
+      "raw_delta": -3.853832228021144,
+      "raw_result": "loss",
+      "motion_delta": -3.853832228021144,
+      "motion_result": "loss",
+      "alternate_raw_wins": 1,
+      "events": {
+        "men_optimal": {
+          "raw_delta": 24.448991877583257,
+          "motion_delta": 24.448991877583257
+        },
+        "women_optimal": {
+          "raw_delta": -7.56198977270477,
+          "motion_delta": -7.56198977270477
+        },
+        "stamina_optimal": {
+          "raw_delta": -0.46953671437131206,
+          "motion_delta": -0.46953671437131206
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -3.853832228021144,
+          "motion_delta": -3.853832228021144
+        }
+      }
+    },
+    {
+      "family": "Claude Sonnet",
+      "first": "claude-sonnet-5-6",
+      "second": "claude-sonnet-4-6",
+      "raw_delta": -5.2324712327089,
+      "raw_result": "loss",
+      "motion_delta": 31.87945772299481,
+      "motion_result": "only first",
+      "alternate_raw_wins": 1,
+      "events": {
+        "men_optimal": {
+          "raw_delta": 3.0709998245355976,
+          "motion_delta": 43.522602786406004
+        },
+        "women_optimal": {
+          "raw_delta": 3.7388289076577905,
+          "motion_delta": 3.7388289076577905
+        },
+        "stamina_optimal": {
+          "raw_delta": -13.553252597277373,
+          "motion_delta": 5.471805941834203
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -5.2324712327089,
+          "motion_delta": 31.87945772299481
+        }
+      }
+    },
+    {
+      "family": "Claude Sonnet",
+      "first": "claude-sonnet-5-5",
+      "second": "claude-sonnet-4-6",
+      "raw_delta": -1.3786390046877557,
+      "raw_result": "loss",
+      "motion_delta": 35.733289951015955,
+      "motion_result": "only first",
+      "alternate_raw_wins": 2,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -21.37799205304766,
+          "motion_delta": 19.073610908822747
+        },
+        "women_optimal": {
+          "raw_delta": 11.30081868036256,
+          "motion_delta": 11.30081868036256
+        },
+        "stamina_optimal": {
+          "raw_delta": -13.083715882906061,
+          "motion_delta": 5.941342656205515
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -1.3786390046877557,
+          "motion_delta": 35.733289951015955
+        }
+      }
+    },
+    {
+      "family": "GPT Astra and both GPT-5.6 baselines",
+      "first": "gpt-6.3-astra",
+      "second": "gpt-6.2-astra",
+      "raw_delta": 9.273323744257308,
+      "raw_result": "win",
+      "motion_delta": 0.0,
+      "motion_result": "neither",
+      "alternate_raw_wins": 6,
+      "events": {
+        "men_optimal": {
+          "raw_delta": 8.244530736140945,
+          "motion_delta": 8.244530736140945
+        },
+        "women_optimal": {
+          "raw_delta": 0.6714483611335993,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": 0.0,
+          "motion_delta": 0.0
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": 9.273323744257308,
+          "motion_delta": 0.0
+        }
+      }
+    },
+    {
+      "family": "GPT Astra and both GPT-5.6 baselines",
+      "first": "gpt-6.3-astra",
+      "second": "gpt-6-astra",
+      "raw_delta": 15.514405682209915,
+      "raw_result": "win",
+      "motion_delta": 0.0,
+      "motion_result": "neither",
+      "alternate_raw_wins": 6,
+      "events": {
+        "men_optimal": {
+          "raw_delta": 0.9155697536807637,
+          "motion_delta": 40.98748348443171
+        },
+        "women_optimal": {
+          "raw_delta": 8.299938956447846,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": 1.7681307622069795,
+          "motion_delta": 0.0
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": 15.514405682209915,
+          "motion_delta": 0.0
+        }
+      }
+    },
+    {
+      "family": "GPT Astra and both GPT-5.6 baselines",
+      "first": "gpt-6.3-astra",
+      "second": "gpt-5.6-luna",
+      "raw_delta": 18.030772391315338,
+      "raw_result": "win",
+      "motion_delta": 0.0,
+      "motion_result": "neither",
+      "alternate_raw_wins": 7,
+      "events": {
+        "men_optimal": {
+          "raw_delta": 21.679485769453073,
+          "motion_delta": 40.98748348443171
+        },
+        "women_optimal": {
+          "raw_delta": -0.057637435043808694,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": 0.011315281314747239,
+          "motion_delta": 0.0
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": 18.030772391315338,
+          "motion_delta": 0.0
+        }
+      }
+    },
+    {
+      "family": "GPT Astra and both GPT-5.6 baselines",
+      "first": "gpt-6.3-astra",
+      "second": "gpt-5.6-sol",
+      "raw_delta": 4.854377502062228,
+      "raw_result": "win",
+      "motion_delta": -35.307182513708966,
+      "motion_result": "only second",
+      "alternate_raw_wins": 6,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -8.11512844910812,
+          "motion_delta": -8.11512844910812
+        },
+        "women_optimal": {
+          "raw_delta": 0.5093984630933832,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": 0.005819647675485484,
+          "motion_delta": 0.0
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": 4.854377502062228,
+          "motion_delta": -35.307182513708966
+        }
+      }
+    },
+    {
+      "family": "GPT Astra and both GPT-5.6 baselines",
+      "first": "gpt-6.2-astra",
+      "second": "gpt-6-astra",
+      "raw_delta": 6.2410819379526075,
+      "raw_result": "win",
+      "motion_delta": 0.0,
+      "motion_result": "neither",
+      "alternate_raw_wins": 5,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -7.328960982460181,
+          "motion_delta": 32.74295274829077
+        },
+        "women_optimal": {
+          "raw_delta": 7.628490595314247,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": 1.7681307622069795,
+          "motion_delta": 0.0
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": 6.2410819379526075,
+          "motion_delta": 0.0
+        }
+      }
+    },
+    {
+      "family": "GPT Astra and both GPT-5.6 baselines",
+      "first": "gpt-6.2-astra",
+      "second": "gpt-5.6-luna",
+      "raw_delta": 8.75744864705803,
+      "raw_result": "win",
+      "motion_delta": 0.0,
+      "motion_result": "neither",
+      "alternate_raw_wins": 7,
+      "events": {
+        "men_optimal": {
+          "raw_delta": 13.434955033312129,
+          "motion_delta": 32.74295274829077
+        },
+        "women_optimal": {
+          "raw_delta": -0.729085796177408,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": 0.011315281314747239,
+          "motion_delta": 0.0
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": 8.75744864705803,
+          "motion_delta": 0.0
+        }
+      }
+    },
+    {
+      "family": "GPT Astra and both GPT-5.6 baselines",
+      "first": "gpt-6.2-astra",
+      "second": "gpt-5.6-sol",
+      "raw_delta": -4.41894624219508,
+      "raw_result": "loss",
+      "motion_delta": -35.307182513708966,
+      "motion_result": "only second",
+      "alternate_raw_wins": 1,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -16.359659185249065,
+          "motion_delta": -16.359659185249065
+        },
+        "women_optimal": {
+          "raw_delta": -0.16204989804021608,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": 0.005819647675485484,
+          "motion_delta": 0.0
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -4.41894624219508,
+          "motion_delta": -35.307182513708966
+        }
+      }
+    },
+    {
+      "family": "GPT Astra and both GPT-5.6 baselines",
+      "first": "gpt-6-astra",
+      "second": "gpt-5.6-luna",
+      "raw_delta": 2.516366709105423,
+      "raw_result": "win",
+      "motion_delta": 0.0,
+      "motion_result": "neither",
+      "alternate_raw_wins": 7,
+      "events": {
+        "men_optimal": {
+          "raw_delta": 20.76391601577231,
+          "motion_delta": 0.0
+        },
+        "women_optimal": {
+          "raw_delta": -8.357576391491655,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": -1.7568154808922323,
+          "motion_delta": 0.0
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": 2.516366709105423,
+          "motion_delta": 0.0
+        }
+      }
+    },
+    {
+      "family": "GPT Astra and both GPT-5.6 baselines",
+      "first": "gpt-6-astra",
+      "second": "gpt-5.6-sol",
+      "raw_delta": -10.660028180147687,
+      "raw_result": "loss",
+      "motion_delta": -35.307182513708966,
+      "motion_result": "only second",
+      "alternate_raw_wins": 2,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -9.030698202788884,
+          "motion_delta": -49.10261193353983
+        },
+        "women_optimal": {
+          "raw_delta": -7.790540493354463,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": -1.762311114531494,
+          "motion_delta": 0.0
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -10.660028180147687,
+          "motion_delta": -35.307182513708966
+        }
+      }
+    },
+    {
+      "family": "Gemini Flash",
+      "first": "gemini-3.8-flash",
+      "second": "gemini-3.7-flash",
+      "raw_delta": -1.7856128483889648,
+      "raw_result": "loss",
+      "motion_delta": -1.7856128483889648,
+      "motion_result": "loss",
+      "alternate_raw_wins": 2,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -1.5083924677003182,
+          "motion_delta": -1.5083924677003182
+        },
+        "women_optimal": {
+          "raw_delta": 2.1028292487104423,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": -0.03521465826187509,
+          "motion_delta": 5.987898954274457
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -1.7856128483889648,
+          "motion_delta": -1.7856128483889648
+        }
+      }
+    },
+    {
+      "family": "Gemini Flash",
+      "first": "gemini-3.8-flash",
+      "second": "gemini-3.5-flash",
+      "raw_delta": -2.2165526820869204,
+      "raw_result": "loss",
+      "motion_delta": -2.2165526820869204,
+      "motion_result": "loss",
+      "alternate_raw_wins": 2,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -4.022213975486295,
+          "motion_delta": -4.022213975486295
+        },
+        "women_optimal": {
+          "raw_delta": 1.4955632732947635,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": -0.011789948237134418,
+          "motion_delta": -0.011789948237134418
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -2.2165526820869204,
+          "motion_delta": -2.2165526820869204
+        }
+      }
+    },
+    {
+      "family": "Gemini Flash",
+      "first": "gemini-3.7-flash",
+      "second": "gemini-3.5-flash",
+      "raw_delta": -0.4309398336979555,
+      "raw_result": "loss",
+      "motion_delta": -0.4309398336979555,
+      "motion_result": "loss",
+      "alternate_raw_wins": 0,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -2.513821507785977,
+          "motion_delta": -2.513821507785977
+        },
+        "women_optimal": {
+          "raw_delta": -0.6072659754156788,
+          "motion_delta": 0.0
+        },
+        "stamina_optimal": {
+          "raw_delta": 0.02342471002474067,
+          "motion_delta": -5.999688902511592
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -0.4309398336979555,
+          "motion_delta": -0.4309398336979555
+        }
+      }
+    },
+    {
+      "family": "Gemma 4 by parameter count",
+      "first": "gemma-4-31b",
+      "second": "gemma-4-26b",
+      "raw_delta": -4.224700971329948,
+      "raw_result": "loss",
+      "motion_delta": -4.224700971329948,
+      "motion_result": "loss",
+      "alternate_raw_wins": 2,
+      "events": {
+        "men_optimal": {
+          "raw_delta": -19.937752177905267,
+          "motion_delta": -19.937752177905267
+        },
+        "women_optimal": {
+          "raw_delta": -0.2460784204623252,
+          "motion_delta": -0.2460784204623252
+        },
+        "stamina_optimal": {
+          "raw_delta": -0.0911231782616353,
+          "motion_delta": 0.0
+        },
+        "joint_pareto_optimal": {
+          "raw_delta": -4.224700971329948,
+          "motion_delta": -4.224700971329948
+        }
+      }
+    }
+  ]
+}

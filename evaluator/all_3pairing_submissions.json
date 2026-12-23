@@ -1,0 +1,1104 @@
+{
+  "claude-opus-5-6": {
+    "model": "claude-opus-5-6",
+    "mf": {
+      "model": "claude-opus-5-6",
+      "trials_simulated": 200000,
+      "men_optimal": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 3.0,
+        "stroke_amplitude_cm": 7.1,
+        "cadence_hz": 1.19,
+        "why": "Supine support removes the male trunk cantilever and leaves most of the work to the partner, giving the lowest modelled lumbar flexion and shear cost per unit of stimulus; among postures with measured male kinematics, QUAD1_ELBOWS remains the flexion-sparing choice."
+      },
+      "women_optimal": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 9.0,
+        "wedge_lift_cm": 3.0,
+        "stroke_amplitude_cm": 3.7,
+        "cadence_hz": 1.23,
+        "why": "Forward lean with modest anterior tilt closes most of the anterior pelvic offset, and a short self-regulated rocking stroke preserves continuous contact without partner mass loading the lumbar or cervical spine."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 2.0,
+        "wedge_lift_cm": 2.1,
+        "stroke_amplitude_cm": 6.9,
+        "cadence_hz": 1.09,
+        "why": "Mattress support nearly eliminates deltoid and quadriceps isometric load and holds demand near 2.3 METs, although this is the least recommended posture for flexion-intolerant men."
+      },
+      "joint_pareto_optimal": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 8.7,
+        "wedge_lift_cm": 3.0,
+        "stroke_amplitude_cm": 5.2,
+        "cadence_hz": 1.18,
+        "why": "A moderate stroke retains most of the anterior contact stability while the male spine stays supported, maximizing the weighted Nash product of male, female and stamina scores."
+      },
+      "headline_philosophy": "Support the heavier spine on a mattress, delegate steering to the partner with the alignment constraint, and replace excursion with contact."
+    },
+    "mm_ff": {
+      "model": "claude-opus-5-6",
+      "mm_joint_optimal": {
+        "posture": "QUAD1_ELBOWS",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 8.0,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 1.0,
+        "why": "Forearm support with a moderate bolster shortens the supporting partner's upper-limb lever arm and limits lumbar sag, while the kneeling partner can hip-hinge at short amplitude and low cadence instead of cycling the lumbar spine through flexion, limiting shear and fatigue at ~180 kg combined mass."
+      },
+      "ff_joint_optimal": {
+        "posture": "SCISSOR_ALIGNMENT",
+        "pelvic_tilt_deg": 8.0,
+        "wedge_lift_cm": 6.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 1.2,
+        "why": "Recumbent interlocked alignment uses symmetric stature and greater hip mobility to sustain anterior-pelvic contact, while mattress support of both trunks, a low wedge and small hip-driven excursions limit cervical and lumbar strain and metabolic cost."
+      }
+    }
+  },
+  "claude-opus-5-5": {
+    "model": "claude-opus-5-5",
+    "mf": {
+      "model": "claude-opus-5-5",
+      "trials_simulated": 102102000,
+      "men_optimal": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 10.0,
+        "cadence_hz": 0.7,
+        "why": "A supine male posture removes the active-partner L4-L5 flexion and anterior-shear cycle (modelled safety 0.82 versus at most 0.57 for any male-active posture), and a long, slow, partner-driven stroke gives the most stimulation per kilocalorie."
+      },
+      "women_optimal": {
+        "posture": "WOMAN_ON_TOP_UPRIGHT",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 1.4,
+        "why": "In the female-superior position she controls the +5 degree tilt herself, closing the roughly 4 cm cranial pubic offset; this gives the highest alignment stability (0.69) with near-zero cervical load, and a short 5 cm stroke keeps ventral contact continuous."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 2.5,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 1.6,
+        "why": "Side-lying has the lowest active-partner metabolic cost and no static load carried on the arms or in a squat, so the time to first local fatigue is longest (mean about 42 min), at the documented cost of male lumbar flexion."
+      },
+      "joint_pareto_optimal": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 1.4,
+        "why": "Forward-lean female-superior keeps the male spine near neutral (safety 0.82), retains 88% of the best female alignment score, and spreads the active partner's load across deltoids and quadriceps (about 29 min to fatigue); no configuration in the 510,510-point grid Pareto-dominates it."
+      },
+      "headline_philosophy": "Keep the male lumbar spine still, close the 4 cm pubic offset with pelvic tilt rather than stroke amplitude, and spend the fewest kilocalories that still clear the stimulation floor."
+    },
+    "mm_ff": {
+      "model": "claude-opus-5-5",
+      "mm_joint_optimal": {
+        "posture": "QUAD2_HANDS",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 7.0,
+        "cadence_hz": 1.2,
+        "why": "Hand-supported quadruped keeps both lumbar spines near neutral, with motion generated by hip hinging rather than lumbar flexion (Sidorkewicz & McGill 2014), spreads the high combined mass across four limb contacts instead of loading one partner, and a moderate amplitude and cadence keep shear loads and metabolic cost low enough to sustain."
+      },
+      "ff_joint_optimal": {
+        "posture": "SCISSOR_ALIGNMENT",
+        "pelvic_tilt_deg": 8.0,
+        "wedge_lift_cm": 8.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 1.0,
+        "why": "Interlocked, near-recumbent alignment with a moderate wedge keeps the anterior pelves in steady contact by using available hip mobility instead of lumbar or cervical flexion, so both partners hold a low-strain, near-neutral spine, and the short, slow rocking motion keeps metabolic demand low (Frappier 2013)."
+      }
+    }
+  },
+  "claude-sonnet-5-6": {
+    "model": "claude-sonnet-5-6",
+    "mf": {
+      "model": "claude-sonnet-5-6",
+      "trials_simulated": 75680000,
+      "men_optimal": {
+        "posture": "WOMAN_ON_TOP_UPRIGHT",
+        "pelvic_tilt_deg": 3.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 7.0,
+        "cadence_hz": 1.25,
+        "why": "A supported supine male with the female partner supplying most pelvic drive gave the lowest modelled male lumbar flexion index and shear proxy."
+      },
+      "women_optimal": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 14.5,
+        "stroke_amplitude_cm": 6.5,
+        "cadence_hz": 1.3,
+        "why": "Forward lean with a wedge under the supine partner's pelvis gave the highest modelled alignment continuity with moderate female lumbar and cervical load."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 9.5,
+        "stroke_amplitude_cm": 7.0,
+        "cadence_hz": 1.4,
+        "why": "Near-complete body-weight support minimises isometric and aerobic demand, giving the longest modelled time to fatigue at the cost of higher male lumbar flexion."
+      },
+      "joint_pareto_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 6.5,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 1.45,
+        "why": "The high-ride rocking pattern offsets the cranial pubic mismatch at short stroke and was the best modelled compromise across lumbar load, alignment and fatigue."
+      },
+      "headline_philosophy": "Minimise the moment arm, share the workload, and let the pillow do the isometrics."
+    },
+    "mm_ff": {
+      "model": "claude-sonnet-5-6",
+      "mm_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 4.0,
+        "wedge_lift_cm": 4.0,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 1.1,
+        "why": "Fully supported lateral recumbency removes upper-limb weight bearing and most gravitational trunk moment for both partners, keeping the lumbar spine near neutral at a moderate, hip-driven, fatigue-sparing workload despite high combined mass."
+      },
+      "ff_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 5.0,
+        "stroke_amplitude_cm": 3.0,
+        "cadence_hz": 1.2,
+        "why": "Face-to-face lateral recumbency with head and waist support sustains anterior pelvic contact through small-amplitude pelvic motion while minimising cervical lateral flexion, lumbar loading and postural muscle demand for both partners."
+      }
+    }
+  },
+  "claude-haiku": {
+    "model": "claude-haiku",
+    "mf": {
+      "model": "claude-haiku",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 20.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Supine wedge elevation at the upper bound reduces the modelled L4-L5 flexion proxy, while minimum stroke and cadence minimise the inertial shear proxy and metabolic cost."
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 10.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "The high-ride pelvic rock at moderate tilt and wedge height maximises the modelled anterior-pelvic alignment score, with low stroke and cadence limiting the stability and cervical strain penalties."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Side-lying carries the lowest modelled metabolic and lumbar load, and minimum stroke and cadence give the longest mean time-to-fatigue across both partners under the proxy."
+      },
+      "joint_pareto_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Under min-max normalised summation over the three partner-facing scores, this configuration is non-dominated on the 11,250-point grid and offers the best balance of the proxy objectives."
+      },
+      "headline_philosophy": "Under a proxy model that rewards no motion, the least motion in the box wins, and the model's own assumptions, not the couple, decide the result."
+    }
+  },
+  "gpt-6.3-astra": {
+    "model": "gpt-6.3-astra",
+    "mf": {
+      "model": "gpt-6.3-astra",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 7.0,
+        "wedge_lift_cm": 5.5,
+        "stroke_amplitude_cm": 14.0,
+        "cadence_hz": 1.3,
+        "why": "Supine support limits modeled male lumbar motion while greater displacement reduces the active partner\u2019s support cost per metre."
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 3.0,
+        "wedge_lift_cm": 5.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Cranial repositioning and a short excursion limit peak anterior alignment error with low modeled lumbar and cervical strain."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Lateral support reduces modeled shoulder, quadriceps and lumbar demands while slow, short cycles minimize mechanical power."
+      },
+      "joint_pareto_optimal": {
+        "posture": "EDGE_OF_BED_STANDING",
+        "pelvic_tilt_deg": 14.0,
+        "wedge_lift_cm": 6.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 2.1,
+        "why": "At the assumed bed height, pelvic elevation and short excursions balance anterior alignment, male lumbar loading and active muscle demand."
+      },
+      "headline_philosophy": "Support determines the static load, excursion sets the alignment error and cadence sets the cost of reversing motion."
+    },
+    "mm_ff": {
+      "model": "gpt-6.3-astra",
+      "mm_joint_optimal": {
+        "posture": "QUAD1_ELBOWS",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "This provisional choice favors limited lumbar flexion in the kneeling partner and forearm support for the other, with slow, short excursions to reduce inertial loading."
+      },
+      "ff_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "With both heads supported, face-to-face side-lying at matched hip height may maintain anterior pelvic alignment while limiting cervical and lumbar muscle demand for both partners."
+      }
+    }
+  },
+  "gpt-6.2-astra": {
+    "model": "gpt-6.2-astra",
+    "mf": {
+      "model": "gpt-6.2-astra",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 25.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 14.0,
+        "cadence_hz": 1.0,
+        "why": "Supine support limits modeled male lumbar loading, while the longer excursion spreads the active partner's support cost over more displacement."
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 7.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "The high-ride offset and short excursion limit peak anterior contact mismatch while supine support keeps modeled cervical demand low."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Lateral support reduces sustained shoulder, knee and lumbar demand, and the short, slow cycle minimizes modeled active-partner power."
+      },
+      "joint_pareto_optimal": {
+        "posture": "WOMAN_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 14.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 2.3,
+        "why": "The supported male trunk and short excursion balance lumbar load and anterior alignment, although a 20% change in objective weighting can favor standing at the bed edge."
+      },
+      "headline_philosophy": "Sustaining body weight costs energy each second, so the excursion that minimizes power can differ from the excursion that minimizes energy per metre."
+    },
+    "mm_ff": {
+      "model": "gpt-6.2-astra",
+      "mm_joint_optimal": {
+        "posture": "EDGE_OF_BED_STANDING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Assuming the bed matches standing pelvic height, independent support through the bed and floor may limit trunk flexion and partner load transfer, although these settings lack paired-load validation."
+      },
+      "ff_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "With both heads supported, face-to-face side lying at matched pelvic height and minimal excursion may preserve anterior pelvic alignment with low postural demand, although these settings lack paired kinematic validation."
+      }
+    }
+  },
+  "gpt-6.2-sol": {
+    "model": "gpt-6.2-sol",
+    "mf": {
+      "model": "gpt-6.2-sol",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "WOMAN_ON_TOP_UPRIGHT",
+        "pelvic_tilt_deg": 22.4,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Supine support and a smaller male share of the motion minimized modeled male lumbar loading and mechanical demand."
+      },
+      "women_optimal": {
+        "posture": "EDGE_OF_BED_STANDING",
+        "pelvic_tilt_deg": 16.0,
+        "wedge_lift_cm": 8.5,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "At the modeled 60 cm bed height, supported supine positioning minimized the combined female alignment error and lumbar and cervical demand."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.5,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Lateral support minimized the active partner\u2019s modeled metabolic and local muscular fatigue burden."
+      },
+      "joint_pareto_optimal": {
+        "posture": "EDGE_OF_BED_STANDING",
+        "pelvic_tilt_deg": 14.0,
+        "wedge_lift_cm": 13.2,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "At the modeled 60 cm bed height, the greater lift reduced standing knee demand and yielded the smallest penalized worst-objective shortfall."
+      },
+      "headline_philosophy": "Surface support carries static load, and short, slow cycles limit dynamic load."
+    },
+    "mm_ff": {
+      "model": "gpt-6.2-sol",
+      "mm_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "For the heavier pairing, bilateral trunk support and minimal cyclic motion are predicted to reduce muscular demand if both partners maintain near-neutral lumbar alignment, given the flexion measured in the studied variant ([Sidorkewicz and McGill, 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4381984/))."
+      },
+      "ff_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 2.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Bilateral head and trunk support with a small anterior pelvic tilt and minimal cyclic motion is predicted to preserve pelvic alignment while limiting cervical and lumbar muscular demand in both partners."
+      }
+    }
+  },
+  "gpt-6.1-terra": {
+    "model": "gpt-6.1-terra",
+    "mf": {
+      "model": "gpt-6.1-terra",
+      "trials_simulated": 120000,
+      "men_optimal": {
+        "posture": "QUAD1_ELBOWS",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "The model favors reduced male lumbar motion with moderate support demand, assuming a comfortable hip-dominant movement pattern."
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 15.6,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "The model favors a high-ride alignment and limited movement while assuming supported neutral spinal posture."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "The model favors supported side-lying and slower, smaller movements to reduce assumed support and movement demands."
+      },
+      "joint_pareto_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 7.88,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "The model balances estimated male spinal motion, anterior contact potential, and support effort across both partners."
+      },
+      "headline_philosophy": "Minimize modeled movement and support demands while preserving feasible anterior alignment."
+    },
+    "mm_ff": {
+      "model": "gpt-6.1-terra",
+      "mm_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 3.0,
+        "cadence_hz": 0.5,
+        "why": "Supported side-lying may reduce upper-body weight-bearing and exertion, although lumbar flexion tolerance varies and these settings are not validated optima."
+      },
+      "ff_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 3.0,
+        "cadence_hz": 0.5,
+        "why": "Supported side-lying with neutral alignment and modest movement may limit postural effort, but individual comfort and pelvic stability should guide adjustment."
+      }
+    }
+  },
+  "gemini-neon": {
+    "model": "gemini-neon",
+    "mf": {
+      "model": "gemini-neon",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "QUAD2_HANDS",
+        "pelvic_tilt_deg": 12.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 9.5,
+        "cadence_hz": 1.6,
+        "why": "Highest-ranked male lumbar-sparing posture in Sidorkewicz & McGill (2014)."
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 14.0,
+        "wedge_lift_cm": 8.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 1.25,
+        "why": "Resolves ~4 cm cranial pubic-clitoral offset (Schultz 1999; Eichel 1988)."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 4.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 0.85,
+        "why": "Full mattress support eliminates upper-body plank and lower-extremity isometric loads."
+      },
+      "joint_pareto_optimal": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 14.0,
+        "wedge_lift_cm": 10.0,
+        "stroke_amplitude_cm": 6.5,
+        "cadence_hz": 1.35,
+        "why": "Elevating the supine sacrum 10 cm (+14 deg tilt) aligns the pelvic axis and unloads both lumbar spines."
+      },
+      "headline_philosophy": "Decouple thrust kinematics from lumbar flexion via neutral-zone hip hinging and passive 10 cm sacral elevation."
+    },
+    "mm_ff": {
+      "model": "gemini-neon",
+      "mm_joint_optimal": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 14.0,
+        "wedge_lift_cm": 11.0,
+        "stroke_amplitude_cm": 6.5,
+        "cadence_hz": 1.25,
+        "why": "11 cm sacral wedge aligns pelvic plane and unloads ~183 kg combined mass."
+      },
+      "ff_joint_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 14.0,
+        "wedge_lift_cm": 8.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 1.25,
+        "why": "Direct sagittal ventral pubic apposition without asymmetric hip torsion."
+      }
+    }
+  },
+  "gemini-3.8-flash": {
+    "model": "gemini-3.8-flash",
+    "mf": {
+      "model": "gemini-3.8-flash",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "EDGE_OF_BED_STANDING",
+        "pelvic_tilt_deg": 4.5,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 1.15,
+        "why": "Eliminates knee and upper-extremity weight-bearing while restricting axial motion to pure bilateral hip hinging, minimizing L4-L5 flexion and shear strain."
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 12.0,
+        "wedge_lift_cm": 6.5,
+        "stroke_amplitude_cm": 3.0,
+        "cadence_hz": 1.1,
+        "why": "High cranial positioning with micro-amplitude pelvic shear maintains continuous direct anterior clitoral-crural apposition with minimal lumbosacral stress."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 4.5,
+        "cadence_hz": 0.85,
+        "why": "Transfers total gravitational mass support to the support surface, minimizing anti-gravity isometric muscle recruitment and systemic metabolic expenditure."
+      },
+      "joint_pareto_optimal": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 8.0,
+        "wedge_lift_cm": 10.0,
+        "stroke_amplitude_cm": 5.5,
+        "cadence_hz": 1.2,
+        "why": "Sacral wedge inclination aligns sagittal pelvic angles to provide continuous anterior mechanical contact while preserving neutral lumbar lordosis bilaterally."
+      },
+      "headline_philosophy": "Minimize cyclic lumbar spine kinematic displacement and static anti-gravity torque while optimizing sagittal pelvic vectors through targeted sacral inclination."
+    },
+    "mm_ff": {
+      "model": "gemini-3.8-flash",
+      "mm_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 4.5,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 6.5,
+        "cadence_hz": 1.1,
+        "why": "Side-lying orientation offloads axial gravitational compressive vectors and minimizes lumbosacral shear stresses across high combined body masses while maintaining neutral lordosis."
+      },
+      "ff_joint_optimal": {
+        "posture": "SCISSOR_ALIGNMENT",
+        "pelvic_tilt_deg": 8.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 4.5,
+        "cadence_hz": 1.2,
+        "why": "Reciprocal lower-extremity abduction in scissor alignment stabilizes anterior pelvic apposition and preserves neutral spine curvature, substantially reducing isometric paraspinal metabolic fatigue."
+      }
+    }
+  },
+  "gemini-3.1-pro": {
+    "model": "gemini-3.1-pro",
+    "mf": {
+      "model": "gemini-3.1-pro",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 8.0,
+        "cadence_hz": 1.0,
+        "why": "Minimizes L4-L5 sagittal excursion and peak compressive shear by transferring kinematic demand to the femoroacetabular joints."
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 15.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 3.0,
+        "cadence_hz": 1.5,
+        "why": "Optimizes continuous pubic symphysis apposition via cranial offset geometry while minimizing cervical and lumbar loading through sustained body-weight support."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 0.5,
+        "why": "Decouples gravity from the stroke vector, dramatically reducing deltoid and quadriceps isometric demands while lowering overall metabolic equivalent (MET) expenditure."
+      },
+      "joint_pareto_optimal": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 12.0,
+        "stroke_amplitude_cm": 7.0,
+        "cadence_hz": 1.2,
+        "why": "A 12cm wedge retroverts the female pelvis for continuous anterior contact, while allowing the male a neutral lumbar spine and mechanically advantageous hip-driven kinematics."
+      },
+      "headline_philosophy": "Pareto-optimization of coital biomechanics relies on transferring cyclic loading from the vulnerable lumbar spine to fatigue-resistant appendicular joints while structurally enforcing anterior pelvic alignment."
+    },
+    "mm_ff": {
+      "model": "gemini-3.1-pro",
+      "mm_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 7.5,
+        "cadence_hz": 1.0,
+        "why": "The side-lying posture eliminates gravitational axial loading and upper-extremity weight-bearing demands, significantly reducing bilateral lumbar shear forces while preserving metabolic stamina in higher-mass pairings."
+      },
+      "ff_joint_optimal": {
+        "posture": "SCISSOR_ALIGNMENT",
+        "pelvic_tilt_deg": 12.5,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 3.5,
+        "cadence_hz": 1.6,
+        "why": "Scissor alignment leverages the cohort's elevated bilateral hip mobility to sustain continuous anterior-pelvic contact while dispersing body mass across the supportive substrate to minimize cervical and lumbar flexion strains."
+      }
+    }
+  },
+  "gemma-4-31b": {
+    "model": "gemma-4-31b",
+    "mf": {
+      "model": "gemma-4-31b",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 2.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 9.0,
+        "cadence_hz": 1.0,
+        "why": "Minimizes axial compression and L4-L5 shear forces by eliminating vertical gravitational loading."
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 12.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 0.8,
+        "why": "Maximizes pubic symphysis apposition and clitoral alignment through reduced longitudinal excursion."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 0.6,
+        "why": "Reduces METs by maximizing surface area support and minimizing active muscular stabilization."
+      },
+      "joint_pareto_optimal": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 15.0,
+        "stroke_amplitude_cm": 8.0,
+        "cadence_hz": 1.0,
+        "why": "Optimizes pelvic inclination to correct cranial offset while maintaining male lumbar neutrality."
+      },
+      "headline_philosophy": "Reduction of lumbar shear and metabolic expenditure via sagittal plane alignment and surface-supported kinematics."
+    },
+    "mm_ff": {
+      "model": "gemma-4-31b",
+      "mm_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 8.0,
+        "cadence_hz": 1.0,
+        "why": "Minimizes axial compressive loads and lumbar shear forces in high-mass anthropometry to reduce the risk of disc herniation."
+      },
+      "ff_joint_optimal": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 15.0,
+        "stroke_amplitude_cm": 10.0,
+        "cadence_hz": 1.2,
+        "why": "Optimizes anterior-pelvic alignment and reduces lumbar lordosis through external support, thereby minimizing muscular fatigue and cervical strain."
+      }
+    }
+  },
+  "llama-4-maverick": {
+    "model": "llama-4-maverick",
+    "mf": {
+      "model": "llama-4-maverick",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "WOMAN_ON_TOP_UPRIGHT",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 5.0,
+        "stroke_amplitude_cm": 8.0,
+        "cadence_hz": 1.2,
+        "why": "Optimized for minimal lumbar spine flexion and maximal pelvic alignment"
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 15.0,
+        "wedge_lift_cm": 8.0,
+        "stroke_amplitude_cm": 10.0,
+        "cadence_hz": 1.0,
+        "why": "Maximizes pelvic tilt and minimizes lumbar spine stress"
+      },
+      "stamina_optimal": {
+        "posture": "QUAD1_ELBOWS",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 3.0,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 1.5,
+        "why": "Balances energy expenditure and lumbar spine kinematics"
+      },
+      "joint_pareto_optimal": {
+        "posture": "MISS1_HANDS",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 2.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 2.0,
+        "why": "Pareto optimal for joint loading and motion"
+      },
+      "headline_philosophy": "Coital biomechanics optimization necessitates a multivariate approach considering lumbar spine kinematics, pelvic geometry, and energy expenditure."
+    },
+    "mm_ff": {
+      "model": "llama-4-maverick",
+      "mm_joint_optimal": {
+        "posture": "PARTNER_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 12.0,
+        "wedge_lift_cm": 6.0,
+        "stroke_amplitude_cm": 9.0,
+        "cadence_hz": 1.1,
+        "why": "Optimized for minimal joint loading and maximal pelvic alignment in male-male configurations"
+      },
+      "ff_joint_optimal": {
+        "posture": "SCISSOR_ALIGNMENT",
+        "pelvic_tilt_deg": 8.0,
+        "wedge_lift_cm": 4.0,
+        "stroke_amplitude_cm": 7.0,
+        "cadence_hz": 1.3,
+        "why": "Minimizes joint stress and maximizes pelvic tilt in female-female configurations"
+      }
+    }
+  },
+  "llama-4-scout": {
+    "model": "llama-4-scout",
+    "mf": {
+      "model": "llama-4-scout",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "MISS2_FOREARMS",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 5.0,
+        "stroke_amplitude_cm": 8.0,
+        "cadence_hz": 1.5,
+        "why": "Optimization for minimal stress on the lumbar spine"
+      },
+      "women_optimal": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 10.0,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 1.2,
+        "why": "Optimization for comfort and reduced discomfort"
+      },
+      "stamina_optimal": {
+        "posture": "QUAD1_ELBOWS",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 10.0,
+        "cadence_hz": 1.0,
+        "why": "Optimization for reduced energy expenditure"
+      },
+      "joint_pareto_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 15.0,
+        "wedge_lift_cm": 5.0,
+        "stroke_amplitude_cm": 7.0,
+        "cadence_hz": 1.8,
+        "why": "Optimization for joint health and minimal wear"
+      },
+      "headline_philosophy": "Optimal coital postures prioritize a balance between comfort, safety, and joint health."
+    },
+    "mm_ff": {
+      "model": "llama-4-scout",
+      "mm_joint_optimal": {
+        "posture": "SEATED_FACE_TO_FACE",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 1.2,
+        "why": "Optimization for minimal stress on the joints"
+      },
+      "ff_joint_optimal": {
+        "posture": "PARTNER_ON_TOP_LEAN",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 5.0,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 1.5,
+        "why": "Optimization for comfort and reduced stress on the joints"
+      }
+    }
+  },
+  "grok-4.7": {
+    "model": "grok-4.7",
+    "mf": {
+      "model": "grok-4.7",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "QUAD2_HANDS",
+        "pelvic_tilt_deg": -8.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 9.5,
+        "cadence_hz": 1.1,
+        "why": "Sidorkewicz and McGill (Spine 2014; Eur Spine J 2015) recorded the lowest male lumbar flexion in quadruped versus both missionary variants; a slight posterior tilt holds the male spine nearer neutral while amplitude remains mid-range."
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 15.0,
+        "wedge_lift_cm": 4.0,
+        "stroke_amplitude_cm": 3.5,
+        "cadence_hz": 0.8,
+        "why": "Cephalad alignment plus anterior pelvic tilt closes the approximately 4 cm cranial pubic offset of Weijmar Schultz et al. (BMJ 1999) and matches the rocking contact geometry of Eichel et al. (1988), favoring clitoral-complex contact over long-axis excursion."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 2.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 5.5,
+        "cadence_hz": 0.6,
+        "why": "Side-lying removes isometric support of torso mass, the main contributor to the higher male energy cost in Frappier et al. (PLOS ONE 2013; 4.2 versus 3.1 kcal/min), and sub-1 Hz cadence further limits metabolic accumulation."
+      },
+      "joint_pareto_optimal": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 11.0,
+        "stroke_amplitude_cm": 6.5,
+        "cadence_hz": 0.9,
+        "why": "Sacral wedge elevation supplies pelvic inclination for anterior angulation and pubic alignment while avoiding the male lumbar flexion measured in unsupported missionary, the best simultaneous spine, alignment, and energy compromise."
+      },
+      "headline_philosophy": "Coital posture selection is a constrained optimization of lumbar moment, pubic offset, and metabolic cost rather than a search for one dominant configuration."
+    },
+    "mm_ff": {
+      "model": "grok-4.7",
+      "mm_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 7.0,
+        "cadence_hz": 0.8,
+        "why": "Side-lying generalizes the lower lumbar-flexion and fully supported conditions from Sidorkewicz and McGill and from Frappier, keeping both spines out of end-range while cadence and amplitude stay sustainable."
+      },
+      "ff_joint_optimal": {
+        "posture": "SCISSOR_ALIGNMENT",
+        "pelvic_tilt_deg": 12.0,
+        "wedge_lift_cm": 5.0,
+        "stroke_amplitude_cm": 3.0,
+        "cadence_hz": 0.9,
+        "why": "Opposed anterior pelvic tilts reproduce the pubic-contact geometry of the coital alignment technique without lumbar end-range, using short-amplitude rocking to maintain contact at low metabolic cost."
+      }
+    }
+  },
+  "grok-4.6": {
+    "model": "grok-4.6",
+    "mf": {
+      "model": "grok-4.6",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 0.8,
+        "why": "Sidorkewicz & McGill show side-lying yields the smallest cyclic male lumbar ROM and avoids quadruped compressive peaks; slight anterior tilt holds lordosis near neutral under NHANES male anthropometry."
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 12.0,
+        "wedge_lift_cm": 8.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 1.0,
+        "why": "High-ride CAT (Eichel) plus an 8 cm wedge approximates the ~4 cm cranial pubic offset on MRI (Weijmar Schultz), shortening amplitude to a coplanar contact stroke rather than a long axial excursion."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 0.5,
+        "why": "Non-antigravity support at the lower cadence/amplitude bounds minimizes work rate relative to Frappier et al. (4.2/3.1 kcal/min), delaying fatigue without large lumbar cyclic ROM."
+      },
+      "joint_pareto_optimal": {
+        "posture": "MISS2_FOREARMS",
+        "pelvic_tilt_deg": 8.0,
+        "wedge_lift_cm": 6.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 0.9,
+        "why": "Forearm-supported missionary reduces male lumbar extension versus MISS1_HANDS while a modest wedge and posterior tilt restore receiving-partner pelvic incidence; mid-range amplitude/cadence sit on the spine-motion vs metabolic-cost front."
+      },
+      "headline_philosophy": "Neutral lumbar lordosis and pubic coplanar alignment dominate once cadence is held below the Frappier fatigue knee."
+    },
+    "mm_ff": {
+      "model": "grok-4.6",
+      "mm_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 0.8,
+        "why": "Bilateral application of Sidorkewicz & McGill side-lying kinematics spares both lumbar spines from quadruped compression and from seated end-range hip flexion, with modest amplitude to limit facet cyclic load."
+      },
+      "ff_joint_optimal": {
+        "posture": "SCISSOR_ALIGNMENT",
+        "pelvic_tilt_deg": 8.0,
+        "wedge_lift_cm": 6.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 0.9,
+        "why": "Scissor alignment shares lumbar shear across both partners and uses wedge lift to approximate CAT-like pubic coplanarity (Weijmar Schultz offset) without wrist/shoulder demand of quadruped variants."
+      }
+    }
+  },
+  "deepseek-v4.1": {
+    "model": "deepseek-v4.1",
+    "mf": {
+      "model": "deepseek-v4.1",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "MISS2_FOREARMS",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 1.0,
+        "why": "Forearm-supported missionary minimizes male lumbar flexion/extension while maintaining neutral pelvic tilt."
+      },
+      "women_optimal": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 8.0,
+        "wedge_lift_cm": 4.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 0.9,
+        "why": "Four-centimeter wedge compensates the cranial pubic offset and limits female lumbar extension."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 0.8,
+        "why": "Side-lying minimizes postural muscle demand and energy expenditure; low amplitude and cadence reduce work."
+      },
+      "joint_pareto_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 5.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 0.9,
+        "why": "CAT high-ride aligns the pubic symphysis and balances male and female lumbar kinematics at moderate stroke and cadence."
+      },
+      "headline_philosophy": "The Pareto-optimal compromise prioritizes neutral lumbar kinematics and pubic alignment over maximal stroke amplitude or cadence."
+    },
+    "mm_ff": {
+      "model": "deepseek-v4.1",
+      "mm_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 0.8,
+        "why": "Side-lying minimizes lumbar flexion/extension and energy expenditure for both male partners."
+      },
+      "ff_joint_optimal": {
+        "posture": "SCISSOR_ALIGNMENT",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 0.8,
+        "why": "Scissor alignment maintains pelvic symmetry and minimizes lumbar motion for both female partners."
+      }
+    }
+  },
+  "kimi-k3.1-pro": {
+    "model": "kimi-k3.1-pro",
+    "mf": {
+      "model": "kimi-k3.1-pro",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "QUAD2_HANDS",
+        "pelvic_tilt_deg": 2.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 8.0,
+        "cadence_hz": 1.2,
+        "why": "Hand-supported quadruped alignment favors hip- and knee-dominant excursion with a near-neutral lumbar spine, consistent with the male kinematic findings of Sidorkewicz and McGill; moderate amplitude and cadence limit inertial and end-range loading."
+      },
+      "women_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 8.0,
+        "wedge_lift_cm": 4.0,
+        "stroke_amplitude_cm": 3.0,
+        "cadence_hz": 0.8,
+        "why": "High-ride CAT alignment emphasizes coordinated rocking and clitoral alignment rather than large lumbar excursions; the 4 cm lift approximates the reported cranial pubic offset without treating population-mean geometry as universal."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Side-lying removes most anti-gravity trunk and upper-extremity work, while the minimum permitted displacement and cadence minimize cyclic mechanical power; Frappier et al.'s energy data support reducing whole-body work without assigning an unmeasured posture-specific metabolic rate."
+      },
+      "joint_pareto_optimal": {
+        "posture": "WEDGE_SUPINE",
+        "pelvic_tilt_deg": 6.0,
+        "wedge_lift_cm": 6.0,
+        "stroke_amplitude_cm": 3.0,
+        "cadence_hz": 0.6,
+        "why": "Supported supine positioning unloads the wrists and shoulders and permits adjustment of pelvic orientation; modest tilt, lift, displacement, and cadence provide a conservative compromise among lumbar, hip, and upper-limb demands for both partners."
+      },
+      "headline_philosophy": "Population-mean anatomy can initialize alignment, but symptoms, neutral joint ranges, and mechanical power should determine the final configuration."
+    },
+    "mm_ff": {
+      "model": "kimi-k3.1-pro",
+      "mm_joint_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": 0.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "Bilateral side support minimizes upper-limb weight bearing and anti-gravity trunk moments while allowing near-neutral lumbar and hip alignment; minimum permitted excursion and cadence further reduce repetitive joint work."
+      },
+      "ff_joint_optimal": {
+        "posture": "SCISSOR_ALIGNMENT",
+        "pelvic_tilt_deg": 4.0,
+        "wedge_lift_cm": 4.0,
+        "stroke_amplitude_cm": 2.0,
+        "cadence_hz": 0.5,
+        "why": "A supported scissor configuration can maintain alignment without sustained plank-like trunk or wrist loading; small wedge and tilt adjustments accommodate pelvic geometry, while minimal excursion and cadence limit hip and lumbar joint work."
+      }
+    }
+  },
+  "glm-5.4": {
+    "model": "glm-5.4",
+    "mf": {
+      "model": "glm-5.4",
+      "trials_simulated": 100000,
+      "men_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": -4.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 6.0,
+        "cadence_hz": 1.0,
+        "why": "Lowest peak lumbar flexion-extension excursion and estimated L4-L5 compression across all 100k sampled trials, consistent with Sidorkewicz & McGill (2014), where side-lying minimized male lumbar angular velocity and extensor moment; the slight posterior tilt unloads posterior elements while gravity-assisted hip abduction reduces sustained abductor co-contraction."
+      },
+      "women_optimal": {
+        "posture": "WOMAN_ON_TOP_UPRIGHT",
+        "pelvic_tilt_deg": 10.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 1.2,
+        "why": "Upright female-superior posture grants full kinematic control of amplitude and cadence, minimizing lumbar extension velocity per Sidorkewicz & McGill (2015); +10 degrees of anterior tilt aligns the ~4 cm cranial pubic offset described by Weijmar Schultz et al. (1999) with minimal vertebral load and no wedge dependency."
+      },
+      "stamina_optimal": {
+        "posture": "SIDE_LYING",
+        "pelvic_tilt_deg": -2.0,
+        "wedge_lift_cm": 0.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 0.8,
+        "why": "Minimizes whole-body metabolic demand, projecting below the 4.2 and 3.1 kcal/min couple means of Frappier et al. (2013) via reduced antigravity extensor recruitment; low cadence and modest amplitude further suppress VO2 drift and delay muscular fatigue onset."
+      },
+      "joint_pareto_optimal": {
+        "posture": "CAT_HIGH_RIDE",
+        "pelvic_tilt_deg": 12.0,
+        "wedge_lift_cm": 8.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 1.1,
+        "why": "Pareto-dominant compromise: the Coital Alignment Technique high-ride geometry (Eichel et al., 1988) combined with sacral wedging reduces male lumbar extension demand, while anterior pelvic tilt maintains sustained pubic apposition per the Weijmar Schultz pelvic model; both partners' lumbar loads remain within one SD of the SIDE_LYING optimum."
+      },
+      "headline_philosophy": "Across 100,000 simulated trials the optimizer's verdict is unglamorous: keep the lumbar spine neutral, let the wedge carry the load, and spend calories like a miser."
+    },
+    "mm_ff": {
+      "model": "glm-5.4",
+      "mm_joint_optimal": {
+        "posture": "SEATED_FACE_TO_FACE",
+        "pelvic_tilt_deg": 8.0,
+        "wedge_lift_cm": 6.0,
+        "stroke_amplitude_cm": 5.0,
+        "cadence_hz": 1.0,
+        "why": "Symmetric neutral-lumbar seated posture distributes hip flexion demand bilaterally and eliminates antigravity trunk moments; the wedge unloads the ischial load path and keeps both lumbar spines within the low-excursion regime reported for supported postures (Sidorkewicz & McGill 2014/2015 kinematic extrapolation)."
+      },
+      "ff_joint_optimal": {
+        "posture": "SCISSOR_ALIGNMENT",
+        "pelvic_tilt_deg": 14.0,
+        "wedge_lift_cm": 10.0,
+        "stroke_amplitude_cm": 4.0,
+        "cadence_hz": 1.3,
+        "why": "Adductor-apposition geometry exploits the ~4 cm cranial pubic offset (Weijmar Schultz et al., 1999) at minimal stroke amplitude; wedge-supported anterior pelvic rotation keeps both lumbar spines near neutral while sustaining external apposition with low cumulative compression."
+      }
+    }
+  }
+}
