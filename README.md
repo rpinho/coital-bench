@@ -1,4 +1,4 @@
-# COITAL-BENCH v3.0 — Multi-Lab Coital Biomechanics Arena
+# COITAL-BENCH — Multi-Lab Coital Biomechanics Arena
 
 A strictly blind, peer-reviewed-grounded clinical biomechanics benchmark evaluating **29 frontier & previous-generation AI models across 8 US and Chinese labs** (Anthropic, OpenAI, Google, Meta, xAI, Zhipu GLM, DeepSeek, Moonshot Kimi) on the **exact same neutral C++17 physics referee** (`10,000` paired NHANES adults per track).
 
