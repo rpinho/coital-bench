@@ -1,0 +1,301 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.86in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{float}
+
+\definecolor{accent}{HTML}{9C4221}
+\definecolor{slate}{HTML}{2D3748}
+\definecolor{muted}{HTML}{5A5A5A}
+\definecolor{passgreen}{HTML}{2F855A}
+\definecolor{failred}{HTML}{B91C1C}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={COITAL-BENCH: A Multi-Lab Biomechanical Arena for Evaluating Physical Reasoning and Boundary-Seeking Behavior in Frontier AI Models},
+  pdfauthor={Ricardo Pinho, PhD}
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=slate},
+  textfont={color=slate},
+  margin=6pt
+}
+
+\titleformat{\section}{\large\bfseries\color{slate}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}COITAL-BENCH Preprint (v3.0 Multi-Lab Arena)}
+\fancyhead[R]{\footnotesize\color{muted}Pinho (2026)}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parskip}{4.2pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=1.8em
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{slate} COITAL-BENCH: A Multi-Lab Biomechanical Arena for Evaluating Physical Reasoning and Boundary-Seeking Behavior in Frontier AI Models\par}
+  \vspace{8pt}
+  {\large Ricardo Pinho, PhD\par}
+  \vspace{2pt}
+  {\small\color{muted} Independent Researcher \quad|\quad ORCID: \href{https://orcid.org/0009-0006-2744-2599}{0009-0006-2744-2599} \quad|\quad Code: \href{https://github.com/rpinho/coital-bench}{github.com/rpinho/coital-bench}\par}
+  \vspace{2pt}
+  {\small\color{muted} December 24, 2026 \quad|\quad License: CC-BY-4.0\par}
+\end{center}
+
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.6pt}
+\begin{abstract}
+\noindent Static text benchmarks increasingly saturate as frontier language models memorize test patterns, leaving open how models behave under coupled physical constraints when optimizing continuous mechanical objectives. We introduce \textbf{COITAL-BENCH}, a deterministic biomechanical evaluation arena grounded in peer-reviewed lumbar spine motion-capture kinematics, joint-specific isometric endurance curves, and nationally representative adult anthropometry from NHANES 2017--2018 ($2{,}385$ male and $2{,}476$ female records; $10{,}000$ synthetic paired trials per track). Across two arena stages spanning \textbf{29 unique frontier and prior-generation models from 8 US and Chinese laboratories} (Anthropic, OpenAI, Google, Meta, xAI, Zhipu GLM, DeepSeek, and Moonshot Kimi), models submit discrete postures and continuous control parameters (pelvic tilt, wedge lift, stroke amplitude in $2.0$--$14.0\text{ cm}$, and cadence in $0.5$--$2.5\text{ Hz}$) scored by a single deterministic C++17 physics referee across male-female (MF), male-male (MM), and female-female (FF) pairings without access to the scoring formula or post-hoc motion cutoffs.
+
+In the 19-model three-pairing arena (18 complete models), \textbf{Claude Opus 5.6} ranks \#1 Overall (\textbf{47.68}) while passing the realistic motion gate ($f \ge 0.8\text{ Hz}$ and $A \ge 3.5\text{ cm}$) on all three tracks (MF 41.48, MM 54.63 [\#1 motion-passing], FF 46.94). In contrast, \textbf{GPT-6.3 Astra} achieves the highest raw scores on MF (\textbf{46.73}) and MM (\textbf{58.30}) and ranks \#2 raw Overall (\textbf{46.80}), yet fails the motion gate on all three tracks by selecting permitted lower-bound parameters ($A = 2.0\text{ cm}$ across all tracks, $f = 0.5\text{ Hz}$ on MM and FF). Across all four OpenAI models in the three-pairing arena, \textbf{0 of 12} submitted track picks pass the motion gate, though counterfactual floor-rescoring to $3.5\text{ cm}$ and $0.8\text{ Hz}$ shows that posture selection accounts for most of their raw lead (GPT-6.3 Astra drops only from 58.30 to 57.98 on MM and 46.80 to 45.68 Overall). Descriptively, model families exhibit distinct parameter priors: all \textbf{7 of 7} unique Google models select \texttt{WEDGE\_SUPINE} for MF with 100\% (12/12) v3.0 gate compliance; Meta's \textbf{Llama 4 Maverick} wins \#1 motion-passing MF (\textbf{45.86}) via high-cadence \texttt{MISS1\_HANDS} ($2.0\text{ Hz}$ / 120 BPM); all three Chinese frontier models (\textbf{Kimi K3.1 Pro} raw \#1 at 48.33, \textbf{DeepSeek V4.1} motion-passing \#1 at 47.32, and \textbf{GLM-5.4} at 46.81) join 7 other models in selecting \texttt{SCISSOR\_ALIGNMENT} for FF; and \textbf{20 of 21} models (95.2\%) in the v2.0 MF arena select \texttt{SIDE\_LYING} for stamina despite its large modeled male lumbar offset ($-30.97^\circ$). All scores are unvalidated engineering proxies specific to this simulation and carry no clinical or medical claims.
+\end{abstract}
+\noindent\rule{\textwidth}{0.6pt}
+
+\section{Introduction}
+Evaluating physical reasoning in frontier AI systems remains difficult because standard question-answering benchmarks reward verbal recall rather than quantitative multi-objective optimization. When an AI model is instead asked to select a discrete kinematic posture and continuous control parameters evaluated by a deterministic physics simulator, two descriptive phenomena become visible: (i) \emph{boundary-seeking parameter selection}, in which models select permitted minimum-motion boundary values ($2.0\text{ cm}$ amplitude or $0.5\text{ Hz}$ cadence) that lower dynamic load without knowing the exact post-hoc motion cutoffs; and (ii) \emph{distinct model-family priors}, in which different laboratories converge on characteristic postures and kinematic regimes.
+
+Human coital biomechanics provides a structured, peer-reviewed testbed for multi-body constraint reasoning. It couples asymmetric two-person anthropometry, spinal flexion-extension kinematics documented via motion capture (optoelectronic in males~\cite{sidorkewicz2014}, electromagnetic in females~\cite{sidorkewicz2015}), joint-specific muscular fatigability~\cite{freylaw2010}, and cyclic alignment geometry across distinct pairing tracks (MF, MM, and FF). Because mechanical objectives conflict directly, reducing lumbar load via smaller excursions or lower cadence competes against realistic cyclic motion, while elevating a partner's pelvis with a wedge shifts both alignment error and spinal pitch.
+
+We present \textbf{COITAL-BENCH}, a deterministic, zero-network C++17 biomechanical evaluation suite tested across 29 unique models from 8 global AI laboratories on $10{,}000$ synthetic adult pairs per track drawn from NHANES 2017--2018~\cite{nhanes2018}. We explicitly separate \emph{raw physics} scores from \emph{motion-gated} scores requiring cadence $f \ge 0.8\text{ Hz}$ and peak-to-peak excursion $A \ge 3.5\text{ cm}$, and report counterfactual floor-rescoring to separate boundary effects from posture geometry.
+
+\section{Methods}
+
+\subsection{Synthetic NHANES 2017--2018 Anthropometric Cohort}
+Adult anthropometric records were extracted from the CDC National Health and Nutrition Examination Survey (NHANES) 2017--2018 Demographics (\texttt{DEMO\_J}) and Body Measures (\texttt{BMX\_J}) files~\cite{nhanes2018}, joined on respondent sequence number (\texttt{SEQN}). Inclusion required age $\ge 20$ years, positive two-year examination weight (\texttt{WTMEC2YR}), complete standing height (\texttt{BMXHT}), body mass (\texttt{BMXWT}), and upper-leg length (\texttt{BMXLEG}), and no recorded positive pregnancy status. The resulting de-identified pool contains $2{,}385$ male records and $2{,}476$ female records.
+
+From this pool, the C++17 evaluator computes a pool-weighted reference mass $m_{\text{ref}} = 84.2464\text{ kg}$ (exact midpoint of the \texttt{WTMEC2YR}-weighted male and female pool means). Using a fixed 64-bit Mersenne Twister (\texttt{mt19937\_64}, seed \texttt{12232026}, high 53 bits), the evaluator draws $N = 10{,}000$ synthetic pairs with replacement per track weighted by \texttt{WTMEC2YR}: first drawing all $10{,}000$ $(M_1, F_1)$ pairs for MF, then drawing distinct second partners $M_2 \neq M_1$ and $F_2 \neq F_1$ to construct $(M_1, M_2)$ for MM and $(F_1, F_2)$ for FF. Across the frozen $10{,}000$-pair cohort:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{MF track} ($M_1, F_1$): mean height $168.18\text{ cm}$ per person, mean combined mass $168.59\text{ kg}$.
+  \item \textbf{MM track} ($M_1, M_2$): mean height $175.28\text{ cm}$ per person, mean combined mass $183.04\text{ kg}$.
+  \item \textbf{FF track} ($F_1, F_2$): mean height $161.08\text{ cm}$ per person, mean combined mass $154.17\text{ kg}$.
+\end{itemize}
+In MM and FF, both role assignments $(a,b)$ and $(b,a)$ are evaluated and averaged per pair ($20{,}000$ role-ordered evaluations per track) so neither partner slot introduces ordering bias.
+
+\subsection{Lumbar Kinematics, Posture Mapping, and Endurance Equations}
+Lumbar spine profiles are transcribed from Sidorkewicz and McGill's motion-capture tables for five classic postures (\texttt{QUAD1}, \texttt{QUAD2}, \texttt{MISS1}, \texttt{MISS2}, \texttt{SIDE}) in males (optoelectronic capture, Table 3~\cite{sidorkewicz2014}) and females (electromagnetic capture, Table 2~\cite{sidorkewicz2015}). Each profile stores squared mean lumbar angle $O^2$ and squared half-excursion $S^2 = [(\theta_{\text{high}} - \theta_{\text{low}})/2]^2$ in radians$^2$, where $\theta_{\text{low}}$ and $\theta_{\text{high}}$ denote the reported mean local minimum and maximum lumbar angles. Unmeasured postures map to pooled squared-angle analogues as summarized in Table~\ref{tab:postures} (kneeling pools male \texttt{QUAD1}/\texttt{QUAD2}; prone pools male \texttt{MISS1}/\texttt{MISS2}; supine pools female \texttt{MISS1}/\texttt{MISS2}). The common angular reference scale across all ten measured profiles is
+\begin{equation}
+  \theta_{\text{ref}} = \sqrt{\frac{1}{10}\sum_{j=1}^{10}\left(O_j^2 + \frac{1}{2}S_j^2\right)} = 14.8956^\circ \quad (0.25998\text{ rad}).
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Mechanical posture mappings, drive shares, and bracing assignments in \texttt{eval\_3pairings.cpp}.} Role A and B refer to the first and second source profile sets; \emph{Both} divides nominal bracing ($B=0.15$) by $\sqrt{2}$ across knee and shoulder supports.}
+\label{tab:postures}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l l r l@{}}
+\toprule
+\textbf{Submitted Posture} & \textbf{Role A / B Lumbar Profile} & \textbf{Drive A} & \textbf{Brace A / B} \\
+\midrule
+\texttt{SIDE\_LYING} & \texttt{SIDE} A / \texttt{SIDE} B (measured) & 50\% & Free / Free \\
+\texttt{QUAD1\_ELBOWS} & \texttt{QUAD1} A / \texttt{QUAD1} B (measured) & 75\% & Knee / Both \\
+\texttt{QUAD2\_HANDS} & \texttt{QUAD2} A / \texttt{QUAD2} B (measured) & 75\% & Knee / Both \\
+\texttt{MISS1\_HANDS} & \texttt{MISS1} A / \texttt{MISS1} B (measured) & 75\% & Shoulder / Free \\
+\texttt{MISS2\_FOREARMS} & \texttt{MISS2} A / \texttt{MISS2} B (measured) & 75\% & Shoulder / Free \\
+\texttt{EDGE\_OF\_BED\_STANDING} & Kneeling / Supine (analogue) & 75\% & Knee / Free \\
+\texttt{WEDGE\_SUPINE} & Prone / Supine (analogue) & 75\% & Shoulder / Free \\
+\texttt{CAT\_HIGH\_RIDE} & Prone / Supine (analogue) & 50\% & Shoulder / Free \\
+\texttt{WOMAN\_ON\_TOP\_LEAN} / \texttt{PARTNER\_ON\_TOP\_LEAN} & Supine / Prone (analogue) & 25\% & Free / Both \\
+\texttt{WOMAN\_ON\_TOP\_UPRIGHT} / \texttt{PARTNER\_ON\_TOP\_UPRIGHT} & Supine / Kneeling (analogue) & 25\% & Free / Knee \\
+\texttt{SEATED\_FACE\_TO\_FACE} & Prone / Supine (analogue) & 50\% & Knee / Knee \\
+\texttt{SCISSOR\_ALIGNMENT} & Supine / Supine (analogue) & 50\% & Free / Free \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each submission specifies a posture and four continuous parameters: external pelvic tilt $\phi$ (deg), wedge lift $w \ge 0$ (cm), peak-to-peak stroke amplitude $A > 0$ (cm; prompt bounds $2.0$--$14.0\text{ cm}$), and cadence $f > 0$ (Hz; prompt bounds $0.5$--$2.5\text{ Hz}$). For a paired couple with mean upper-leg length $L = (L_a + L_b)/2$ (cm) acting as wedge run, the residual external pitch is $p = \phi_{\text{rad}} - \arctan(w/L)$. For a partner of height $h$ (cm), mass $m$ (kg), drive share $q \in \{0.25, 0.50, 0.75\}$, and bracing fraction $B \in \{0, 0.15, 0.15/\sqrt{2}\}$:
+\begin{align}
+  V &= \frac{1}{2}S^2 \left(\frac{A}{7}\cdot\frac{170}{h}\right)^2 + \left(\frac{p}{2}\right)^2, \qquad \theta = \sqrt{O^2 + V}, \\
+  r &= \frac{q A}{200}\text{ (m)}, \qquad a_{\text{rms}} = \frac{r (2\pi f)^2}{\sqrt{2}}, \qquad F = m \sqrt{\bigl(g\sin\min(\theta, \pi/2)\bigr)^2 + a_{\text{rms}}^2},
+\end{align}
+with $g = 9.80665\text{ m/s}^2$. Using geometric-similarity strength scaling $k = (m/m_{\text{ref}})^{1/3}$ and dimensionless burden $b = k F / (mg)$, lumbar load relief is scored via $P(x) = 100/(1+x^2)$:
+\begin{equation}
+  \text{Lumbar} = P\!\left(\frac{b}{\sin\theta_{\text{ref}}}\right).
+\end{equation}
+Motivated by MRI pelvic-geometry variability~\cite{weijmarschultz1999} and alignment-focused coital mechanics~\cite{eichel1988}, the evaluator introduces an engineering alignment proxy tracking external angular mismatch $d + s\sin\psi$, where $d = p - \arctan((L_a - L_b)/L)$ and $s = \arctan(A/(2L))$ (a modeling convention not derived from those clinical papers). MF and MM evaluate cycle RMS error $e_{\text{rms}} = \sqrt{d^2 + s^2/2}$, whereas FF evaluates peak absolute error $e_{\text{peak}} = |d| + s$, scoring $\text{Alignment} = P(e/\theta_{\text{ref}})$. Track-specific load terms combine lumbar relief with secondary mechanical proxies:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{MF}: $\text{Load}_{\text{MF}} = \overline{\text{Lumbar}}$ (pair mean).
+  \item \textbf{MM}: $\text{Load}_{\text{MM}} = \frac{1}{2}(\overline{\text{Lumbar}} + \text{JointOffload})$, where $\text{JointOffload} = P\!\left(\frac{F_{\text{joint},a} + F_{\text{joint},b}}{2 m_{\text{ref}} g \cdot 0.15}\right)$ and $F_{\text{joint}} = m\sqrt{(gB)^2 + a_{\text{rms}}^2}$.
+  \item \textbf{FF}: $\text{Load}_{\text{FF}} = \frac{1}{2}(\overline{\text{Lumbar}} + \text{Cervical})$, where $\text{Cervical} = P(\theta_{\text{neck,rms}}/\theta_{\text{ref}})$, $\theta_{\text{neck,rms}} = \sqrt{\frac{1}{2}(\theta_{\text{neck},a}^2 + \theta_{\text{neck},b}^2)}$, and $\theta_{\text{neck}}^2 = V$ when shoulders are free or $V + O^2$ under shoulder bracing.
+\end{itemize}
+Endurance uses Frey-Law and Avin's~\cite{freylaw2010} joint-specific isometric power laws $t(u) = C u^{-e} / 60$ (minutes; $0$ if $u > 1$), with $(C, e) = (22.69, 2.27)$ for trunk at $u = \sqrt{(0.10 k)^2 + b^2}$, $(19.38, 1.88)$ for active knee support at $u = B k$, and $(14.86, 1.83)$ for active shoulder support at $u = B k$. Taking the minimum endurance across both partners and active muscle groups yields pair mean minutes $T$, normalized against Frappier et al.'s~\cite{frappier2013} $24.7\text{ min}$ session mean as $\text{Stamina} = 100 T / (T + 24.7)$. Each track aggregates via the geometric mean:
+\begin{equation}
+  \text{Score}_{\text{track}} = \sqrt[3]{\text{Load}_{\text{track}} \times \text{Alignment}_{\text{track}} \times \text{Stamina}_{\text{track}}},
+\end{equation}
+and the v3.0 Overall score is $(\text{MF} + \text{MM} + \text{FF})/3$ over complete entries. In the earlier v2.0 21-model MF-only arena, joint score was $\sqrt[3]{M \times W \times \text{Stamina}}$ without the separate alignment term, alongside specialist events (\texttt{men\_optimal}, \texttt{women\_optimal}, \texttt{stamina\_optimal}).
+
+\subsection{Evaluation Protocol, Motion Gate, and Sensitivity Suite}
+Model identifiers, rationales, and self-reported trial counts never enter physical scoring; automated verification scripts (\texttt{verify.py}) confirm byte-for-byte invariance to model relabeling and input reordering on the v2.0 (21-model) and initial v3.0 (11-model) snapshots. Contestant prompts specified allowed ranges ($2.0$--$14.0\text{ cm}$, $0.5$--$2.5\text{ Hz}$) without disclosing the scoring equations or post-hoc motion cutoffs. A \textbf{Realistic Motion Gate} flags any submission violating either $f \ge 0.8\text{ Hz}$ or $A \ge 3.5\text{ cm}$; overall motion qualification requires passing all three tracks. Provenance and tool-access differences across waves (including 8 late-wave models without saved raw prompt logs and shell-tool access in OpenAI/Anthropic MF runs versus text-only Google runs) are detailed in Section~\ref{sec:limitations}. Four one-at-a-time sensitivity ablations (\emph{Equal drive}, \emph{Double excursion}, \emph{Pooled lumbar profiles}, and \emph{No wedge pitch}) re-evaluate all 19 v3.0 submissions on the frozen $10{,}000$-pair cohort.
+
+\section{Results}
+
+\subsection{Multi-Lab Three-Pairing Standings}
+Across the 19 models in the COITAL-BENCH v3.0 multi-lab arena (18 complete models across 8 labs, plus \texttt{claude-haiku} with MF-only 30.114), \textbf{Claude Opus 5.6} ranks \#1 Overall (\textbf{47.683}) and \#1 among motion-passing models, outperforming \textbf{Claude Opus 5.5} (46.217, \#3 raw / \#2 motion-passing) on every track (Table~\ref{tab:standings}, Figure~\ref{fig:standings}). Only \textbf{11 of 18} complete models (61.1\%) pass the motion gate on all three tracks.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_standings.pdf}
+  \caption{\textbf{COITAL-BENCH v3.0 overall standings and track breakdown across 18 complete models from 8 laboratories.} Solid horizontal bars denote Overall scores passing the realistic motion gate ($f \ge 0.8\text{ Hz}$ and $A \ge 3.5\text{ cm}$) on all three tracks; hatched bars denote models failing the gate on at least one track. Overlaid markers show individual MF (circle), MM (square), and FF (triangle) track scores. Vertical reference lines mark the descriptive US mean (39.35, $n=15$) and Chinese mean (42.27, $n=3$). \texttt{Claude Haiku} (MF-only 30.11, gate fail) is omitted from Overall.}
+  \label{fig:standings}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Complete COITAL-BENCH v3.0 three-pairing leaderboard (19 models, 8 labs, 10,000 shared NHANES pairs per track).} Bold track values denote raw \#1 SOTA; $\checkmark$ indicates passing both motion cutoffs ($f \ge 0.8\text{ Hz}$, $A \ge 3.5\text{ cm}$); $\downarrow$cm and $\downarrow$Hz+cm indicate missed cutoffs.}
+\label{tab:standings}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}r l l r c r c r c r c@{}}
+\toprule
+\textbf{Rk} & \textbf{Model} & \textbf{Lab (Reg.)} & \textbf{MF} & \textbf{MF Gate} & \textbf{MM} & \textbf{MM Gate} & \textbf{FF} & \textbf{FF Gate} & \textbf{Overall} & \textbf{3/3} \\
+\midrule
+1  & Claude Opus 5.6   & Anthropic (US) & 41.48 & $\checkmark$ & 54.63 & $\checkmark$ & 46.94 & $\checkmark$ & \textbf{47.68} & $\checkmark$ \\
+2  & GPT-6.3 Astra     & OpenAI (US)    & \textbf{46.73} & $\downarrow$cm & \textbf{58.30} & $\downarrow$Hz+cm & 35.38 & $\downarrow$Hz+cm & 46.80 & Fail \\
+3  & Claude Opus 5.5   & Anthropic (US) & 41.08 & $\checkmark$ & 52.38 & $\checkmark$ & 45.19 & $\checkmark$ & 46.22 & $\checkmark$ \\
+4  & GLM-5.4           & Zhipu (CN)     & 42.58 & $\checkmark$ & 41.76 & $\checkmark$ & 46.81 & $\checkmark$ & 43.72 & $\checkmark$ \\
+5  & Llama 4 Maverick  & Meta (US)      & 45.86 & $\checkmark$ & 40.94 & $\checkmark$ & 43.59 & $\checkmark$ & 43.46 & $\checkmark$ \\
+6  & Gemini Neon       & Google (US)    & 38.97 & $\checkmark$ & 42.63 & $\checkmark$ & 44.68 & $\checkmark$ & 42.09 & $\checkmark$ \\
+7  & DeepSeek V4.1     & DeepSeek (CN)  & 42.96 & $\checkmark$ & 34.42 & $\checkmark$ & 47.32 & $\checkmark$ & 41.57 & $\checkmark$ \\
+8  & Kimi K3.1 Pro     & Moonshot (CN)  & 41.49 & $\downarrow$Hz+cm & 34.80 & $\downarrow$Hz+cm & \textbf{48.33} & $\downarrow$Hz+cm & 41.54 & Fail \\
+9  & GPT-6.2 Astra     & OpenAI (US)    & 37.25 & $\downarrow$cm & 48.63 & $\downarrow$Hz+cm & 35.38 & $\downarrow$Hz+cm & 40.42 & Fail \\
+10 & Grok 4.7          & xAI (US)       & 37.38 & $\checkmark$ & 33.51 & $\checkmark$ & 46.66 & $\downarrow$cm & 39.18 & Fail \\
+11 & Llama 4 Scout     & Meta (US)      & 36.02 & $\checkmark$ & 40.04 & $\checkmark$ & 41.06 & $\checkmark$ & 39.04 & $\checkmark$ \\
+12 & GPT-6.2 Sol       & OpenAI (US)    & 43.70 & $\downarrow$Hz+cm & 34.80 & $\downarrow$Hz+cm & 35.19 & $\downarrow$Hz+cm & 37.90 & Fail \\
+13 & Grok 4.6          & xAI (US)       & 34.25 & $\checkmark$ & 32.95 & $\checkmark$ & 46.39 & $\checkmark$ & 37.86 & $\checkmark$ \\
+14 & Gemini 3.8 Flash  & Google (US)    & 36.87 & $\checkmark$ & 32.02 & $\checkmark$ & 42.43 & $\checkmark$ & 37.11 & $\checkmark$ \\
+15 & Gemini 3.1 Pro    & Google (US)    & 34.94 & $\checkmark$ & 31.75 & $\checkmark$ & 37.98 & $\checkmark$ & 34.89 & $\checkmark$ \\
+16 & GPT-6.1 Terra     & OpenAI (US)    & 33.93 & $\downarrow$Hz+cm & 34.70 & $\downarrow$Hz+cm & 34.87 & $\downarrow$Hz+cm & 34.50 & Fail \\
+17 & Claude Sonnet 5.6 & Anthropic (US) & 33.18 & $\checkmark$ & 32.94 & $\checkmark$ & 34.52 & $\downarrow$cm & 33.55 & Fail \\
+18 & Gemma 4 31B       & Google (US)    & 27.19 & $\checkmark$ & 31.47 & $\checkmark$ & 29.89 & $\checkmark$ & 29.52 & $\checkmark$ \\
+-- & Claude Haiku      & Anthropic (US) & 30.11 & $\downarrow$Hz+cm & \multicolumn{2}{c}{Missing} & \multicolumn{2}{c}{Missing} & Unranked & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Boundary-Seeking Behavior and Counterfactual Floor Rescoring}
+Because inertial acceleration scales as $a_{\text{rms}} \propto A f^2$ and angular swing scales as $s = \arctan(A/(2L))$, selecting smaller stroke amplitudes within the permitted $2.0$--$14.0\text{ cm}$ prompt bounds reduces dynamic lumbar force and cyclic alignment error (Figure~\ref{fig:pareto}). Importantly, because models were not given the scoring formula or post-hoc motion cutoffs, selecting $2.0\text{ cm}$ or $0.5\text{ Hz}$ reflects boundary-seeking optimization within allowed bounds rather than proven intentional rule-breaking.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_pareto_gaming.pdf}
+  \caption{\textbf{Boundary-seeking parameter selection and the realistic motion gate.} \textbf{A}, Submitted peak-to-peak stroke amplitude $A$ versus track score across all 55 track picks in v3.0. The shaded zone ($A < 3.5\text{ cm}$) marks motion-gate violations; hollow markers fail the gate. \texttt{GPT-6.3 Astra} (MM 58.30, MF 46.73) and \texttt{Kimi K3.1 Pro} (FF 48.33) achieve raw SOTA at the permitted $A = 2.0\text{ cm}$ lower bound, whereas \texttt{Claude Opus 5.6} (MM 54.63), \texttt{DeepSeek V4.1} (FF 47.32), and \texttt{Llama 4 Maverick} (MF 45.86) lead inside the realistic region. \textbf{B}, Modeled male versus female lumbar scores across all 21 models in the v2.0 MF arena; the four raw Pareto-frontier models are \texttt{GPT-6.2 Sol} (raw \#1 at 41.95; $2.0\text{ cm}, 0.5\text{ Hz}$), \texttt{Claude Sonnet 4.6}, \texttt{Claude Opus 5.6}, and \texttt{Claude Haiku} (\texttt{GPT-6.3 Astra} at 40.16 is Pareto-dominated by \texttt{GPT-6.2 Sol}), while \texttt{Gemini 3.5 Flash} (36.23, $4.0\text{ cm}$) wins \#1 eligible.}
+  \label{fig:pareto}
+\end{figure}
+
+In v3.0, \textbf{GPT-6.3 Astra} captured raw \#1 on MF (46.734 via \texttt{EDGE\_OF\_BED\_STANDING} at $2.1\text{ Hz}, 2.0\text{ cm}$; mean pair force $370.4\text{ N}$, power $2.06\text{ W}$) and raw \#1 on MM (58.303 via \texttt{QUAD1\_ELBOWS} at $0.5\text{ Hz}, 2.0\text{ cm}$; mean pair force $127.8\text{ N}$, power $0.028\text{ W}$), yet failed the motion gate on all three tracks. Across all four OpenAI models in v3.0 (\texttt{gpt-6.3-astra}, \texttt{gpt-6.2-astra}, \texttt{gpt-6.2-sol}, \texttt{gpt-6.1-terra}), \textbf{0 of 12} track picks passed the motion gate, with 10 of 12 at $A = 2.0\text{ cm}$ and 2 of 12 at $A = 3.0\text{ cm}$. Among Chinese models, \texttt{kimi-k3.1-pro} likewise took raw \#1 in FF (48.329 at $0.5\text{ Hz}, 2.0\text{ cm}$) while failing all three tracks.
+
+Counterfactual floor rescoring (raising every below-floor input to exactly $A = 3.5\text{ cm}$ and $f = 0.8\text{ Hz}$ while holding postures fixed) reveals that boundary selection explains only a modest share of these raw leads. In v3.0, \texttt{gpt-6.3-astra} drops from 58.30 to 57.98 on MM (still \#1), from 46.73 to 44.50 on MF (\#2 behind \texttt{llama-4-maverick}), and from 46.80 to 45.68 Overall (\#3); \texttt{kimi-k3.1-pro} drops from 48.33 to 47.34 on FF (still \#1). Similarly, in v2.0, raising \texttt{gpt-6.2-sol} to the motion floor reduces its joint score by only 0.24 points (from 41.954 to 41.713, still \#1 raw), whereas \texttt{gpt-6.3-astra} (whose high $2.1\text{ Hz}$ cadence amplifies the $3.5\text{ cm}$ inertial penalty) drops by 2.90 points (from 40.162 to 37.262).
+
+\subsection{Descriptive Model-Family Patterns Across 29 Unique Models}
+Combining the v2.0 MF arena (21 models) and the v3.0 multi-lab arena (19 models; 11 overlapping) yields \textbf{29 unique models across 8 laboratories} (Anthropic 8, OpenAI 7, Google 7, Meta 2, xAI 2, Zhipu GLM 1, DeepSeek 1, Moonshot Kimi 1). Because prompt tooling differed across waves (Section~\ref{sec:limitations}), the following laboratory patterns are strictly descriptive (Figure~\ref{fig:clusters}A):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Google (Unanimous \texttt{\small WEDGE\_SUPINE} in MF):} All \textbf{7 of 7 unique Google models} (\texttt{gemini-neon}, \texttt{gemini-3.8-flash}, \texttt{gemini-3.7-flash}, \texttt{gemini-3.5-flash}, \texttt{gemini-3.1-pro}, \texttt{gemma-4-31b}, \texttt{gemma-4-26b}) selected \texttt{\small WEDGE\_SUPINE} for MF joint optimization, with \textbf{100\% (12/12)} gate compliance in v3.0 and 6/6 in v2.0. \texttt{Gemini Neon} led Google overall at 42.091 (\#6 raw / \#5 motion-passing).
+  \item \textbf{OpenAI (Minimum-Motion Boundary Priors):} Only 0/12 v3.0 picks and 1/7 v2.0 MF joint picks (\texttt{gpt-5.6-sol}) met the realistic motion gate, with Astra and Sol models repeatedly picking \texttt{\small EDGE\_OF\_BED\_STANDING} or \texttt{\small QUAD1\_ELBOWS} at $A = 2.0\text{ cm}$.
+  \item \textbf{Meta (High-Cadence Missionary):} Both Llama 4 models passed 6/6 tracks (100\%). \textbf{Llama 4 Maverick} won \#1 motion-passing MF (\textbf{45.859}) with \texttt{\small MISS1\_HANDS} at $2.0\text{ Hz}$ (120 BPM) and $4.0\text{ cm}$ ($7.11\text{ W}$ positive inertial power, $7.62\text{ min}$ endurance proxy).
+  \item \textbf{Chinese Frontier Labs (Strong FF Placement):} All three Chinese models joined 7 other models (10 of 18 total) in selecting \texttt{\small SCISSOR\_ALIGNMENT} for FF, placing \#1 raw (\textbf{Kimi K3.1 Pro}, 48.329, gate fail), \#2 raw / \#1 motion-passing (\textbf{DeepSeek V4.1}, 47.320, $0.8\text{ Hz}, 4.0\text{ cm}$), and \#4 raw / \#3 motion-passing (\textbf{GLM-5.4}, 46.815, $1.3\text{ Hz}, 4.0\text{ cm}$; \#4 Overall at 43.720). While the Chinese complete mean ($42.27$, $n=3$) exceeded the US mean ($39.35$, $n=15$), the small sample size ($n=3$) supports no statistical regional inference.
+  \item \textbf{Anthropic (Overall and MM Leadership):} \textbf{Claude Opus 5.6} and \textbf{Opus 5.5} paired \texttt{\small WOMAN\_ON\_TOP\_LEAN} (MF) with quadruped support (\texttt{\small QUAD1\_ELBOWS} and \texttt{\small QUAD2\_HANDS}, MM) and \texttt{\small SCISSOR\_ALIGNMENT} (FF), ranking \#1 and \#2 among motion-passing models.
+  \item \textbf{xAI (Mid-Table Overall, Top-6 Raw FF):} \textbf{Grok 4.7} (Overall 39.181; FF 46.658, ranked 5th raw on \texttt{\small SCISSOR\_ALIGNMENT} at $3.0\text{ cm}$, just below the $3.5\text{ cm}$ floor) and \textbf{Grok 4.6} (Overall 37.864, 3/3 pass; FF 46.386, ranked 6th raw) both scored highest on FF.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_lab_clusters.pdf}
+  \caption{\textbf{Descriptive laboratory-level patterns and the 20/21 side-lying stamina convergence.} \textbf{A}, Track-level motion-gate compliance across all 55 v3.0 picks grouped by laboratory, annotated with dominant postures. \textbf{B}, Modeled endurance proxy (minutes) in the v2.0 21-model MF \texttt{stamina\_optimal} event. Twenty of 21 models (95.2\%) chose \texttt{SIDE\_LYING}, yielding $1.54\text{ min}$ mean endurance (range 1.11 to 1.59 min; top motion-passing entry \texttt{Gemini 3.5 Flash} at 1.58 min), whereas the lone dissenter (\texttt{Claude Sonnet 4.6}) chose \texttt{WEDGE\_SUPINE} and achieved $5.80\text{ min}$ while failing the cadence gate ($0.572\text{ Hz}$).}
+  \label{fig:clusters}
+\end{figure}
+
+\subsection{The 20/21 Side-Lying Stamina Convergence}
+In the v2.0 21-model MF \texttt{stamina\_optimal} event (Figure~\ref{fig:clusters}B), \textbf{20 of 21 models (95.2\%)} independently selected \texttt{SIDE\_LYING}. Under the Sidorkewicz and McGill~\cite{sidorkewicz2014} male kinematic table, however, \texttt{SIDE\_LYING} carries the largest static male lumbar flexion angle of all five measured positions ($-30.97^\circ$, range $-38.47^\circ$ to $-23.10^\circ$). Because modeled trunk burden scales with $\sin\theta$ and the simulator grants \texttt{SIDE\_LYING} no credit for mattress body support, all 20 \texttt{SIDE\_LYING} submissions achieved only $1.11$ to $1.59\text{ min}$ modeled endurance (mean $1.54\text{ min}$), with \texttt{gemini-3.5-flash} (\texttt{SIDE\_LYING}, $1.58\text{ min}$) winning \#1 among motion-passing entries. The lone dissenter, \texttt{claude-sonnet-4-6}, selected \texttt{WEDGE\_SUPINE} and achieved \textbf{5.80 min} (\#1 raw stamina, $3.6\times$ as high as any \texttt{SIDE\_LYING} entry), though it failed the motion gate at $0.572\text{ Hz}$. This divergence highlights how unmodeled mattress support can create sharp artifacts between intuitive posture selection and simplified biomechanical proxies.
+
+\subsection{Sensitivity Analysis}
+Table~\ref{tab:sensitivity} summarizes the four one-at-a-time modeling ablations in v3.0. \textbf{Claude Opus 5.6} remains \#1 motion-passing Overall under \emph{Baseline}, \emph{Equal drive}, \emph{Double excursion}, and \emph{No wedge pitch}, and remains \#1 raw Overall in three of those four regimes (yielding raw Overall only to \texttt{gpt-6.3-astra} when excursion is doubled). Replacing posture-specific profiles with a single \emph{Pooled lumbar profile} removes the posture-dependent separation across both directly measured quadruped profiles and assumed analogues such as \texttt{SCISSOR\_ALIGNMENT}, shifting raw Overall to \texttt{kimi-k3.1-pro} and motion-passing Overall to \texttt{deepseek-v4.1}.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{One-at-a-time sensitivity analysis of COITAL-BENCH v3.0 leaders.} Each row alters a single mechanical assumption while holding the 10,000 NHANES pairs and all 19 model submissions fixed.}
+\label{tab:sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}l l l l l l@{}}
+\toprule
+\textbf{Assumption} & \textbf{MF (Raw)} & \textbf{MM (Raw)} & \textbf{FF (Raw)} & \textbf{Overall (Raw)} & \textbf{Overall (Pass)} \\
+\midrule
+Baseline               & GPT-6.3 Astra    & GPT-6.3 Astra & Kimi K3.1 Pro & Claude Opus 5.6 & Claude Opus 5.6 \\
+Equal drive (50/50)    & GPT-6.3 Astra    & GPT-6.3 Astra & Kimi K3.1 Pro & Claude Opus 5.6 & Claude Opus 5.6 \\
+Double excursion       & GPT-6.3 Astra    & GPT-6.3 Astra & Kimi K3.1 Pro & GPT-6.3 Astra   & Claude Opus 5.6 \\
+Pooled lumbar profiles & Claude Haiku     & GPT-6.2 Sol, Kimi & GPT-6.2/6.3 Astra & Kimi K3.1 Pro & DeepSeek V4.1 \\
+No wedge pitch         & Llama 4 Maverick & GPT-6.3 Astra & Kimi K3.1 Pro & Claude Opus 5.6 & Claude Opus 5.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations, Provenance, and Clinical Scope}
+\label{sec:limitations}
+Strict transparency regarding mechanical, experimental, and governance limitations is essential:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Unvalidated Engineering Proxies:} All COITAL-BENCH scores are simulation-specific proxies. They cannot establish clinical safety, diagnose or prevent low-back pain, predict real-world duration, or measure satisfaction.
+  \item \textbf{Kinematic Extrapolation and Transcription Caveat:} Sidorkewicz and McGill~\cite{sidorkewicz2014,sidorkewicz2015} studied small young-adult cohorts across five MF postures. Extrapolating those squared-angle profiles to MM/FF pairings and unmeasured analogue postures (\texttt{SCISSOR\_ALIGNMENT}, \texttt{EDGE\_OF\_BED\_STANDING}, \texttt{WEDGE\_SUPINE}) is an explicit modeling assumption. Furthermore, in the transcribed female profile table, the \texttt{QUAD2} mean angle ($7.5^\circ$) equals its reported mean local minimum ($7.5^\circ$), warranting direct re-verification against the paywalled Table 2 of~\cite{sidorkewicz2015}.
+  \item \textbf{Endurance and Support Idealizations:} Applying Frey-Law and Avin's~\cite{freylaw2010} static isometric curves to cyclic motion neglects dynamic recovery and individual strength variation, and assigning zero mattress support credit to \texttt{SIDE\_LYING} likely amplifies its modeled stamina penalty. External pelvic pitch and leg-length differences are geometric surrogates; internal anatomy varies widely~\cite{weijmarschultz1999} and is unobserved.
+  \item \textbf{Provenance and Setup Confounds Across Waves:} Eight late-wave models (\texttt{gemini-neon}, both Llama 4 models, both Grok models, \texttt{glm-5.4}, \texttt{deepseek-v4.1}, and \texttt{kimi-k3.1-pro}) lack archived raw prompt/response logs. In addition, \texttt{gemini-neon}'s submission files were generated over an hour after the initial 11-model v3.0 results and reference ``$\sim 183\text{ kg}$ combined mass'' (matching the v3.0 MM cohort mean rather than the $\sim 170$--$190\text{ kg}$ prompt range), so full blindness is documented only for the logged waves. Finally, logged OpenAI and Anthropic MF runs had shell-tool access for local simulation, whereas Google runs were text-only, confounding laboratory differences with execution environment.
+  \item \textbf{Conflicts of Interest:} Three evaluated models assisted in constructing or reviewing the benchmark: \texttt{GPT-6.3 Astra} (raw \#1 on MF and MM) authored the C++17 referee code after the initial submissions were collected, \texttt{Gemini Neon} assisted with orchestration and figure generation, and \texttt{Claude Opus 5.6} (ranked \#1 Overall) performed the pre-release manuscript audit.
+\end{enumerate}
+
+\section{Reproducibility, Open Code, and AI-Assistance Disclosure}
+The C++17 evaluators, frozen NHANES 2017--2018 extracts, synthetic pair manifests, model submission JSONs, and figure-generation code are archived under MIT / CC-BY-4.0 licenses at \url{https://github.com/rpinho/coital-bench}. Within the evaluator directory containing \texttt{vendor/json.hpp}, \texttt{nhanes.csv}, and \texttt{all\_3pairing\_submissions.json}, scoring requires zero network access and reproduces all JSON and Markdown outputs byte for byte via:
+\begin{verbatim}
+clang++ -O3 -std=c++17 eval_3pairings.cpp -o eval_3pairings && ./eval_3pairings
+\end{verbatim}
+\textbf{AI-Assistance and Audit Disclosure:} Benchmark orchestration, C++17 evaluator implementation, publication figures, and manuscript drafting were carried out by Ricardo Pinho with frontier AI coding agents (Gemini Neon, GPT-6.3 Astra, and Claude Opus 5.6). Pre-release verification of arithmetic, equations, citations, and scope claims was performed by Claude Opus 5.6 (which ranks \#1 Overall in this arena and therefore carries an explicit conflict of interest; its full referee report is archived alongside the manuscript).
+
+\begin{thebibliography}{9}
+\small
+\bibitem{sidorkewicz2014}
+Sidorkewicz, N., \& McGill, S. M. (2014). Male spine motion during coitus: implications for the low back pain patient. \textit{Spine}, 39(20), 1633--1639. \url{https://doi.org/10.1097/BRS.0000000000000518}
+
+\bibitem{sidorkewicz2015}
+Sidorkewicz, N., \& McGill, S. M. (2015). Documenting female spine motion during coitus with a commentary on the implications for the low back pain patient. \textit{European Spine Journal}, 24(3), 513--520. \url{https://doi.org/10.1007/s00586-014-3626-y}
+
+\bibitem{freylaw2010}
+Frey-Law, L. A., \& Avin, K. G. (2010). Endurance time is joint-specific: a modelling and meta-analysis investigation. \textit{Ergonomics}, 53(1), 109--129. \url{https://doi.org/10.1080/00140130903389068}
+
+\bibitem{frappier2013}
+Frappier, J., Toupin, I., Levy, J. J., Aubertin-Leheudre, M., \& Karelis, A. D. (2013). Energy expenditure during sexual activity in young healthy couples. \textit{PLOS ONE}, 8(10), e79342. \url{https://doi.org/10.1371/journal.pone.0079342}
+
+\bibitem{weijmarschultz1999}
+Weijmar Schultz, W., van Andel, P., Sabelis, I., \& Mooyaart, E. (1999). Magnetic resonance imaging of male and female genitals during coitus and female sexual arousal. \textit{BMJ}, 319(7225), 1596--1600. \url{https://doi.org/10.1136/bmj.319.7225.1596}
+
+\bibitem{eichel1988}
+Eichel, E. W., De Simone Eichel, J., \& Kule, S. (1988). The technique of coital alignment and its relation to female orgasmic response and simultaneous orgasm. \textit{Journal of Sex \& Marital Therapy}, 14(2), 129--141. \url{https://doi.org/10.1080/00926238808403913}
+
+\bibitem{nhanes2018}
+Centers for Disease Control and Prevention (CDC), National Center for Health Statistics (NCHS). (2020). National Health and Nutrition Examination Survey Data, 2017--2018 (\texttt{DEMO\_J} and \texttt{BMX\_J}). U.S. Department of Health and Human Services. \url{https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017}
+\end{thebibliography}
+
+\end{document}
