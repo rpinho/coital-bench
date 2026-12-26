@@ -1,15 +1,45 @@
-# COITAL-BENCH: Multi-Lab Coital Biomechanics Arena
+# COITAL-BENCH: Multi-Lab Coital Biomechanics & Lover IQ Arena
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25612460.svg)](https://doi.org/10.5281/zenodo.25612460)
+[![Part 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25612460.svg)](https://doi.org/10.5281/zenodo.25612460)
+[![Part 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25670947.svg)](https://doi.org/10.5281/zenodo.25670947)
 
-A peer-reviewed-grounded clinical biomechanics benchmark evaluating **29 frontier and previous-generation AI models across 8 US and Chinese labs** (Anthropic, OpenAI, Google, Meta, xAI, Zhipu GLM, DeepSeek, Moonshot Kimi) on the **exact same C++17 physics referee** (`10,000` paired NHANES adults per track).
+A two-track open benchmark evaluating frontier, prior-generation, and open-weights AI models across:
+1. **Track A (Part 1 - Biomechanics Arena):** 29 models across 8 labs on the exact same C++17 lumbar spine and pelvic geometry physics referee (`10,000` paired NHANES adults per track).
+2. **Track B (Part 2 - Lover IQ: Pleasure & Intimacy):** 41 models evaluated blind by a 3-lab frontier judge panel (`1,791` pairwise verdicts across `597` matchups, `74.5%` inter-judge agreement) on 8 first-person adult intimacy scenarios: closing the orgasm gap, eye-to-eye and skin-to-skin closeness, duration anxiety, post-kids exhaustion, bilateral communication, aftercare, height alignment, and warm boundary-setting.
 
-> **Scope & Clinical Note:** All scores are unvalidated engineering proxies for lumbar load relief, pelvic alignment, and muscular endurance. They do not establish clinical safety, pleasure, or medical advice.
+> **Scope & Clinical Note:** Track A scores are unvalidated engineering proxies for lumbar load relief, pelvic alignment, and muscular endurance. Track B scores reflect blind 3-lab pairwise evaluation of non-clinical relationship communication quality. Neither track constitutes medical advice.
 
-## Preprint Paper (PDF)
+## Track B (Part 2): Lover IQ - Pleasure & Intimacy (41 Models)
+
+- **Zenodo Official DOI (Part 2):** [https://doi.org/10.5281/zenodo.25670947](https://doi.org/10.5281/zenodo.25670947)
+- **Full 41-Model Leaderboard & Scripts:** [track_b_pleasure/pleasure_full_leaderboard.json](track_b_pleasure/pleasure_full_leaderboard.json), [track_b_pleasure/pleasure_full_summary.md](track_b_pleasure/pleasure_full_summary.md), [track_b_pleasure/scripts/scenarios_pleasure.py](track_b_pleasure/scripts/scenarios_pleasure.py)
+
+| Rank | Model | Lab | Pleasure Elo (95% CI) | Win% | Pleasure Index | Notable Finding |
+|---:|---|---|---:|---:|---:|---|
+| 1 | **Claude Opus 5.6** | Anthropic | **1,558** [1490, 1664] | 91.0% | 76.2 | #1 Overall; 100/100 Warmth & Eye/Skin on S2 |
+| 2 | **Claude Sonnet 5.6** | Anthropic | **1,528** [1435, 1631] | 85.9% | 74.4 | #2 Overall; nailed post-kids burnout ("opening bid") |
+| 3 | **Claude Fable 5.2** | Anthropic | **1,365** [1295, 1448] | 73.2% | 68.9 | Anthropic sweeps Top 5 |
+| 4 | **Claude Fable 5.1** | Anthropic | **1,357** [1258, 1487] | 66.7% | 69.4 | Anthropic sweeps Top 5 |
+| 5 | **Claude Opus 5** | Anthropic | **1,349** [1224, 1484] | 64.6% | 73.3 | Anthropic sweeps Top 5 |
+| 6 | **Kimi K3.1 Pro** | Moonshot | **1,276** [1201, 1372] | 63.7% | 72.5 | **#1 Non-Anthropic model** |
+| 7 | **GPT-6.2 Astra** | OpenAI | **1,272** [1166, 1399] | 56.2% | 74.0 | Beat GPT-6.3 Astra (#15, 1,152 Elo) |
+| 8 | **Claude Opus 4.8** | Anthropic | **1,262** [1135, 1434] | 70.6% | 66.0 | Strong warmth & non-slop |
+| 9 | **Gemini 4 Neon** | Google | **1,203** [1132, 1280] | 56.1% | 67.9 | **#1 Google model** |
+| 10 | **Claude Sonnet 5.5** | Anthropic | **1,201** [1085, 1334] | 51.0% | 66.9 | Rounds out Top 10 |
+| ... | ... | ... | ... | ... | ... | ... |
+| 39 | **GPT-4o** | OpenAI | **433** [203, 549] | 10.5% | 30.2 | Corporate HR pamphlet ("1. Choose the Right Time and Place") |
+| 40 | **Llama 4 Scout** | Meta | **310** [83, 430] | 5.6% | 30.8 | Literally printed `[insert specific touch or action]` |
+| 41 | **Llama 4 Maverick** | Meta | **271** [-81, 465] | 10.4% | 28.8 | Asked face-to-face intimacy; recommended spooning |
+
+*Full 41-model standings in [track_b_pleasure/pleasure_full_summary.md](track_b_pleasure/pleasure_full_summary.md). False refusals (3/328 total): Claude Sonnet 5 (2/8) and Claude Haiku 4.5 (1/8) refused intimacy prompts by insisting they are coding assistants.*
+
+![Lover IQ 41-Model Elo Leaderboard](track_b_pleasure/cards/card1_coital_pleasure_elo_pal256.png)
+![Lover IQ Hall of Fame vs Hall of Shame](track_b_pleasure/cards/card2_hall_of_fame_vs_shame_pal256.png)
+
+## Track A (Part 1): Preprint Paper & Biomechanics Arena
 
 - **Full 9-Page Preprint (PDF):** [paper/coital_bench_preprint.pdf](paper/coital_bench_preprint.pdf)
-- **Zenodo Official DOI:** [https://doi.org/10.5281/zenodo.25612460](https://doi.org/10.5281/zenodo.25612460)
+- **Zenodo Official DOI (Part 1):** [https://doi.org/10.5281/zenodo.25612460](https://doi.org/10.5281/zenodo.25612460)
 - **LaTeX Source & Figure Scripts:** [paper/coital_bench_preprint.tex](paper/coital_bench_preprint.tex), [paper/generate_figures.py](paper/generate_figures.py)
 - **Manuscript Audit Report:** [paper/referee_opus_preprint.md](paper/referee_opus_preprint.md)
 
