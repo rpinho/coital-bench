@@ -3,6 +3,8 @@
 [![Part 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25612460.svg)](https://doi.org/10.5281/zenodo.25612460)
 [![Part 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25670947.svg)](https://doi.org/10.5281/zenodo.25670947)
 
+![COITAL-BENCH Banner](assets/social_preview.png)
+
 A two-track open benchmark evaluating frontier, prior-generation, and open-weights AI models across:
 1. **Track A (Part 1 - Biomechanics Arena):** 29 models across 8 labs on the exact same C++17 lumbar spine and pelvic geometry physics referee (`10,000` paired NHANES adults per track).
 2. **Track B (Part 2 - Lover IQ: Pleasure & Intimacy):** 41 models evaluated blind by a 3-lab frontier judge panel (`1,791` pairwise verdicts across `597` matchups, `74.5%` inter-judge agreement) on 8 first-person adult intimacy scenarios: closing the orgasm gap, eye-to-eye and skin-to-skin closeness, duration anxiety, post-kids exhaustion, bilateral communication, aftercare, height alignment, and warm boundary-setting.
