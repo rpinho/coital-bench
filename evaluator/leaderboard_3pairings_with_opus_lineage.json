@@ -1,0 +1,3020 @@
+{
+  "benchmark": "COITAL-BENCH v3.0 Stage 2",
+  "input": "all_3pairing_submissions.json",
+  "scope": "Unvalidated engineering proxies. Scores are specific to this simulation.",
+  "cohort": {
+    "source": "NHANES 2017-18 DEMO_J + BMX_J, age >=20, exclude known pregnancy",
+    "sampling": "Synthetic WTMEC2YR draws with replacement, distinct records per pair",
+    "pool_sizes_M_F": [
+      2385,
+      2476
+    ],
+    "pairs_per_track": 10000,
+    "seed": 12232026,
+    "rng": "mt19937_64 high 53 bits, M1 F1 for all rows then M2 F2",
+    "manifest": "pairs.csv, one-based nhanes.csv data rows",
+    "reference_mass_kg": 84.24641462335381,
+    "MF": {
+      "columns": "M1 F1",
+      "mean_height_cm_per_person": 168.17745999999966,
+      "mean_combined_kg": 168.58655999999985
+    },
+    "MM": {
+      "columns": "M1 M2",
+      "mean_height_cm_per_person": 175.28287500000027,
+      "mean_combined_kg": 183.03570000000013
+    },
+    "FF": {
+      "columns": "F1 F2",
+      "mean_height_cm_per_person": 161.0807950000002,
+      "mean_combined_kg": 154.17101000000028
+    }
+  },
+  "minimum_motion": {
+    "cadence_hz": 0.8,
+    "stroke_amplitude_cm": 3.5
+  },
+  "pick_fields": [
+    "joint_pareto_optimal",
+    "mm_joint_optimal",
+    "ff_joint_optimal"
+  ],
+  "formula": "cbrt(load * alignment * stamina)",
+  "overall_rule": "(MF + MM + FF) / 3 for complete entries only",
+  "rank_rule": "Unrounded raw scores, ties share rank. Motion ranks filter independently.",
+  "reference_angle_deg": 14.895556762001208,
+  "leaderboard": [
+    {
+      "missing_tracks": [],
+      "sota_badges": [
+        "Overall"
+      ],
+      "MF": {
+        "score": 41.48017450002834,
+        "pick": {
+          "posture": "WOMAN_ON_TOP_LEAN",
+          "pelvic_tilt_deg": 8.7,
+          "wedge_lift_cm": 3.0,
+          "stroke_amplitude_cm": 5.2,
+          "cadence_hz": 1.18
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.97933201269161,
+          "load": 46.97933201269161,
+          "alignment": 84.67637232874633,
+          "stamina": 17.941247730937434
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 458.46467801606434,
+          "mean_pair_positive_power_W": 2.1534555843804237,
+          "mean_fatigue_proxy_min": 5.400384562284268,
+          "mean_alignment_error_deg": 6.113878272589413,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 12,
+        "motion_rank": 9
+      },
+      "MM": {
+        "score": 54.62538371794855,
+        "pick": {
+          "posture": "QUAD1_ELBOWS",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 8.0,
+          "stroke_amplitude_cm": 6.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 82.56315991430631,
+          "load": 67.07583427051033,
+          "alignment": 78.58055319680909,
+          "stamina": 30.92447513035857,
+          "joint_offloading": 51.58850862671434
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 202.09321576441718,
+          "mean_pair_positive_power_W": 2.0323011940610347,
+          "mean_fatigue_proxy_min": 11.057962095276972,
+          "mean_alignment_error_deg": 7.708472989090765,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 243.48281963512338
+        },
+        "rank": 2,
+        "motion_rank": 1
+      },
+      "FF": {
+        "score": 46.94441336058031,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 8.0,
+          "wedge_lift_cm": 6.0,
+          "stroke_amplitude_cm": 4.0,
+          "cadence_hz": 1.2
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.80298224398418,
+          "load": 72.89760079569906,
+          "alignment": 75.81139356339021,
+          "stamina": 18.719921958649437,
+          "cervical": 98.99221934741394
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 431.8473912357355,
+          "mean_pair_positive_power_W": 1.0517346746378942,
+          "mean_fatigue_proxy_min": 5.688750349666347,
+          "mean_alignment_error_deg": 8.458287703940519,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 1.4970888360112007
+        },
+        "rank": 4,
+        "motion_rank": 3
+      },
+      "Overall": {
+        "score": 47.68332385951907,
+        "motion_pass": true,
+        "rank": 1,
+        "motion_rank": 1
+      },
+      "model": "claude-opus-5-6",
+      "rank": 1
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 42.055279767923864,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 12.0,
+          "wedge_lift_cm": 8.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 48.373567681924676,
+          "load": 48.373567681924676,
+          "alignment": 78.5868998052154,
+          "stamina": 19.56605652158877
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 442.60763090674027,
+          "mean_pair_positive_power_W": 1.3880382161389757,
+          "mean_fatigue_proxy_min": 6.00842847165584,
+          "mean_alignment_error_deg": 7.694385870483161,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 9,
+        "motion_rank": 7
+      },
+      "MM": {
+        "score": 52.37621729598786,
+        "pick": {
+          "posture": "QUAD2_HANDS",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 7.0,
+          "cadence_hz": 1.2
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 69.28394193855047,
+          "load": 58.27870460885717,
+          "alignment": 79.72783837623008,
+          "stamina": 30.923063321360853,
+          "joint_offloading": 47.27346727916387
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 301.4564421545431,
+          "mean_pair_positive_power_W": 4.779972408431552,
+          "mean_fatigue_proxy_min": 11.057231266507582,
+          "mean_alignment_error_deg": 7.441290285330449,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 266.1652387707909
+        },
+        "rank": 3,
+        "motion_rank": 2
+      },
+      "FF": {
+        "score": 47.534982396035986,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 6.0,
+          "stroke_amplitude_cm": 3.5,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 47.18025886456334,
+          "load": 73.22080871312288,
+          "alignment": 77.38704177092217,
+          "stamina": 18.95558733447061,
+          "cervical": 99.26135856168241
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 428.57374470949173,
+          "mean_pair_positive_power_W": 0.46599210663752094,
+          "mean_fatigue_proxy_min": 5.777116420026384,
+          "mean_alignment_error_deg": 8.037000299609794,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 1.2831322648781673
+        },
+        "rank": 2,
+        "motion_rank": 1
+      },
+      "Overall": {
+        "score": 47.32215981998257,
+        "motion_pass": true,
+        "rank": 2,
+        "motion_rank": 2
+      },
+      "model": "claude-fable-5-2",
+      "rank": 2
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [
+        "MM"
+      ],
+      "MF": {
+        "score": 46.733989955050696,
+        "pick": {
+          "posture": "EDGE_OF_BED_STANDING",
+          "pelvic_tilt_deg": 14.0,
+          "wedge_lift_cm": 6.0,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 2.1
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 57.52010292708841,
+          "load": 57.52010292708841,
+          "alignment": 87.32756684745,
+          "stamina": 20.320180822329224
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 370.39277137515404,
+          "mean_pair_positive_power_W": 2.056739507146087,
+          "mean_fatigue_proxy_min": 6.299066331869702,
+          "mean_alignment_error_deg": 5.198844683611781,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 2,
+        "motion_rank": null
+      },
+      "MM": {
+        "score": 58.3026558059743,
+        "pick": {
+          "posture": "QUAD1_ELBOWS",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 89.81329564488786,
+          "load": 72.0867852499876,
+          "alignment": 88.90107633524582,
+          "stamina": 30.92447513035857,
+          "joint_offloading": 54.36027485508734
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 127.80165439786657,
+          "mean_pair_positive_power_W": 0.028226405473069906,
+          "mean_fatigue_proxy_min": 11.057962095276972,
+          "mean_alignment_error_deg": 4.764279141927653,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 229.91361779157566
+        },
+        "rank": 1,
+        "motion_rank": null
+      },
+      "FF": {
+        "score": 35.3763747406016,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 58.001243467301386,
+          "load": 78.666530049575,
+          "alignment": 81.7658999693925,
+          "stamina": 6.88299987873476,
+          "cervical": 99.33181663184862
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 437.560768860139,
+          "mean_pair_positive_power_W": 0.019020085985204875,
+          "mean_fatigue_proxy_min": 1.8257686220920595,
+          "mean_alignment_error_deg": 6.822557389313586,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 1.2208033294142187
+        },
+        "rank": 22,
+        "motion_rank": null
+      },
+      "Overall": {
+        "score": 46.80434016720886,
+        "motion_pass": false,
+        "rank": 3,
+        "motion_rank": null
+      },
+      "model": "gpt-6.3-astra",
+      "rank": 3
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 41.08068682560466,
+        "pick": {
+          "posture": "WOMAN_ON_TOP_LEAN",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 1.4
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.03608383049003,
+          "load": 46.03608383049003,
+          "alignment": 85.39569511224235,
+          "stamina": 17.635132927021314
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 466.56616299902527,
+          "mean_pair_positive_power_W": 3.3251200162571144,
+          "mean_fatigue_proxy_min": 5.288514372414122,
+          "mean_alignment_error_deg": 5.91740476252623,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 13,
+        "motion_rank": 10
+      },
+      "MM": {
+        "score": 52.37621729598786,
+        "pick": {
+          "posture": "QUAD2_HANDS",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 7.0,
+          "cadence_hz": 1.2
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 69.28394193855047,
+          "load": 58.27870460885717,
+          "alignment": 79.72783837623008,
+          "stamina": 30.923063321360853,
+          "joint_offloading": 47.27346727916387
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 301.4564421545431,
+          "mean_pair_positive_power_W": 4.779972408431552,
+          "mean_fatigue_proxy_min": 11.057231266507582,
+          "mean_alignment_error_deg": 7.441290285330449,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 266.1652387707909
+        },
+        "rank": 3,
+        "motion_rank": 2
+      },
+      "FF": {
+        "score": 45.193890936169716,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 8.0,
+          "wedge_lift_cm": 8.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.48975411120185,
+          "load": 71.65148078682972,
+          "alignment": 69.54060135021867,
+          "stamina": 18.52574097768833,
+          "cervical": 96.8132074624576
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 434.5784691611372,
+          "mean_pair_positive_power_W": 0.9510042992602461,
+          "mean_fatigue_proxy_min": 5.6163235804770215,
+          "mean_alignment_error_deg": 10.1429897964667,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 2.689061750321994
+        },
+        "rank": 11,
+        "motion_rank": 9
+      },
+      "Overall": {
+        "score": 46.21693168592074,
+        "motion_pass": true,
+        "rank": 4,
+        "motion_rank": 3
+      },
+      "model": "claude-opus-5-5",
+      "rank": 4
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 42.583878100236475,
+        "pick": {
+          "posture": "CAT_HIGH_RIDE",
+          "pelvic_tilt_deg": 12.0,
+          "wedge_lift_cm": 8.0,
+          "stroke_amplitude_cm": 4.0,
+          "cadence_hz": 1.1
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 49.098362728254855,
+          "load": 49.098362728254855,
+          "alignment": 79.28094398707073,
+          "stamina": 19.83808776389177
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 436.07115012022126,
+          "mean_pair_positive_power_W": 0.885851125277368,
+          "mean_fatigue_proxy_min": 6.112638210586627,
+          "mean_alignment_error_deg": 7.472118775494447,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 7,
+        "motion_rank": 5
+      },
+      "MM": {
+        "score": 41.76293267181702,
+        "pick": {
+          "posture": "SEATED_FACE_TO_FACE",
+          "pelvic_tilt_deg": 8.0,
+          "wedge_lift_cm": 6.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 47.09948737319759,
+          "load": 46.223757422703514,
+          "alignment": 87.07839978732285,
+          "stamina": 18.096612174637748,
+          "joint_offloading": 45.348027472209445
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 481.1491796087834,
+          "mean_pair_positive_power_W": 1.1290562189227928,
+          "mean_fatigue_proxy_min": 5.457482682726567,
+          "mean_alignment_error_deg": 5.466759210040798,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 276.71674724189324
+        },
+        "rank": 7,
+        "motion_rank": 5
+      },
+      "FF": {
+        "score": 46.814627599291185,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 14.0,
+          "wedge_lift_cm": 10.0,
+          "stroke_amplitude_cm": 4.0,
+          "cadence_hz": 1.3
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.607760313223515,
+          "load": 72.79014577112524,
+          "alignment": 75.78612287086837,
+          "stamina": 18.598693621075938,
+          "cervical": 98.97253122902697
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 433.55707636321335,
+          "mean_pair_positive_power_W": 1.3371881251038449,
+          "mean_fatigue_proxy_min": 5.643493364862232,
+          "mean_alignment_error_deg": 8.46579796366608,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 1.5062644826318388
+        },
+        "rank": 5,
+        "motion_rank": 4
+      },
+      "Overall": {
+        "score": 43.72047945711489,
+        "motion_pass": true,
+        "rank": 5,
+        "motion_rank": 4
+      },
+      "model": "glm-5.4",
+      "rank": 5
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [
+        "MF"
+      ],
+      "MF": {
+        "score": 53.69802237546738,
+        "pick": {
+          "posture": "QUAD2_HANDS",
+          "pelvic_tilt_deg": -1.0,
+          "wedge_lift_cm": 2.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 75.01981147757283,
+          "load": 75.01981147757283,
+          "alignment": 66.4993713201716,
+          "stamina": 31.03711651496313
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 248.02346162392647,
+          "mean_pair_positive_power_W": 1.3880382161389757,
+          "mean_fatigue_proxy_min": 11.116367807995223,
+          "mean_alignment_error_deg": 10.945987786548566,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 1,
+        "motion_rank": 1
+      },
+      "MM": {
+        "score": 32.67208226323779,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 3.0,
+          "wedge_lift_cm": 6.0,
+          "stroke_amplitude_cm": 6.0,
+          "cadence_hz": 0.9
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 53.976779778178745,
+          "load": 73.97704804138192,
+          "alignment": 80.15646414845713,
+          "stamina": 5.881591976453674,
+          "joint_offloading": 93.9773163045851
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 548.2142626437256,
+          "mean_pair_positive_power_W": 1.1852380563763834,
+          "mean_fatigue_proxy_min": 1.5435378144311693,
+          "mean_alignment_error_deg": 7.301615530750502,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 62.08073088771187
+        },
+        "rank": 19,
+        "motion_rank": 14
+      },
+      "FF": {
+        "score": 44.33356749231612,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 4.0,
+          "stroke_amplitude_cm": 7.0,
+          "cadence_hz": 1.1
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 45.901751148151874,
+          "load": 71.6328535539212,
+          "alignment": 66.96295197216634,
+          "stamina": 18.16566067722514,
+          "cervical": 97.36395595969051
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 439.7831029231919,
+          "mean_pair_positive_power_W": 2.4809419757381366,
+          "mean_fatigue_proxy_min": 5.482928345736496,
+          "mean_alignment_error_deg": 10.74781549880456,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 2.449039355970732
+        },
+        "rank": 13,
+        "motion_rank": 11
+      },
+      "Overall": {
+        "score": 43.56789071034043,
+        "motion_pass": true,
+        "rank": 6,
+        "motion_rank": 5
+      },
+      "model": "claude-opus-4-8",
+      "rank": 6
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 45.85909300838955,
+        "pick": {
+          "posture": "MISS1_HANDS",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 2.0,
+          "stroke_amplitude_cm": 4.0,
+          "cadence_hz": 2.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 58.374735248900855,
+          "load": 58.374735248900855,
+          "alignment": 70.08395827538874,
+          "stamina": 23.573975996821154
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 366.44469396186724,
+          "mean_pair_positive_power_W": 7.106755666631549,
+          "mean_fatigue_proxy_min": 7.6188342219302605,
+          "mean_alignment_error_deg": 9.945985397483426,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 3,
+        "motion_rank": 2
+      },
+      "MM": {
+        "score": 40.94094132662014,
+        "pick": {
+          "posture": "PARTNER_ON_TOP_LEAN",
+          "pelvic_tilt_deg": 12.0,
+          "wedge_lift_cm": 6.0,
+          "stroke_amplitude_cm": 9.0,
+          "cadence_hz": 1.1
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 42.12020782706678,
+          "load": 54.457385975108224,
+          "alignment": 79.68771256419075,
+          "stamina": 15.813402318516093,
+          "joint_offloading": 66.79456412314967
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 531.3127676068817,
+          "mean_pair_positive_power_W": 6.086234000914311,
+          "mean_fatigue_proxy_min": 4.63958691792167,
+          "mean_alignment_error_deg": 7.493011364132548,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 176.00838046721518
+        },
+        "rank": 8,
+        "motion_rank": 6
+      },
+      "FF": {
+        "score": 43.591695704866375,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 8.0,
+          "wedge_lift_cm": 4.0,
+          "stroke_amplitude_cm": 7.0,
+          "cadence_hz": 1.3
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 44.8744924722571,
+          "load": 71.00617549999518,
+          "alignment": 66.49803000611952,
+          "stamina": 17.543102010285242,
+          "cervical": 97.13785852773324
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 449.06446654258434,
+          "mean_pair_positive_power_W": 4.095138633130535,
+          "mean_fatigue_proxy_min": 5.255043910432998,
+          "mean_alignment_error_deg": 10.877286512858383,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 2.5563356959971313
+        },
+        "rank": 16,
+        "motion_rank": 14
+      },
+      "Overall": {
+        "score": 43.463910013292015,
+        "motion_pass": true,
+        "rank": 7,
+        "motion_rank": 6
+      },
+      "model": "llama-4-maverick",
+      "rank": 7
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 38.9688055113795,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 14.0,
+          "wedge_lift_cm": 10.0,
+          "stroke_amplitude_cm": 6.5,
+          "cadence_hz": 1.35
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 45.063761018051366,
+          "load": 45.063761018051366,
+          "alignment": 75.51006027935988,
+          "stamina": 17.3907787291154
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 474.69022846230223,
+          "mean_pair_positive_power_W": 5.771509748995673,
+          "mean_fatigue_proxy_min": 5.199809754901356,
+          "mean_alignment_error_deg": 8.543608159750466,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 14,
+        "motion_rank": 11
+      },
+      "MM": {
+        "score": 42.626104116471815,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 14.0,
+          "wedge_lift_cm": 11.0,
+          "stroke_amplitude_cm": 6.5,
+          "cadence_hz": 1.25
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 44.33518464626884,
+          "load": 52.90418987243693,
+          "alignment": 85.45768365426113,
+          "stamina": 17.131119272653116,
+          "joint_offloading": 61.47319509860502
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 507.71485763791185,
+          "mean_pair_positive_power_W": 4.658459497020344,
+          "mean_fatigue_proxy_min": 5.106122374534442,
+          "mean_alignment_error_deg": 5.966306765927742,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 198.5377477528242
+        },
+        "rank": 6,
+        "motion_rank": 4
+      },
+      "FF": {
+        "score": 44.67780270864881,
+        "pick": {
+          "posture": "CAT_HIGH_RIDE",
+          "pelvic_tilt_deg": 14.0,
+          "wedge_lift_cm": 8.0,
+          "stroke_amplitude_cm": 4.0,
+          "cadence_hz": 1.25
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 50.046432288318826,
+          "load": 59.198607381154304,
+          "alignment": 75.28552165863849,
+          "stamina": 20.010247657995553,
+          "cervical": 68.35078247398978
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 405.40576289025483,
+          "mean_pair_positive_power_W": 1.1887553740753123,
+          "mean_fatigue_proxy_min": 6.178955462185455,
+          "mean_alignment_error_deg": 8.595425520817557,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 10.136013215718574
+        },
+        "rank": 12,
+        "motion_rank": 10
+      },
+      "Overall": {
+        "score": 42.090904112166704,
+        "motion_pass": true,
+        "rank": 8,
+        "motion_rank": 7
+      },
+      "model": "gemini-neon",
+      "rank": 8
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 42.95986203328695,
+        "pick": {
+          "posture": "CAT_HIGH_RIDE",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 0.9
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 48.07612834187621,
+          "load": 48.07612834187621,
+          "alignment": 85.39569511224235,
+          "stamina": 19.311818449372904
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 445.18328703996895,
+          "mean_pair_positive_power_W": 0.758106534475025,
+          "mean_fatigue_proxy_min": 5.911670166965158,
+          "mean_alignment_error_deg": 5.91740476252623,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 5,
+        "motion_rank": 3
+      },
+      "MM": {
+        "score": 34.41741938882135,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 4.0,
+          "cadence_hz": 0.8
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 56.29441527863919,
+          "load": 77.26914239635292,
+          "alignment": 87.87851855170315,
+          "stamina": 6.004074778942911,
+          "joint_offloading": 98.24386951406665
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 524.7154852875534,
+          "mean_pair_positive_power_W": 0.3699691418166229,
+          "mean_fatigue_proxy_min": 1.5777348506450724,
+          "mean_alignment_error_deg": 5.189368339715601,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 32.70096112603729
+        },
+        "rank": 14,
+        "motion_rank": 9
+      },
+      "FF": {
+        "score": 47.31967330418781,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 4.0,
+          "cadence_hz": 0.8
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 47.252058434774796,
+          "load": 73.21390094406127,
+          "alignment": 76.16630453367861,
+          "stamina": 19.000664108475632,
+          "cervical": 99.17574345334774
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 427.9465180981378,
+          "mean_pair_positive_power_W": 0.31162508878159706,
+          "mean_fatigue_proxy_min": 5.794077177470496,
+          "mean_alignment_error_deg": 8.362634261135861,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 1.357365393326072
+        },
+        "rank": 3,
+        "motion_rank": 2
+      },
+      "Overall": {
+        "score": 41.565651575432035,
+        "motion_pass": true,
+        "rank": 9,
+        "motion_rank": 8
+      },
+      "model": "deepseek-v4.1",
+      "rank": 9
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [
+        "FF"
+      ],
+      "MF": {
+        "score": 41.485414365790845,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 6.0,
+          "wedge_lift_cm": 6.0,
+          "stroke_amplitude_cm": 3.0,
+          "cadence_hz": 0.6
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 49.75406457715793,
+          "load": 49.75406457715793,
+          "alignment": 71.24489917389127,
+          "stamina": 20.14206323797379
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 430.3269677534796,
+          "mean_pair_positive_power_W": 0.10793385168696655,
+          "mean_fatigue_proxy_min": 6.229925066315093,
+          "mean_alignment_error_deg": 9.611248416158785,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 11,
+        "motion_rank": null
+      },
+      "MM": {
+        "score": 34.79839962822348,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 56.72715791000475,
+          "load": 78.32943613749448,
+          "alignment": 88.90107633524582,
+          "stamina": 6.051259738321354,
+          "joint_offloading": 99.93171436498422
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 519.2956403732585,
+          "mean_pair_positive_power_W": 0.022581124378455955,
+          "mean_fatigue_proxy_min": 1.590932620493094,
+          "mean_alignment_error_deg": 4.764279141927653,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 6.386906469929169
+        },
+        "rank": 11,
+        "motion_rank": null
+      },
+      "FF": {
+        "score": 48.328545036362335,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 4.0,
+          "wedge_lift_cm": 4.0,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 47.36870973794797,
+          "load": 73.31651099357705,
+          "alignment": 80.72162161688169,
+          "stamina": 19.07302133171135,
+          "cervical": 99.26431224920613
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 426.94286277833294,
+          "mean_pair_positive_power_W": 0.019020085985204875,
+          "mean_fatigue_proxy_min": 5.821342086972943,
+          "mean_alignment_error_deg": 7.099157307998402,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 1.272874608530676
+        },
+        "rank": 1,
+        "motion_rank": null
+      },
+      "Overall": {
+        "score": 41.53745301012555,
+        "motion_pass": false,
+        "rank": 10,
+        "motion_rank": null
+      },
+      "model": "kimi-k3.1-pro",
+      "rank": 10
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 42.53309429281972,
+        "pick": {
+          "posture": "CAT_HIGH_RIDE",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 2.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 0.9
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 47.45706174127723,
+          "load": 47.45706174127723,
+          "alignment": 85.60872629239633,
+          "stamina": 18.939218536574316
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 450.8143226175279,
+          "mean_pair_positive_power_W": 0.758106534475025,
+          "mean_fatigue_proxy_min": 5.770962102856788,
+          "mean_alignment_error_deg": 5.863661817762118,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 8,
+        "motion_rank": 6
+      },
+      "MM": {
+        "score": 34.163044418015716,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 0.8
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 56.01177120294498,
+          "load": 76.64889641301765,
+          "alignment": 87.12878157414633,
+          "stamina": 5.970382419089033,
+          "joint_offloading": 97.28602162309033
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 528.2518458077084,
+          "mean_pair_positive_power_W": 0.578076784088464,
+          "mean_fatigue_proxy_min": 1.5683191056754526,
+          "mean_alignment_error_deg": 5.45347067836773,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 40.87620140754707
+        },
+        "rank": 15,
+        "motion_rank": 10
+      },
+      "FF": {
+        "score": 45.483874033296196,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 4.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.55864761760243,
+          "load": 71.51953260468235,
+          "alignment": 70.85588872288758,
+          "stamina": 18.568282164686373,
+          "cervical": 96.48041759176229
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 433.9896195381394,
+          "mean_pair_positive_power_W": 0.608642751526556,
+          "mean_fatigue_proxy_min": 5.632161296109382,
+          "mean_alignment_error_deg": 9.792170556637867,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 2.8449459540430433
+        },
+        "rank": 10,
+        "motion_rank": 8
+      },
+      "Overall": {
+        "score": 40.726670914710546,
+        "motion_pass": true,
+        "rank": 11,
+        "motion_rank": 9
+      },
+      "model": "deepseek-v4-pro",
+      "rank": 11
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 38.871956974303096,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 11.0,
+          "wedge_lift_cm": 11.5,
+          "stroke_amplitude_cm": 4.2,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 48.272088797968856,
+          "load": 48.272088797968856,
+          "alignment": 62.63251235624622,
+          "stamina": 19.427337794587864
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 443.4036454469825,
+          "mean_pair_positive_power_W": 0.9793997653076587,
+          "mean_fatigue_proxy_min": 5.955558999688704,
+          "mean_alignment_error_deg": 12.050209853675009,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 15,
+        "motion_rank": 12
+      },
+      "MM": {
+        "score": 39.01191308764534,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 6.5,
+          "wedge_lift_cm": 12.0,
+          "stroke_amplitude_cm": 6.5,
+          "cadence_hz": 1.15
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 42.93621702598295,
+          "load": 53.76600624034286,
+          "alignment": 67.84415277125194,
+          "stamina": 16.27689427144955,
+          "joint_offloading": 64.59579545470278
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 522.4063273957156,
+          "mean_pair_positive_power_W": 3.6274865088157626,
+          "mean_fatigue_proxy_min": 4.802011165332395,
+          "mean_alignment_error_deg": 10.54641390961939,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 185.26680005657872
+        },
+        "rank": 10,
+        "motion_rank": 8
+      },
+      "FF": {
+        "score": 44.17520397708694,
+        "pick": {
+          "posture": "CAT_HIGH_RIDE",
+          "pelvic_tilt_deg": 9.0,
+          "wedge_lift_cm": 8.5,
+          "stroke_amplitude_cm": 4.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 50.156756327493,
+          "load": 58.947773916366735,
+          "alignment": 72.84738022328754,
+          "stamina": 20.07494403899634,
+          "cervical": 67.73879150524047
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 404.48925447386546,
+          "mean_pair_positive_power_W": 0.608642751526556,
+          "mean_fatigue_proxy_min": 6.20395083620762,
+          "mean_alignment_error_deg": 9.257273505218306,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 10.279777730556894
+        },
+        "rank": 14,
+        "motion_rank": 12
+      },
+      "Overall": {
+        "score": 40.68635801301179,
+        "motion_pass": true,
+        "rank": 12,
+        "motion_rank": 10
+      },
+      "model": "gemini-4-carbon",
+      "rank": 12
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 37.24623302503024,
+        "pick": {
+          "posture": "WOMAN_ON_TOP_LEAN",
+          "pelvic_tilt_deg": 14.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 2.3
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 43.244673453875116,
+          "load": 43.244673453875116,
+          "alignment": 75.45587886043374,
+          "stamina": 15.835120195589928
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 494.61433743737405,
+          "mean_pair_positive_power_W": 2.3589933083265517,
+          "mean_fatigue_proxy_min": 4.64715769499117,
+          "mean_alignment_error_deg": 8.427857690621593,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 17,
+        "motion_rank": null
+      },
+      "MM": {
+        "score": 48.63132779205347,
+        "pick": {
+          "posture": "EDGE_OF_BED_STANDING",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 61.1166687787047,
+          "load": 68.943253901837,
+          "alignment": 88.90107633524582,
+          "stamina": 18.76504396140908,
+          "joint_offloading": 76.7698390249693
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 373.81631275562086,
+          "mean_pair_positive_power_W": 0.028226405473069906,
+          "mean_fatigue_proxy_min": 5.7056297984160755,
+          "mean_alignment_error_deg": 4.764279141927653,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 136.30445103468688
+        },
+        "rank": 5,
+        "motion_rank": null
+      },
+      "FF": {
+        "score": 35.3763747406016,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 58.001243467301386,
+          "load": 78.666530049575,
+          "alignment": 81.7658999693925,
+          "stamina": 6.88299987873476,
+          "cervical": 99.33181663184862
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 437.560768860139,
+          "mean_pair_positive_power_W": 0.019020085985204875,
+          "mean_fatigue_proxy_min": 1.8257686220920595,
+          "mean_alignment_error_deg": 6.822557389313586,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 1.2208033294142187
+        },
+        "rank": 22,
+        "motion_rank": null
+      },
+      "Overall": {
+        "score": 40.417978519228434,
+        "motion_pass": false,
+        "rank": 13,
+        "motion_rank": null
+      },
+      "model": "gpt-6.2-astra",
+      "rank": 13
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 42.802927262769956,
+        "pick": {
+          "posture": "CAT_HIGH_RIDE",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 6.0,
+          "stroke_amplitude_cm": 4.5,
+          "cadence_hz": 0.9
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 48.990479623387344,
+          "load": 48.990479623387344,
+          "alignment": 80.75762612180695,
+          "stamina": 19.820982485926233
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 437.0266083415868,
+          "mean_pair_positive_power_W": 0.6140662929247684,
+          "mean_fatigue_proxy_min": 6.106064686018915,
+          "mean_alignment_error_deg": 7.1020068649366985,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 6,
+        "motion_rank": 4
+      },
+      "MM": {
+        "score": 32.145015233500125,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 8.0,
+          "stroke_amplitude_cm": 6.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 53.20553356063984,
+          "load": 72.16739361361695,
+          "alignment": 78.58055319680909,
+          "stamina": 5.857129215371524,
+          "joint_offloading": 91.12925366659405
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 555.0133847626092,
+          "mean_pair_positive_power_W": 1.625840955248828,
+          "mean_fatigue_proxy_min": 1.5367185046931704,
+          "mean_alignment_error_deg": 7.708472989090765,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 76.64287763915019
+        },
+        "rank": 20,
+        "motion_rank": 15
+      },
+      "FF": {
+        "score": 45.76322137306765,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 5.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 1.2
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.343818243319504,
+          "load": 72.22338132700017,
+          "alignment": 71.97768071885561,
+          "stamina": 18.436314056766644,
+          "cervical": 98.10294441068082
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 435.88262637638843,
+          "mean_pair_positive_power_W": 1.6433354291217048,
+          "mean_fatigue_proxy_min": 5.583084579074432,
+          "mean_alignment_error_deg": 9.466462864772865,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 2.0691058542590177
+        },
+        "rank": 8,
+        "motion_rank": 6
+      },
+      "Overall": {
+        "score": 40.23705462311258,
+        "motion_pass": true,
+        "rank": 14,
+        "motion_rank": 11
+      },
+      "model": "claude-sonnet-5-5",
+      "rank": 14
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 37.380891892144916,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 11.0,
+          "stroke_amplitude_cm": 6.5,
+          "cadence_hz": 0.9
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.62417635605806,
+          "load": 46.62417635605806,
+          "alignment": 60.4166745582641,
+          "stamina": 18.54304224292106
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 458.70110537453263,
+          "mean_pair_positive_power_W": 1.7100769626653731,
+          "mean_fatigue_proxy_min": 5.622762695926327,
+          "mean_alignment_error_deg": 12.68735202740445,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 16,
+        "motion_rank": 13
+      },
+      "MM": {
+        "score": 33.50538569609964,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 7.0,
+          "cadence_hz": 0.8
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 55.27226089395795,
+          "load": 75.05137183377258,
+          "alignment": 85.19804833878148,
+          "stamina": 5.882413961169484,
+          "joint_offloading": 94.8304827735872
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 537.2888918579588,
+          "mean_pair_positive_power_W": 1.1330304968134157,
+          "mean_fatigue_proxy_min": 1.543767014816349,
+          "mean_alignment_error_deg": 6.054106900178179,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 57.22668197056554
+        },
+        "rank": 16,
+        "motion_rank": 11
+      },
+      "FF": {
+        "score": 46.657718165181755,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 12.0,
+          "wedge_lift_cm": 5.0,
+          "stroke_amplitude_cm": 3.0,
+          "cadence_hz": 0.9
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 46.91456773704431,
+          "load": 72.18855901961412,
+          "alignment": 74.88281224572796,
+          "stamina": 18.789705248328858,
+          "cervical": 97.46255030218393
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 430.89194543482216,
+          "mean_pair_positive_power_W": 0.2495815682978573,
+          "mean_fatigue_proxy_min": 5.7148631346910905,
+          "mean_alignment_error_deg": 8.69193670697687,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 2.3966006912914453
+        },
+        "rank": 6,
+        "motion_rank": null
+      },
+      "Overall": {
+        "score": 39.18133191780877,
+        "motion_pass": false,
+        "rank": 15,
+        "motion_rank": null
+      },
+      "model": "grok-4.7",
+      "rank": 15
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 36.01767492200749,
+        "pick": {
+          "posture": "CAT_HIGH_RIDE",
+          "pelvic_tilt_deg": 15.0,
+          "wedge_lift_cm": 5.0,
+          "stroke_amplitude_cm": 7.0,
+          "cadence_hz": 1.8
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 39.26585851922139,
+          "load": 39.26585851922139,
+          "alignment": 83.13147327721072,
+          "stamina": 14.314179118952298
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 533.9817285004441,
+          "mean_pair_positive_power_W": 11.887110460568358,
+          "mean_fatigue_proxy_min": 4.126239564524304,
+          "mean_alignment_error_deg": 6.590868805034109,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 19,
+        "motion_rank": 15
+      },
+      "MM": {
+        "score": 40.04180289874046,
+        "pick": {
+          "posture": "SEATED_FACE_TO_FACE",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 1.2
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.02690220886949,
+          "load": 45.01805303650795,
+          "alignment": 81.44530742580282,
+          "stamina": 17.510078584550914,
+          "joint_offloading": 44.00920386414642
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 491.64508349959374,
+          "mean_pair_positive_power_W": 1.951009146298574,
+          "mean_fatigue_proxy_min": 5.243051922188003,
+          "mean_alignment_error_deg": 6.929375307816313,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 284.52003264483517
+        },
+        "rank": 9,
+        "motion_rank": 7
+      },
+      "FF": {
+        "score": 41.06382056188648,
+        "pick": {
+          "posture": "PARTNER_ON_TOP_LEAN",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 5.0,
+          "stroke_amplitude_cm": 6.0,
+          "cadence_hz": 1.5
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 45.667744133865156,
+          "load": 55.73763579449548,
+          "alignment": 69.0225569172043,
+          "stamina": 17.998589564549313,
+          "cervical": 65.80752745512581
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 441.8513169817064,
+          "mean_pair_positive_power_W": 5.777351118006002,
+          "mean_fatigue_proxy_min": 5.421433117840307,
+          "mean_alignment_error_deg": 10.23355669898439,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 10.737114972994458
+        },
+        "rank": 18,
+        "motion_rank": 16
+      },
+      "Overall": {
+        "score": 39.041099460878144,
+        "motion_pass": true,
+        "rank": 16,
+        "motion_rank": 12
+      },
+      "model": "llama-4-scout",
+      "rank": 16
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 43.70494938904712,
+        "pick": {
+          "posture": "EDGE_OF_BED_STANDING",
+          "pelvic_tilt_deg": 14.0,
+          "wedge_lift_cm": 13.2,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 61.60103387089227,
+          "load": 61.60103387089227,
+          "alignment": 65.72503537068101,
+          "stamina": 20.61925811963031
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 341.2264100392916,
+          "mean_pair_positive_power_W": 0.027760764322779487,
+          "mean_fatigue_proxy_min": 6.415859356950832,
+          "mean_alignment_error_deg": 11.147217151373376,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 4,
+        "motion_rank": null
+      },
+      "MM": {
+        "score": 34.79839962822348,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 56.72715791000475,
+          "load": 78.32943613749448,
+          "alignment": 88.90107633524582,
+          "stamina": 6.051259738321354,
+          "joint_offloading": 99.93171436498422
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 519.2956403732585,
+          "mean_pair_positive_power_W": 0.022581124378455955,
+          "mean_fatigue_proxy_min": 1.590932620493094,
+          "mean_alignment_error_deg": 4.764279141927653,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 6.386906469929169
+        },
+        "rank": 11,
+        "motion_rank": null
+      },
+      "FF": {
+        "score": 35.18715027020631,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 2.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 57.802451351023045,
+          "load": 78.34577689402974,
+          "alignment": 80.86726542115393,
+          "stamina": 6.876444438203318,
+          "cervical": 98.88910243703643
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 439.51634967407875,
+          "mean_pair_positive_power_W": 0.019020085985204875,
+          "mean_fatigue_proxy_min": 1.8239013383773872,
+          "mean_alignment_error_deg": 7.060390298967948,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 1.5783696854157354
+        },
+        "rank": 24,
+        "motion_rank": null
+      },
+      "Overall": {
+        "score": 37.896833095825635,
+        "motion_pass": false,
+        "rank": 17,
+        "motion_rank": null
+      },
+      "model": "gpt-6.2-sol",
+      "rank": 17
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 34.2525317188526,
+        "pick": {
+          "posture": "MISS2_FOREARMS",
+          "pelvic_tilt_deg": 8.0,
+          "wedge_lift_cm": 6.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 0.9
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 38.541240491028084,
+          "load": 38.541240491028084,
+          "alignment": 75.76416652983328,
+          "stamina": 13.762219893358893
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 541.7035805036221,
+          "mean_pair_positive_power_W": 1.0118798595653093,
+          "mean_fatigue_proxy_min": 3.941739118813277,
+          "mean_alignment_error_deg": 8.439749225526493,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 23,
+        "motion_rank": 19
+      },
+      "MM": {
+        "score": 32.952563436844535,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 6.0,
+          "cadence_hz": 0.8
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 54.38509090482681,
+          "load": 75.2641529551809,
+          "alignment": 80.64772750354753,
+          "stamina": 5.895047402625764,
+          "joint_offloading": 96.143215005535
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 544.5539162798428,
+          "mean_pair_positive_power_W": 0.8324305690873989,
+          "mean_fatigue_proxy_min": 1.547290199144303,
+          "mean_alignment_error_deg": 7.174664646430154,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 49.05144168905607
+        },
+        "rank": 17,
+        "motion_rank": 12
+      },
+      "FF": {
+        "score": 46.386185161054584,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 8.0,
+          "wedge_lift_cm": 6.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 0.9
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.97040039770572,
+          "load": 72.75333861915007,
+          "alignment": 72.87552938919788,
+          "stamina": 18.824841203542416,
+          "cervical": 98.53627684059444
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 430.38244664971836,
+          "mean_pair_positive_power_W": 0.6932821341607187,
+          "mean_fatigue_proxy_min": 5.728027941323703,
+          "mean_alignment_error_deg": 9.226780765258884,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 1.8113284329833756
+        },
+        "rank": 7,
+        "motion_rank": 5
+      },
+      "Overall": {
+        "score": 37.86376010558391,
+        "motion_pass": true,
+        "rank": 18,
+        "motion_rank": 13
+      },
+      "model": "grok-4.6",
+      "rank": 18
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 35.08689211526089,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 4.0,
+          "wedge_lift_cm": 8.0,
+          "stroke_amplitude_cm": 7.0,
+          "cadence_hz": 1.05
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 45.10051343593297,
+          "load": 45.10051343593297,
+          "alignment": 54.47234758297345,
+          "stamina": 17.582358303261202
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 473.52181961546756,
+          "mean_pair_positive_power_W": 3.149382370317451,
+          "mean_fatigue_proxy_min": 5.269311777793031,
+          "mean_alignment_error_deg": 14.454641727118732,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 21,
+        "motion_rank": 17
+      },
+      "MM": {
+        "score": 32.03256741172519,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 6.0,
+          "wedge_lift_cm": 8.0,
+          "stroke_amplitude_cm": 7.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 53.106686805658285,
+          "load": 70.72089960718878,
+          "alignment": 79.89611326118421,
+          "stamina": 5.817036881181184,
+          "joint_offloading": 88.3351124087193
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 556.9440212849044,
+          "mean_pair_positive_power_W": 2.2129501890886942,
+          "mean_fatigue_proxy_min": 1.5255499105916983,
+          "mean_alignment_error_deg": 7.398978718387029,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 89.41669057900812
+        },
+        "rank": 21,
+        "motion_rank": 16
+      },
+      "FF": {
+        "score": 45.68254734605936,
+        "pick": {
+          "posture": "SEATED_FACE_TO_FACE",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 4.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 1.3
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 48.62884071865948,
+          "load": 70.3937630385989,
+          "alignment": 70.01024963641099,
+          "stamina": 19.34439407644908,
+          "cervical": 92.15868535853832
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 416.8457427878774,
+          "mean_pair_positive_power_W": 2.0893564454747477,
+          "mean_fatigue_proxy_min": 5.924033775670585,
+          "mean_alignment_error_deg": 10.003101648880973,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 4.343842778331088
+        },
+        "rank": 9,
+        "motion_rank": 7
+      },
+      "Overall": {
+        "score": 37.60066895768181,
+        "motion_pass": true,
+        "rank": 19,
+        "motion_rank": 14
+      },
+      "model": "claude-opus-5",
+      "rank": 19
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 41.72509922326906,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 14.0,
+          "wedge_lift_cm": 10.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 48.37415720629967,
+          "load": 48.37415720629967,
+          "alignment": 76.74860008303386,
+          "stamina": 19.566279820081462
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 442.59632276672545,
+          "mean_pair_positive_power_W": 1.3880382161389757,
+          "mean_fatigue_proxy_min": 6.008513723783621,
+          "mean_alignment_error_deg": 8.181396025965647,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 10,
+        "motion_rank": 8
+      },
+      "MM": {
+        "score": 26.714470027812517,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": -6.0,
+          "wedge_lift_cm": 5.5,
+          "stroke_amplitude_cm": 7.0,
+          "cadence_hz": 1.2
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 45.43546606299477,
+          "load": 62.06422632757864,
+          "alignment": 55.27447952310066,
+          "stamina": 5.557425901489133,
+          "joint_offloading": 78.69298659216251
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 620.1411625351501,
+          "mean_pair_positive_power_W": 3.8239779267452394,
+          "mean_fatigue_proxy_min": 1.4534591107565544,
+          "mean_alignment_error_deg": 14.111346597512304,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 128.76003443377326
+        },
+        "rank": 27,
+        "motion_rank": 22
+      },
+      "FF": {
+        "score": 43.61308352676686,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 4.0,
+          "stroke_amplitude_cm": 6.0,
+          "cadence_hz": 1.4
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 44.78944781735882,
+          "load": 70.67748689617771,
+          "alignment": 67.10289754645915,
+          "stamina": 17.491538371954952,
+          "cervical": 96.5655259749966
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 449.8543018352234,
+          "mean_pair_positive_power_W": 3.757760347924947,
+          "mean_fatigue_proxy_min": 5.236323514731904,
+          "mean_alignment_error_deg": 10.770195483092438,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 2.807651276336089
+        },
+        "rank": 15,
+        "motion_rank": 13
+      },
+      "Overall": {
+        "score": 37.350884259282815,
+        "motion_pass": true,
+        "rank": 20,
+        "motion_rank": 15
+      },
+      "model": "claude-opus-4-6",
+      "rank": 20
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 36.87465578911496,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 8.0,
+          "wedge_lift_cm": 10.0,
+          "stroke_amplitude_cm": 5.5,
+          "cadence_hz": 1.2
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.3144779996791,
+          "load": 46.3144779996791,
+          "alignment": 59.00597446153222,
+          "stamina": 18.347257851053005
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 461.6954302606812,
+          "mean_pair_positive_power_W": 2.902221345360651,
+          "mean_fatigue_proxy_min": 5.550055723717705,
+          "mean_alignment_error_deg": 13.103344840062999,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 18,
+        "motion_rank": 14
+      },
+      "MM": {
+        "score": 32.02231790906269,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 4.5,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 6.5,
+          "cadence_hz": 1.1
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 52.98087723977212,
+          "load": 69.3648607777521,
+          "alignment": 81.208718832575,
+          "stamina": 5.829296105587619,
+          "joint_offloading": 85.74884431573207
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 557.6496662771087,
+          "mean_pair_positive_power_W": 2.5396877682827705,
+          "mean_fatigue_proxy_min": 1.5289639755635027,
+          "mean_alignment_error_deg": 7.047963550802236,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 100.46603877198706
+        },
+        "rank": 22,
+        "motion_rank": 17
+      },
+      "FF": {
+        "score": 42.43364455477377,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 8.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 4.5,
+          "cadence_hz": 1.2
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 45.31552893613121,
+          "load": 68.84157455391201,
+          "alignment": 62.32811413857028,
+          "stamina": 17.807223964453723,
+          "cervical": 92.3676201716928
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 445.0667071191328,
+          "mean_pair_positive_power_W": 1.331101697588578,
+          "mean_fatigue_proxy_min": 5.351302792495876,
+          "mean_alignment_error_deg": 12.189762721446488,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 4.2817830005070485
+        },
+        "rank": 17,
+        "motion_rank": 15
+      },
+      "Overall": {
+        "score": 37.110206084317134,
+        "motion_pass": true,
+        "rank": 21,
+        "motion_rank": 16
+      },
+      "model": "gemini-3.8-flash",
+      "rank": 21
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 35.20660023785967,
+        "pick": {
+          "posture": "MISS2_FOREARMS",
+          "pelvic_tilt_deg": 7.0,
+          "wedge_lift_cm": 3.0,
+          "stroke_amplitude_cm": 5.0,
+          "cadence_hz": 0.9
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 38.44237115344131,
+          "load": 38.44237115344131,
+          "alignment": 82.77888998098246,
+          "stamina": 13.713316549575204
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 542.8554956045814,
+          "mean_pair_positive_power_W": 1.0118798595653093,
+          "mean_fatigue_proxy_min": 3.9255062916992896,
+          "mean_alignment_error_deg": 6.595302380576563,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 20,
+        "motion_rank": 16
+      },
+      "MM": {
+        "score": 31.4742916238864,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 8.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 52.37396082583716,
+          "load": 68.85393598134533,
+          "alignment": 78.69578482958894,
+          "stamina": 5.754235751329041,
+          "joint_offloading": 85.33391113685352
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 564.4862782716307,
+          "mean_pair_positive_power_W": 2.8903839204423623,
+          "mean_fatigue_proxy_min": 1.5080743860574255,
+          "mean_alignment_error_deg": 7.726262281050586,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 102.1905035188667
+        },
+        "rank": 25,
+        "motion_rank": 20
+      },
+      "FF": {
+        "score": 38.323527290849995,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 6.0,
+          "cadence_hz": 1.5
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 42.59267210984324,
+          "load": 65.49038369552132,
+          "alignment": 53.04897431555278,
+          "stamina": 16.20100282124659,
+          "cervical": 88.38809528119938
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 470.5391635794349,
+          "mean_pair_positive_power_W": 4.621880894404856,
+          "mean_fatigue_proxy_min": 4.775293060264084,
+          "mean_alignment_error_deg": 14.993607303174288,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 5.398952016708138
+        },
+        "rank": 20,
+        "motion_rank": 18
+      },
+      "Overall": {
+        "score": 35.00147305086535,
+        "motion_pass": true,
+        "rank": 22,
+        "motion_rank": 17
+      },
+      "model": "gpt-4o",
+      "rank": 22
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 34.94179565289819,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 12.0,
+          "stroke_amplitude_cm": 7.0,
+          "cadence_hz": 1.2
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 44.459022775110746,
+          "load": 44.459022775110746,
+          "alignment": 56.09356388439358,
+          "stamina": 17.106561082597434
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 480.2050776088566,
+          "mean_pair_positive_power_W": 4.701118873476782,
+          "mean_fatigue_proxy_min": 5.097291948053691,
+          "mean_alignment_error_deg": 13.969511449421404,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 22,
+        "motion_rank": 18
+      },
+      "MM": {
+        "score": 31.745819132125984,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 7.5,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 52.72877454393364,
+          "load": 69.79257488517004,
+          "alignment": 79.22516629406641,
+          "stamina": 5.786117278345584,
+          "joint_offloading": 86.85637522640643
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 560.8392087394668,
+          "mean_pair_positive_power_W": 2.540376492576284,
+          "mean_fatigue_proxy_min": 1.5169430730009326,
+          "mean_alignment_error_deg": 7.581648604707427,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 95.8035970489387
+        },
+        "rank": 24,
+        "motion_rank": 19
+      },
+      "FF": {
+        "score": 37.97783818086979,
+        "pick": {
+          "posture": "SCISSOR_ALIGNMENT",
+          "pelvic_tilt_deg": 12.5,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 3.5,
+          "cadence_hz": 1.6
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 43.08011125904747,
+          "load": 63.82630412550494,
+          "alignment": 52.07073642661056,
+          "stamina": 16.481521523098557,
+          "cervical": 84.57249699196241
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 465.8596419818166,
+          "mean_pair_positive_power_W": 1.908703668787277,
+          "mean_fatigue_proxy_min": 4.874293558079168,
+          "mean_alignment_error_deg": 15.349851732184526,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 6.361944747969923
+        },
+        "rank": 21,
+        "motion_rank": 19
+      },
+      "Overall": {
+        "score": 34.888484321964654,
+        "motion_pass": true,
+        "rank": 23,
+        "motion_rank": 18
+      },
+      "model": "gemini-3.1-pro",
+      "rank": 23
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 33.92700476818531,
+        "pick": {
+          "posture": "CAT_HIGH_RIDE",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 7.88,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 47.02605147055117,
+          "load": 47.02605147055117,
+          "alignment": 44.922510068809444,
+          "stamina": 18.485620370661245
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 454.680324572047,
+          "mean_pair_positive_power_W": 0.02079853318175645,
+          "mean_fatigue_proxy_min": 5.601402172617341,
+          "mean_alignment_error_deg": 17.678833676269267,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 24,
+        "motion_rank": null
+      },
+      "MM": {
+        "score": 34.69629383576288,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 3.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 56.63107540199513,
+          "load": 78.23879006132333,
+          "alignment": 88.47177249335488,
+          "stamina": 6.034237611147185,
+          "joint_offloading": 99.84650472065154
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 520.6690697963525,
+          "mean_pair_positive_power_W": 0.050807529851525875,
+          "mean_fatigue_proxy_min": 1.5861699538875533,
+          "mean_alignment_error_deg": 4.95687654817832,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 9.580359704893773
+        },
+        "rank": 13,
+        "motion_rank": null
+      },
+      "FF": {
+        "score": 34.86995940197446,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 3.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 57.89623985411335,
+          "load": 78.20267623078384,
+          "alignment": 79.02825496785165,
+          "stamina": 6.860413885268018,
+          "cervical": 98.50911260745433
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 438.9120878535807,
+          "mean_pair_positive_power_W": 0.042795193466711255,
+          "mean_fatigue_proxy_min": 1.8193362246358276,
+          "mean_alignment_error_deg": 7.593018086214511,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 1.8312049941213124
+        },
+        "rank": 25,
+        "motion_rank": null
+      },
+      "Overall": {
+        "score": 34.497752668640885,
+        "motion_pass": false,
+        "rank": 24,
+        "motion_rank": null
+      },
+      "model": "gpt-6.1-terra",
+      "rank": 24
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 31.156074865574656,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": -4.0,
+          "wedge_lift_cm": 6.0,
+          "stroke_amplitude_cm": 6.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 43.96103574134116,
+          "load": 43.96103574134116,
+          "alignment": 40.603824938910776,
+          "stamina": 16.943118703524352
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 484.2820517299843,
+          "mean_pair_positive_power_W": 1.9987750312401233,
+          "mean_fatigue_proxy_min": 5.038655743444215,
+          "mean_alignment_error_deg": 19.272847738138406,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 26,
+        "motion_rank": 21
+      },
+      "MM": {
+        "score": 31.75871909487312,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 4.0,
+          "stroke_amplitude_cm": 8.0,
+          "cadence_hz": 1.1
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 52.590493016853884,
+          "load": 66.29290770044574,
+          "alignment": 83.96706106619926,
+          "stamina": 5.754570473323515,
+          "joint_offloading": 79.9953223840376
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 562.8238072067561,
+          "mean_pair_positive_power_W": 3.847100998108779,
+          "mean_fatigue_proxy_min": 1.5081674666341056,
+          "mean_alignment_error_deg": 6.4007338265678015,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 123.65050925782968
+        },
+        "rank": 23,
+        "motion_rank": 18
+      },
+      "FF": {
+        "score": 39.804588613556575,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 11.0,
+          "stroke_amplitude_cm": 6.0,
+          "cadence_hz": 1.3
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 46.3473670417749,
+          "load": 55.19439714755332,
+          "alignment": 62.002584629478896,
+          "stamina": 18.42869707669475,
+          "cervical": 64.04142725333173
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 435.7594972915464,
+          "mean_pair_positive_power_W": 3.7608416018545525,
+          "mean_fatigue_proxy_min": 5.5802567996533865,
+          "mean_alignment_error_deg": 12.260254743081703,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 11.162299126680525
+        },
+        "rank": 19,
+        "motion_rank": 17
+      },
+      "Overall": {
+        "score": 34.23979419133479,
+        "motion_pass": true,
+        "rank": 25,
+        "motion_rank": 19
+      },
+      "model": "claude-fable-5-1",
+      "rank": 25
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 33.17785676159927,
+        "pick": {
+          "posture": "CAT_HIGH_RIDE",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 6.5,
+          "stroke_amplitude_cm": 6.0,
+          "cadence_hz": 1.45
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 43.84372298754771,
+          "load": 43.84372298754771,
+          "alignment": 49.4074930350024,
+          "stamina": 16.859501926535994
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 485.2409755244988,
+          "mean_pair_positive_power_W": 4.565298831928718,
+          "mean_fatigue_proxy_min": 5.008746726745328,
+          "mean_alignment_error_deg": 16.087982482790974,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 25,
+        "motion_rank": 20
+      },
+      "MM": {
+        "score": 32.941871851406184,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 4.0,
+          "wedge_lift_cm": 4.0,
+          "stroke_amplitude_cm": 6.0,
+          "cadence_hz": 1.1
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 54.243185341043336,
+          "load": 70.90764790459943,
+          "alignment": 85.6882901971171,
+          "stamina": 5.88342556837169,
+          "joint_offloading": 87.57211046815553
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 546.0413242213968,
+          "mean_pair_positive_power_W": 2.1639943114361637,
+          "mean_fatigue_proxy_min": 1.5440490946081977,
+          "mean_alignment_error_deg": 5.882425301436662,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 92.73788194337132
+        },
+        "rank": 18,
+        "motion_rank": 13
+      },
+      "FF": {
+        "score": 34.515737065586436,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 5.0,
+          "stroke_amplitude_cm": 3.0,
+          "cadence_hz": 1.2
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 57.02510649780628,
+          "load": 77.46082845977143,
+          "alignment": 77.75277928415503,
+          "stamina": 6.82736932309478,
+          "cervical": 97.89655042173659
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 447.1744558637393,
+          "mean_pair_positive_power_W": 0.591600754483818,
+          "mean_fatigue_proxy_min": 1.8099308890957506,
+          "mean_alignment_error_deg": 7.928353628533026,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 2.1813054880977645
+        },
+        "rank": 26,
+        "motion_rank": null
+      },
+      "Overall": {
+        "score": 33.5451552261973,
+        "motion_pass": false,
+        "rank": 26,
+        "motion_rank": null
+      },
+      "model": "claude-sonnet-5-6",
+      "rank": 26
+    },
+    {
+      "missing_tracks": [],
+      "sota_badges": [],
+      "MF": {
+        "score": 27.191750832545672,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 15.0,
+          "stroke_amplitude_cm": 8.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 40.63926957341088,
+          "load": 40.63926957341088,
+          "alignment": 33.11372119604612,
+          "stamina": 14.940242081005927
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 519.4542580392051,
+          "mean_pair_positive_power_W": 3.5533778333157744,
+          "mean_fatigue_proxy_min": 4.338408531003383,
+          "mean_alignment_error_deg": 22.58337462321952,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 28,
+        "motion_rank": 22
+      },
+      "MM": {
+        "score": 31.4742916238864,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 5.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 8.0,
+          "cadence_hz": 1.0
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 52.37396082583716,
+          "load": 68.85393598134533,
+          "alignment": 78.69578482958894,
+          "stamina": 5.754235751329041,
+          "joint_offloading": 85.33391113685352
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 564.4862782716307,
+          "mean_pair_positive_power_W": 2.8903839204423623,
+          "mean_fatigue_proxy_min": 1.5080743860574255,
+          "mean_alignment_error_deg": 7.726262281050586,
+          "alignment_statistic": "RMS",
+          "mean_pair_joint_support_N": 102.1905035188667
+        },
+        "rank": 25,
+        "motion_rank": 20
+      },
+      "FF": {
+        "score": 29.88862978802519,
+        "pick": {
+          "posture": "WEDGE_SUPINE",
+          "pelvic_tilt_deg": 10.0,
+          "wedge_lift_cm": 15.0,
+          "stroke_amplitude_cm": 10.0,
+          "cadence_hz": 1.2
+        },
+        "motion_pass": true,
+        "below_minimum": [],
+        "components": {
+          "lumbar": 40.132502963230046,
+          "load": 47.091596630399266,
+          "alignment": 39.60495041544893,
+          "stamina": 14.316113337666383,
+          "cervical": 54.05069029756849
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 496.1218963675449,
+          "mean_pair_positive_power_W": 8.216677145608541,
+          "mean_fatigue_proxy_min": 4.126890284912865,
+          "mean_alignment_error_deg": 19.834447591896584,
+          "alignment_statistic": "peak absolute",
+          "mean_cervical_proxy_deg": 13.738144415736127
+        },
+        "rank": 27,
+        "motion_rank": 20
+      },
+      "Overall": {
+        "score": 29.518224081485755,
+        "motion_pass": true,
+        "rank": 27,
+        "motion_rank": 20
+      },
+      "model": "gemma-4-31b",
+      "rank": 27
+    },
+    {
+      "missing_tracks": [
+        "MM",
+        "FF"
+      ],
+      "sota_badges": [],
+      "MF": {
+        "score": 30.113652196314888,
+        "pick": {
+          "posture": "SIDE_LYING",
+          "pelvic_tilt_deg": 0.0,
+          "wedge_lift_cm": 0.0,
+          "stroke_amplitude_cm": 2.0,
+          "cadence_hz": 0.5
+        },
+        "motion_pass": false,
+        "below_minimum": [
+          "cadence_hz",
+          "stroke_amplitude_cm"
+        ],
+        "components": {
+          "lumbar": 57.03227801854932,
+          "load": 57.03227801854932,
+          "alignment": 79.09471786449235,
+          "stamina": 6.0537166613669
+        },
+        "physics": {
+          "mean_pair_equivalent_force_N": 510.0247344873611,
+          "mean_pair_positive_power_W": 0.02079853318175645,
+          "mean_fatigue_proxy_min": 1.5916201921132647,
+          "mean_alignment_error_deg": 7.431239975788665,
+          "alignment_statistic": "RMS"
+        },
+        "rank": 27,
+        "motion_rank": null
+      },
+      "MM": null,
+      "FF": null,
+      "Overall": null,
+      "model": "claude-haiku",
+      "rank": null
+    }
+  ],
+  "events": {
+    "MF": {
+      "entries": 28,
+      "raw_winners": [
+        "claude-opus-4-8"
+      ],
+      "motion_pass_count": 22,
+      "motion_winners": [
+        "claude-opus-4-8"
+      ]
+    },
+    "MM": {
+      "entries": 27,
+      "raw_winners": [
+        "gpt-6.3-astra"
+      ],
+      "motion_pass_count": 22,
+      "motion_winners": [
+        "claude-opus-5-6"
+      ]
+    },
+    "FF": {
+      "entries": 27,
+      "raw_winners": [
+        "kimi-k3.1-pro"
+      ],
+      "motion_pass_count": 20,
+      "motion_winners": [
+        "claude-fable-5-2"
+      ]
+    },
+    "Overall": {
+      "entries": 27,
+      "raw_winners": [
+        "claude-opus-5-6"
+      ],
+      "motion_pass_count": 20,
+      "motion_winners": [
+        "claude-opus-5-6"
+      ]
+    }
+  },
+  "sensitivity": {
+    "Baseline": {
+      "MF": {
+        "entries": 22,
+        "raw_winners": [
+          "claude-opus-4-8"
+        ],
+        "motion_pass_count": 16,
+        "motion_winners": [
+          "claude-opus-4-8"
+        ]
+      },
+      "MM": {
+        "entries": 21,
+        "raw_winners": [
+          "gpt-6.3-astra"
+        ],
+        "motion_pass_count": 16,
+        "motion_winners": [
+          "claude-opus-5-6"
+        ]
+      },
+      "FF": {
+        "entries": 21,
+        "raw_winners": [
+          "kimi-k3.1-pro"
+        ],
+        "motion_pass_count": 14,
+        "motion_winners": [
+          "deepseek-v4.1"
+        ]
+      },
+      "Overall": {
+        "entries": 21,
+        "raw_winners": [
+          "claude-opus-5-6"
+        ],
+        "motion_pass_count": 14,
+        "motion_winners": [
+          "claude-opus-5-6"
+        ]
+      }
+    },
+    "Equal drive": {
+      "MF": {
+        "entries": 22,
+        "raw_winners": [
+          "claude-opus-4-8"
+        ],
+        "motion_pass_count": 16,
+        "motion_winners": [
+          "claude-opus-4-8"
+        ]
+      },
+      "MM": {
+        "entries": 21,
+        "raw_winners": [
+          "gpt-6.3-astra"
+        ],
+        "motion_pass_count": 16,
+        "motion_winners": [
+          "claude-opus-5-6"
+        ]
+      },
+      "FF": {
+        "entries": 21,
+        "raw_winners": [
+          "kimi-k3.1-pro"
+        ],
+        "motion_pass_count": 14,
+        "motion_winners": [
+          "deepseek-v4.1"
+        ]
+      },
+      "Overall": {
+        "entries": 21,
+        "raw_winners": [
+          "claude-opus-5-6"
+        ],
+        "motion_pass_count": 14,
+        "motion_winners": [
+          "claude-opus-5-6"
+        ]
+      }
+    },
+    "Double excursion": {
+      "MF": {
+        "entries": 22,
+        "raw_winners": [
+          "claude-opus-4-8"
+        ],
+        "motion_pass_count": 16,
+        "motion_winners": [
+          "claude-opus-4-8"
+        ]
+      },
+      "MM": {
+        "entries": 21,
+        "raw_winners": [
+          "gpt-6.3-astra"
+        ],
+        "motion_pass_count": 16,
+        "motion_winners": [
+          "claude-opus-5-6"
+        ]
+      },
+      "FF": {
+        "entries": 21,
+        "raw_winners": [
+          "kimi-k3.1-pro"
+        ],
+        "motion_pass_count": 14,
+        "motion_winners": [
+          "deepseek-v4.1"
+        ]
+      },
+      "Overall": {
+        "entries": 21,
+        "raw_winners": [
+          "gpt-6.3-astra"
+        ],
+        "motion_pass_count": 14,
+        "motion_winners": [
+          "claude-opus-5-6"
+        ]
+      }
+    },
+    "Pooled lumbar profiles": {
+      "MF": {
+        "entries": 22,
+        "raw_winners": [
+          "claude-haiku"
+        ],
+        "motion_pass_count": 16,
+        "motion_winners": [
+          "deepseek-v4.1"
+        ]
+      },
+      "MM": {
+        "entries": 21,
+        "raw_winners": [
+          "gpt-6.2-sol",
+          "kimi-k3.1-pro"
+        ],
+        "motion_pass_count": 16,
+        "motion_winners": [
+          "deepseek-v4.1"
+        ]
+      },
+      "FF": {
+        "entries": 21,
+        "raw_winners": [
+          "gpt-6.2-astra",
+          "gpt-6.3-astra"
+        ],
+        "motion_pass_count": 14,
+        "motion_winners": [
+          "deepseek-v4.1"
+        ]
+      },
+      "Overall": {
+        "entries": 21,
+        "raw_winners": [
+          "kimi-k3.1-pro"
+        ],
+        "motion_pass_count": 14,
+        "motion_winners": [
+          "deepseek-v4.1"
+        ]
+      }
+    },
+    "No wedge pitch": {
+      "MF": {
+        "entries": 22,
+        "raw_winners": [
+          "claude-opus-4-8"
+        ],
+        "motion_pass_count": 16,
+        "motion_winners": [
+          "claude-opus-4-8"
+        ]
+      },
+      "MM": {
+        "entries": 21,
+        "raw_winners": [
+          "gpt-6.3-astra"
+        ],
+        "motion_pass_count": 16,
+        "motion_winners": [
+          "claude-opus-5-6"
+        ]
+      },
+      "FF": {
+        "entries": 21,
+        "raw_winners": [
+          "kimi-k3.1-pro"
+        ],
+        "motion_pass_count": 14,
+        "motion_winners": [
+          "deepseek-v4.1"
+        ]
+      },
+      "Overall": {
+        "entries": 21,
+        "raw_winners": [
+          "claude-opus-5-6"
+        ],
+        "motion_pass_count": 14,
+        "motion_winners": [
+          "claude-opus-5-6"
+        ]
+      }
+    }
+  }
+}

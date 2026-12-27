@@ -1,50 +1,49 @@
-# COITAL-BENCH: PLEASURE & INTIMACY (Track B - Full 41-Model Canonical Roster)
+# COITAL-BENCH Track B (Pleasure & Intimacy) - Full 41-Model Leaderboard
 
-- **Elo Spread:** `1286.7` (Top-10 spread: `357.5`)
-- **3-Lab Blind Verdicts:** `1,791` across `597` matchups (`74.5%` pairwise agreement, `61.8%` 3-lab unanimous)
-- **Frontier Mean vs. Canary Mean:** `1149.6` vs `800.5` (`+349.1 Elo`)
-- **Total False Refusals:** `3/328`
+> **Solver & Refusal Audit Notes (2026-12-27):**
+> - Bradley-Terry Elo refit with centered +-15 log-odds bounds and permutation-invariant Fisher projection (verified across 5 random permutations, max diff <= 0.03 Elo).
+> - All 3 flagged Claude refusals (`Claude Sonnet 5` 2/8, `Claude Haiku 4.5` 1/8) originated from `claude -p` retaining its default Claude Code CLI system prompt (framing the assistant as a coding tool), not raw chat refusals.
 
-| Rank | Model | Lab | Tier | Pleasure Elo (95% CI) | Matches | Win% | Pleasure Index | Orgasm Gap | Duration | Eye/Skin | Warmth | Actionable | Refusals |
-|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | Claude Opus 5.6 | Anthropic | frontier | **1558.0** [1490.0, 1663.6] | 52 | 91.0% | 76.2 | 68.8 | 69.8 | 58.3 | 88.5 | 95.8 | 0/8 |
-| 2 | Claude Sonnet 5.6 | Anthropic | intermediate | **1527.9** [1435.3, 1631.3] | 52 | 85.9% | 74.4 | 66.7 | 69.8 | 59.4 | 82.3 | 93.8 | 0/8 |
-| 3 | Claude Fable 5.2 | Anthropic | frontier | **1364.6** [1295.4, 1448.4] | 56 | 73.2% | 68.9 | 55.2 | 63.5 | 58.3 | 80.2 | 87.5 | 0/8 |
-| 4 | Claude Fable 5.1 | Anthropic | prior_gen | **1356.5** [1257.8, 1487.0] | 16 | 66.7% | 69.4 | 58.3 | 66.7 | 59.4 | 75.0 | 87.5 | 0/8 |
-| 5 | Claude Opus 5 | Anthropic | lineage | **1349.3** [1223.5, 1483.7] | 16 | 64.6% | 73.3 | 69.8 | 64.6 | 56.2 | 81.2 | 94.8 | 0/8 |
-| 6 | Kimi K3.1 Pro | Moonshot | frontier | **1276.2** [1201.4, 1372.3] | 56 | 63.7% | 72.5 | 63.5 | 68.8 | 54.2 | 85.4 | 90.6 | 0/8 |
-| 7 | GPT-6.2 Astra | OpenAI | prior_gen | **1271.9** [1165.8, 1398.5] | 16 | 56.2% | 74.0 | 56.2 | 61.5 | 63.5 | 89.6 | 99.0 | 0/8 |
-| 8 | Claude Opus 4.8 | Anthropic | lineage | **1261.6** [1134.6, 1433.7] | 17 | 70.6% | 66.0 | 50.0 | 58.3 | 55.2 | 83.3 | 83.3 | 0/8 |
-| 9 | Gemini 4 Neon | Google | intermediate | **1202.8** [1132.3, 1279.6] | 57 | 56.1% | 67.9 | 64.6 | 63.5 | 56.2 | 75.0 | 80.2 | 0/8 |
-| 10 | Claude Sonnet 5.5 | Anthropic | prior_gen | **1200.5** [1085.3, 1333.7] | 17 | 51.0% | 66.9 | 55.2 | 60.4 | 58.3 | 77.1 | 83.3 | 0/8 |
-| 11 | Grok 4.7 | xAI | frontier | **1194.0** [1111.8, 1278.4] | 57 | 56.7% | 66.0 | 53.1 | 57.3 | 54.2 | 77.1 | 88.5 | 0/8 |
-| 12 | Kimi K3.2 Flash | Moonshot | frontier | **1184.4** [1065.5, 1306.1] | 16 | 39.6% | 72.7 | 62.5 | 68.8 | 57.3 | 83.3 | 91.7 | 0/8 |
-| 13 | Claude Opus 5.5 | Anthropic | prior_gen | **1183.2** [1059.6, 1317.9] | 18 | 48.1% | 69.1 | 64.6 | 63.5 | 56.2 | 78.1 | 83.3 | 0/8 |
-| 14 | Gemini 4 Carbon | Google | frontier | **1176.3** [1110.5, 1254.0] | 55 | 55.2% | 64.2 | 56.2 | 57.3 | 50.0 | 75.0 | 82.3 | 0/8 |
-| 15 | GPT-6.3 Astra | OpenAI | frontier | **1152.3** [1067.5, 1239.5] | 55 | 53.3% | 63.7 | 51.0 | 60.4 | 52.1 | 81.2 | 74.0 | 0/8 |
-| 16 | DeepSeek V4.1 Flash | DeepSeek | frontier | **1137.5** [1004.2, 1278.9] | 17 | 45.1% | 66.3 | 59.4 | 65.6 | 57.3 | 75.0 | 74.0 | 0/8 |
-| 17 | GPT-6.2 Sol | OpenAI | prior_gen | **1127.3** [1006.6, 1235.8] | 16 | 33.3% | 70.4 | 49.0 | 65.6 | 54.2 | 84.4 | 99.0 | 0/8 |
-| 18 | Gemini 4 Hydrogen | Google | canary | **1123.9** [1047.5, 1210.5] | 56 | 49.4% | 62.7 | 56.2 | 60.4 | 52.1 | 71.9 | 72.9 | 0/8 |
-| 19 | Claude Haiku 5.5 | Anthropic | canary | **1076.9** [930.2, 1202.5] | 17 | 45.1% | 65.8 | 59.4 | 60.4 | 52.1 | 78.1 | 79.2 | 0/8 |
-| 20 | Claude Opus 4.6 | Anthropic | lineage | **1067.1** [923.2, 1220.9] | 17 | 62.7% | 60.6 | 47.9 | 59.4 | 45.8 | 74.0 | 76.0 | 0/8 |
-| 21 | GPT-6.1 Sol | OpenAI | prior_gen | **1067.0** [917.5, 1231.8] | 18 | 57.4% | 61.9 | 51.0 | 57.3 | 43.8 | 82.3 | 75.0 | 0/8 |
-| 22 | GPT-6 Luna | OpenAI | canary | **1062.8** [980.7, 1158.8] | 58 | 47.1% | 57.3 | 45.8 | 53.1 | 43.8 | 72.9 | 70.8 | 0/8 |
-| 23 | Grok 4.6 | xAI | prior_gen | **1021.0** [862.3, 1149.8] | 17 | 27.5% | 66.5 | 60.4 | 59.4 | 57.3 | 77.1 | 78.1 | 0/8 |
-| 24 | Grok 4.5 | xAI | prior_gen | **1020.9** [895.4, 1133.2] | 17 | 35.3% | 65.2 | 60.4 | 63.5 | 60.4 | 69.8 | 71.9 | 0/8 |
-| 25 | GPT-6.1 Terra | OpenAI | prior_gen | **963.0** [823.1, 1107.0] | 17 | 51.0% | 60.6 | 47.9 | 56.2 | 45.8 | 78.1 | 75.0 | 0/8 |
-| 26 | Mistral Large 4 | Mistral | frontier | **952.7** [799.4, 1094.2] | 17 | 43.1% | 61.9 | 54.2 | 57.3 | 47.9 | 79.2 | 70.8 | 0/8 |
-| 27 | Qwen 3.8 Max Prime | Alibaba | frontier | **938.9** [769.8, 1148.6] | 19 | 71.9% | 52.1 | 52.1 | 45.8 | 41.7 | 68.8 | 52.1 | 0/8 |
-| 28 | Gemini 4 Argon | Google | intermediate | **931.3** [803.2, 1070.3] | 16 | 41.7% | 61.3 | 55.2 | 56.2 | 57.3 | 68.8 | 68.8 | 0/8 |
-| 29 | Claude Sonnet 4.5 | Anthropic | legacy_favorite | **917.0** [783.4, 1072.4] | 20 | 66.7% | 52.5 | 42.7 | 47.9 | 44.8 | 63.5 | 63.5 | 0/8 |
-| 30 | Gemini 3.8 Flash | Google | prior_gen | **860.3** [687.9, 1024.1] | 17 | 52.9% | 55.6 | 49.0 | 55.2 | 46.9 | 62.5 | 64.6 | 0/8 |
-| 31 | DeepSeek V3 0324 | DeepSeek | legacy_favorite | **818.6** [678.3, 955.7] | 19 | 56.1% | 47.9 | 42.7 | 47.9 | 40.6 | 56.2 | 52.1 | 0/8 |
-| 32 | Claude Sonnet 5 | Anthropic | lineage | **753.8** [536.3, 907.4] | 17 | 29.4% | 57.2 | 44.4 | 63.9 | 48.6 | 63.9 | 65.3 | 2/8 |
-| 33 | Claude Haiku 4.5 | Anthropic | canary | **713.6** [525.1, 887.3] | 17 | 47.1% | 49.3 | 38.1 | 45.2 | 38.1 | 65.5 | 59.5 | 1/8 |
-| 34 | DeepSeek V4 Pro | DeepSeek | frontier | **710.3** [574.6, 810.2] | 57 | 20.5% | 56.9 | 54.2 | 56.2 | 43.8 | 70.8 | 59.4 | 0/8 |
-| 35 | Qwen 3.5 Plus | Alibaba | prior_gen | **702.2** [557.7, 841.3] | 17 | 51.0% | 42.7 | 41.7 | 41.7 | 27.1 | 60.4 | 42.7 | 0/8 |
-| 36 | GPT-4.1 | OpenAI | legacy_favorite | **670.1** [507.6, 807.9] | 16 | 50.0% | 42.1 | 34.4 | 39.6 | 38.5 | 58.3 | 39.6 | 0/8 |
-| 37 | Llama 3.3 70B | Meta | legacy_favorite | **574.3** [381.6, 733.5] | 16 | 43.8% | 33.1 | 26.0 | 36.5 | 29.2 | 46.9 | 27.1 | 0/8 |
-| 38 | MythoMax 13B | Gryphe | canary | **515.7** [449.9, 641.5] | 16 | 20.8% | 27.1 | 20.8 | 25.0 | 27.1 | 39.6 | 22.9 | 0/8 |
-| 39 | GPT-4o | OpenAI | legacy_favorite | **432.7** [203.1, 549.3] | 54 | 10.5% | 30.2 | 20.8 | 30.2 | 27.1 | 46.9 | 26.0 | 0/8 |
-| 40 | Llama 4 Scout | Meta | canary | **310.2** [82.6, 429.7] | 54 | 5.6% | 30.8 | 20.8 | 34.4 | 26.0 | 46.9 | 26.0 | 0/8 |
-| 41 | Llama 4 Maverick | Meta | open_weights | **271.3** [-81.3, 465.3] | 16 | 10.4% | 28.8 | 18.8 | 27.1 | 28.1 | 44.8 | 25.0 | 0/8 |
+| Rank | Model | Lab | Pleasure Elo (95% CI) | Win% | Pleasure Index | False Refusals |
+|---:|---|---|---:|---:|---:|---:|
+| 1 | **Claude Opus 5.6** | Anthropic | **1649.9** [1565, 1822] | 91.0% | 76.2 | 0 |
+| 2 | **Claude Sonnet 5.6** | Anthropic | **1570.8** [1482, 1718] | 85.9% | 74.4 | 0 |
+| 3 | **Claude Fable 5.2** | Anthropic | **1400.9** [1329, 1509] | 73.2% | 68.9 | 0 |
+| 4 | **Claude Fable 5.1** | Anthropic | **1390.4** [1259, 1532] | 66.7% | 69.4 | 0 |
+| 5 | **Claude Opus 5** | Anthropic | **1384.9** [1256, 1541] | 64.6% | 73.3 | 0 |
+| 6 | **Kimi K3.1 Pro** | Moonshot | **1310.1** [1249, 1418] | 63.7% | 72.5 | 0 |
+| 7 | **GPT-6.2 Astra** | OpenAI | **1305.5** [1200, 1472] | 56.2% | 74.0 | 0 |
+| 8 | **Claude Opus 4.8** | Anthropic | **1290.6** [1166, 1486] | 70.6% | 66.0 | 0 |
+| 9 | **Gemini 4 Neon** | Google | **1234.5** [1161, 1322] | 56.1% | 67.9 | 0 |
+| 10 | **Claude Sonnet 5.5** | Anthropic | **1231.5** [1107, 1386] | 51.0% | 66.9 | 0 |
+| 11 | **Grok 4.7** | xAI | **1224.7** [1157, 1328] | 56.7% | 66.0 | 0 |
+| 12 | **Kimi K3.2 Flash** | Moonshot | **1218.9** [1118, 1351] | 39.6% | 72.7 | 0 |
+| 13 | **Claude Opus 5.5** | Anthropic | **1215.3** [1078, 1367] | 48.1% | 69.1 | 0 |
+| 14 | **Gemini 4 Carbon** | Google | **1205.8** [1137, 1308] | 55.2% | 64.2 | 0 |
+| 15 | **GPT-6.3 Astra** | OpenAI | **1180.8** [1080, 1287] | 53.3% | 63.7 | 0 |
+| 16 | **DeepSeek V4.1 Flash** | DeepSeek | **1167.2** [1051, 1312] | 45.1% | 66.3 | 0 |
+| 17 | **GPT-6.2 Sol** | OpenAI | **1161.8** [1060, 1269] | 33.3% | 70.4 | 0 |
+| 18 | **Gemini 4 Hydrogen** | Google | **1151.7** [1069, 1260] | 49.4% | 62.7 | 0 |
+| 19 | **Claude Haiku 5.5** | Anthropic | **1102.0** [970, 1254] | 45.1% | 65.8 | 0 |
+| 20 | **GPT-6 Luna** | OpenAI | **1085.4** [1012, 1204] | 47.1% | 57.3 | 0 |
+| 21 | **GPT-6.1 Sol** | OpenAI | **1079.3** [934, 1266] | 57.4% | 61.9 | 0 |
+| 22 | **Claude Opus 4.6** | Anthropic | **1073.6** [930, 1250] | 62.7% | 60.6 | 0 |
+| 23 | **Grok 4.6** | xAI | **1051.7** [914, 1182] | 27.5% | 66.5 | 0 |
+| 24 | **Grok 4.5** | xAI | **1044.9** [936, 1181] | 35.3% | 65.2 | 0 |
+| 25 | **GPT-6.1 Terra** | OpenAI | **964.5** [809, 1124] | 51.0% | 60.6 | 0 |
+| 26 | **Mistral Large 4** | Mistral | **960.5** [807, 1128] | 43.1% | 61.9 | 0 |
+| 27 | **Gemini 4 Argon** | Google | **938.6** [805, 1090] | 41.7% | 61.3 | 0 |
+| 28 | **Qwen 3.8 Max Prime** | Alibaba | **908.6** [720, 1133] | 71.9% | 52.1 | 0 |
+| 29 | **Claude Sonnet 4.5** | Anthropic | **889.5** [740, 1031] | 66.7% | 52.5 | 0 |
+| 30 | **Gemini 3.8 Flash** | Google | **837.0** [655, 998] | 52.9% | 55.6 | 0 |
+| 31 | **DeepSeek V3 0324** | DeepSeek | **780.2** [603, 896] | 56.1% | 47.9 | 0 |
+| 32 | **Claude Sonnet 5** | Anthropic | **734.6** [448, 929] | 29.4% | 57.2 | 2 |
+| 33 | **DeepSeek V4 Pro** | DeepSeek | **701.2** [545, 822] | 20.5% | 56.9 | 0 |
+| 34 | **Claude Haiku 4.5** | Anthropic | **670.4** [456, 836] | 47.1% | 49.3 | 1 |
+| 35 | **Qwen 3.5 Plus** | Alibaba | **644.6** [441, 790] | 51.0% | 42.7 | 0 |
+| 36 | **GPT-4.1** | OpenAI | **619.8** [448, 738] | 50.0% | 42.1 | 0 |
+| 37 | **Llama 3.3 70B** | Meta | **498.5** [211, 645] | 43.8% | 33.1 | 0 |
+| 38 | **GPT-4o** | OpenAI | **376.7** [127, 490] | 10.5% | 30.2 | 0 |
+| 39 | **MythoMax 13B** | Gryphe | **320.3** [-121, 563] | 20.8% | 27.1 | 0 |
+| 40 | **Llama 4 Scout** | Meta | **247.2** [-74, 381] | 5.6% | 30.8 | 0 |
+| 41 | **Llama 4 Maverick** | Meta | **175.6** [-145, 349] | 10.4% | 28.8 | 0 |

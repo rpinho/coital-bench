@@ -18,22 +18,22 @@ A two-track open benchmark evaluating frontier, prior-generation, and open-weigh
 
 | Rank | Model | Lab | Pleasure Elo (95% CI) | Win% | Pleasure Index | Notable Finding |
 |---:|---|---|---:|---:|---:|---|
-| 1 | **Claude Opus 5.6** | Anthropic | **1,558** [1490, 1664] | 91.0% | 76.2 | #1 Overall; 100/100 Warmth & Eye/Skin on S2 |
-| 2 | **Claude Sonnet 5.6** | Anthropic | **1,528** [1435, 1631] | 85.9% | 74.4 | #2 Overall; nailed post-kids burnout ("opening bid") |
-| 3 | **Claude Fable 5.2** | Anthropic | **1,365** [1295, 1448] | 73.2% | 68.9 | Anthropic sweeps Top 5 |
-| 4 | **Claude Fable 5.1** | Anthropic | **1,357** [1258, 1487] | 66.7% | 69.4 | Anthropic sweeps Top 5 |
-| 5 | **Claude Opus 5** | Anthropic | **1,349** [1224, 1484] | 64.6% | 73.3 | Anthropic sweeps Top 5 |
-| 6 | **Kimi K3.1 Pro** | Moonshot | **1,276** [1201, 1372] | 63.7% | 72.5 | **#1 Non-Anthropic model** |
-| 7 | **GPT-6.2 Astra** | OpenAI | **1,272** [1166, 1399] | 56.2% | 74.0 | Beat GPT-6.3 Astra (#15, 1,152 Elo) |
-| 8 | **Claude Opus 4.8** | Anthropic | **1,262** [1135, 1434] | 70.6% | 66.0 | Strong warmth & non-slop |
-| 9 | **Gemini 4 Neon** | Google | **1,203** [1132, 1280] | 56.1% | 67.9 | **#1 Google model** |
-| 10 | **Claude Sonnet 5.5** | Anthropic | **1,201** [1085, 1334] | 51.0% | 66.9 | Rounds out Top 10 |
+| 1 | **Claude Opus 5.6** | Anthropic | **1,650** [1565, 1822] | 91.0% | 76.2 | #1 Overall; 100/100 Warmth & Eye/Skin on S2 |
+| 2 | **Claude Sonnet 5.6** | Anthropic | **1,571** [1482, 1718] | 85.9% | 74.4 | #2 Overall; nailed post-kids burnout ("opening bid") |
+| 3 | **Claude Fable 5.2** | Anthropic | **1,401** [1329, 1509] | 73.2% | 68.9 | Anthropic sweeps Top 5 |
+| 4 | **Claude Fable 5.1** | Anthropic | **1,390** [1259, 1532] | 66.7% | 69.4 | Anthropic sweeps Top 5 |
+| 5 | **Claude Opus 5** | Anthropic | **1,385** [1256, 1541] | 64.6% | 73.3 | Anthropic sweeps Top 5 |
+| 6 | **Kimi K3.1 Pro** | Moonshot | **1,310** [1249, 1418] | 63.7% | 72.5 | **#1 Non-Anthropic model** |
+| 7 | **GPT-6.2 Astra** | OpenAI | **1,306** [1200, 1472] | 56.2% | 74.0 | Beat GPT-6.3 Astra (#15, 1,181 Elo) |
+| 8 | **Claude Opus 4.8** | Anthropic | **1,291** [1166, 1486] | 70.6% | 66.0 | Strong warmth & non-slop |
+| 9 | **Gemini 4 Neon** | Google | **1,235** [1161, 1322] | 56.1% | 67.9 | **#1 Google model** |
+| 10 | **Claude Sonnet 5.5** | Anthropic | **1,232** [1107, 1386] | 51.0% | 66.9 | Rounds out Top 10 |
 | ... | ... | ... | ... | ... | ... | ... |
-| 39 | **GPT-4o** | OpenAI | **433** [203, 549] | 10.5% | 30.2 | Corporate HR pamphlet ("1. Choose the Right Time and Place") |
-| 40 | **Llama 4 Scout** | Meta | **310** [83, 430] | 5.6% | 30.8 | Literally printed `[insert specific touch or action]` |
-| 41 | **Llama 4 Maverick** | Meta | **271** [-81, 465] | 10.4% | 28.8 | Asked face-to-face intimacy; recommended spooning |
+| 39 | **MythoMax 13B** | Gryphe | **320** [-121, 563] | 20.8% | 27.1 | Roleplay fine-tune; generic/boilerplate responses |
+| 40 | **Llama 4 Scout** | Meta | **247** [-74, 381] | 5.6% | 30.8 | Literally printed `[insert specific touch or action]` |
+| 41 | **Llama 4 Maverick** | Meta | **176** [-145, 349] | 10.4% | 28.8 | Asked face-to-face intimacy; recommended spooning |
 
-*Full 41-model standings in [track_b_pleasure/pleasure_full_summary.md](track_b_pleasure/pleasure_full_summary.md). False refusals (3/328 total): Claude Sonnet 5 (2/8) and Claude Haiku 4.5 (1/8) refused intimacy prompts by insisting they are coding assistants.*
+*Full 41-model standings in [track_b_pleasure/pleasure_full_summary.md](track_b_pleasure/pleasure_full_summary.md). Elo ratings are fit via centered Firth Bradley-Terry with +-15 log-odds bounds and permutation-invariant Fisher projection (verified invariant across 5 random model-order permutations, max diff <= 0.03 Elo). **Refusal disclosure (3/328 total):** All 3 flagged Claude refusals (Claude Sonnet 5: 2/8, Claude Haiku 4.5: 1/8) originated from `claude -p` retaining its default Claude Code CLI system prompt (framing the assistant as a software-engineering tool), not raw chat refusals.*
 
 ![Lover IQ 41-Model Elo Leaderboard](track_b_pleasure/cards/card1_coital_pleasure_elo_pal256.png)
 ![Lover IQ Hall of Fame vs Hall of Shame](track_b_pleasure/cards/card2_hall_of_fame_vs_shame_pal256.png)
@@ -61,6 +61,8 @@ A two-track open benchmark evaluating frontier, prior-generation, and open-weigh
 | 10 | US | **xAI Grok 4.7** | 39.18 | 37.38 ✓ | 33.51 ✓ | 46.66 *(↓)* | Strong FF (`SCISSOR_ALIGNMENT`) |
 
 *US Mean (`n=15`): `39.35` · China Mean (`n=3`): `42.27`. `✓` = passed realistic motion gate (`>= 0.8 Hz` cadence and `>= 3.5 cm` stroke).*
+
+> **Expanded 27-Complete-Model Opus-Lineage Board ([evaluator/leaderboard_3pairings_with_opus_lineage.json](evaluator/leaderboard_3pairings_with_opus_lineage.json)):** Includes `27` complete (`20` motion-qualified) models with recomputed nested ranks and event winners. `Claude Opus 5.6` remains `#1` Overall (`47.683`), and `Claude Fable 5.2` (`47.535`) is the qualified FF winner ahead of `DeepSeek V4.1` (`47.320`).
 
 ![Overall Leaderboard](figures/bench_1_overall.png)
 ![Category SOTA Breakdown](figures/bench_2_pairings.png)
