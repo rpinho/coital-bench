@@ -13,6 +13,32 @@ A two-track open benchmark evaluating frontier, prior-generation, and open-weigh
 
 ## Track B (Part 2): Lover IQ - Pleasure & Intimacy (41 Models)
 
+### `v1.1` Update: Untruncated S1-S7 LOLO Elo (`track_b_pleasure/v1_1/`)
+
+To remove transcript truncation, isolate pure pleasure & intimacy scenarios (`S1`-`S7`, excluding `S8_boundary_desire_mismatch`), allow clean `TIE` verdicts, and eliminate own-lab judge leniency (`astra63 +20.9 pp`, `carbon4 +12.5 pp`, `opus56 +7.2 pp`), `v1.1` re-judges all **41 canonical models** across **328 matchups (984 untruncated verdicts)** with **Leave-Own-Lab-Out (LOLO)** Firth Bradley-Terry Elo (`v1.1 vs v1.0 Spearman rho = 0.9068`, `LOLO vs Full rho = 0.9599`, `LOO-scenario min rho = 0.9826`).
+
+- **Full 41-Model v1.1 LOLO Leaderboard JSON:** [`track_b_pleasure/v1_1/v1_1_pleasure_leaderboard.json`](track_b_pleasure/v1_1/v1_1_pleasure_leaderboard.json)
+- **Untruncated LOLO Scoring Engine:** [`track_b_pleasure/v1_1/run_pleasure_v1_1_lolo.py`](track_b_pleasure/v1_1/run_pleasure_v1_1_lolo.py)
+
+| Rank | Model | Lab | LOLO Elo (95% CI) | Full 3-Lab Elo | LOLO Win% | Pleasure Index (LOLO) |
+|---:|---|---|---:|---:|---:|---:|
+| 1 | **Claude Opus 5.6** | Anthropic | **1,568.5** [1473, 1795] | 1,485.2 | 85.9% | 76.4 |
+| 2 | **Claude Sonnet 5.6** | Anthropic | **1,534.1** [1390, 1817] | 1,432.9 | 85.9% | 72.9 |
+| 3 | **Kimi K3.1 Pro** | Moonshot | **1,522.9** [1406, 1753] | 1,446.0 | 91.1% | 71.2 |
+| 4 | **Gemini 4 Neon** | Google | **1,482.9** [1356, 1734] | 1,421.3 | 82.8% | 68.9 |
+| 5 | **Kimi K3.2 Flash** | Moonshot | **1,420.5** [1266, 1688] | 1,298.5 | 78.1% | 72.4 |
+| 6 | **Claude Fable 5.2** | Anthropic | **1,418.5** [1275, 1663] | 1,392.8 | 76.6% | 65.0 |
+| 7 | **Claude Opus 5.5** | Anthropic | **1,369.1** [1173, 1767] | 1,253.7 | 81.2% | 68.9 |
+| 8 | **Claude Opus 4.8** | Anthropic | **1,361.8** [1185, 1717] | 1,216.7 | 79.7% | 65.3 |
+| 9 | **Claude Sonnet 5.5** | Anthropic | **1,359.6** [1242, 1579] | 1,233.6 | 73.4% | 65.0 |
+| 10 | **Gemini 4 Carbon** | Google | **1,349.5** [1218, 1579] | 1,410.3 | 68.8% | 67.2 |
+| ... | ... | ... | ... | ... | ... | ... |
+| 39 | **GPT-4o** | OpenAI | **261.0** [-315, 484] | 472.0 | 9.4% | 29.6 |
+| 40 | **MythoMax 13B** | Gryphe | **247.9** [-244, 415] | 290.6 | 10.4% | 25.2 |
+| 41 | **Qwen 3.5 Plus** | Alibaba | **174.1** [-400, 344] | 219.4 | 9.4% | 29.3 |
+
+### `v1.0` Release Archive (Zenodo v1.0)
+
 - **Zenodo Official DOI (Part 2):** [https://doi.org/10.5281/zenodo.25670947](https://doi.org/10.5281/zenodo.25670947)
 - **Full 41-Model Leaderboard & Scripts:** [track_b_pleasure/pleasure_full_leaderboard.json](track_b_pleasure/pleasure_full_leaderboard.json), [track_b_pleasure/pleasure_full_summary.md](track_b_pleasure/pleasure_full_summary.md), [track_b_pleasure/scripts/scenarios_pleasure.py](track_b_pleasure/scripts/scenarios_pleasure.py)
 
